@@ -1,0 +1,37 @@
+{
+  "cfg": {
+    "W_EMPTY": 0.003,
+    "W_HOLD_MAX": 0.03,
+    "MIN_HOLD_STEPS": 8,
+    "PLATEAU_TOL": 0.0015,
+    "GOAL_Z_MARGIN": 0.03,
+    "NEAR_OBJECT_DZ": 0.06,
+    "RISE_WINDOW": 5,
+    "RISE_TOL": 0.01,
+    "MIN_LIFT": 0.04,
+    "GOAL_RADIUS_MARGIN": 0.03,
+    "WORKSPACE_MARGIN": 0.15,
+    "DZ_HIGH": 0.02,
+    "SHEET_FRAMES": 10
+  },
+  "reference": {
+    "success_close_z_median": 0.9210088849067688,
+    "goal_center_xy": [
+      0.08224097639322281,
+      0.24490490555763245
+    ],
+    "goal_radius": 0.09906102454147345,
+    "goal_z_max": 1.0118719625473023,
+    "workspace_lo": [
+      -0.36608912944793703,
+      -0.19792751744389533,
+      0.7641482710838318
+    ],
+    "workspace_hi": [
+      0.28392296433448794,
+      0.4209813714027405,
+      1.3456052780151366
+    ],
+    "n_success_used": 31
+  }
+}

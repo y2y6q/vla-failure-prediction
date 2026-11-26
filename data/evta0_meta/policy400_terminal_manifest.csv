@@ -1,0 +1,401 @@
+file,traj_key,suite,task_prompt,outcome,terminal_target
+libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_0,libero_spatial,pick up the black bowl between the plate and the ramekin and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_3,libero_spatial,pick up the black bowl between the plate and the ramekin and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_11,libero_spatial,pick up the black bowl between the plate and the ramekin and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_18,libero_spatial,pick up the black bowl between the plate and the ramekin and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_23,libero_spatial,pick up the black bowl between the plate and the ramekin and place it on the plate,failure,0.5906446576118469
+libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_30,libero_spatial,pick up the black bowl between the plate and the ramekin and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_32,libero_spatial,pick up the black bowl between the plate and the ramekin and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_33,libero_spatial,pick up the black bowl between the plate and the ramekin and place it on the plate,failure,0.004015710670500994
+libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_35,libero_spatial,pick up the black bowl between the plate and the ramekin and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_38,libero_spatial,pick up the black bowl between the plate and the ramekin and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_data.hdf5,traj_5,libero_spatial,pick up the black bowl from table center and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_data.hdf5,traj_12,libero_spatial,pick up the black bowl from table center and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_data.hdf5,traj_15,libero_spatial,pick up the black bowl from table center and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_data.hdf5,traj_18,libero_spatial,pick up the black bowl from table center and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_data.hdf5,traj_24,libero_spatial,pick up the black bowl from table center and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_data.hdf5,traj_29,libero_spatial,pick up the black bowl from table center and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_data.hdf5,traj_31,libero_spatial,pick up the black bowl from table center and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_data.hdf5,traj_38,libero_spatial,pick up the black bowl from table center and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_data.hdf5,traj_43,libero_spatial,pick up the black bowl from table center and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_data.hdf5,traj_45,libero_spatial,pick up the black bowl from table center and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_1,libero_spatial,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_9,libero_spatial,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,failure,0.5936530828475952
+libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_12,libero_spatial,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_18,libero_spatial,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_21,libero_spatial,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_32,libero_spatial,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_33,libero_spatial,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_34,libero_spatial,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_36,libero_spatial,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_41,libero_spatial,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,failure,0.5934669971466064
+libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_3,libero_spatial,pick up the black bowl next to the cookie box and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_7,libero_spatial,pick up the black bowl next to the cookie box and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_16,libero_spatial,pick up the black bowl next to the cookie box and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_23,libero_spatial,pick up the black bowl next to the cookie box and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_26,libero_spatial,pick up the black bowl next to the cookie box and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_28,libero_spatial,pick up the black bowl next to the cookie box and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_29,libero_spatial,pick up the black bowl next to the cookie box and place it on the plate,failure,0.004015710670500994
+libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_30,libero_spatial,pick up the black bowl next to the cookie box and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_37,libero_spatial,pick up the black bowl next to the cookie box and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_39,libero_spatial,pick up the black bowl next to the cookie box and place it on the plate,failure,0.011562645435333252
+libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5,traj_3,libero_spatial,pick up the black bowl next to the plate and place it on the plate,failure,0.42257633805274963
+libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5,traj_6,libero_spatial,pick up the black bowl next to the plate and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5,traj_10,libero_spatial,pick up the black bowl next to the plate and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5,traj_15,libero_spatial,pick up the black bowl next to the plate and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5,traj_23,libero_spatial,pick up the black bowl next to the plate and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5,traj_24,libero_spatial,pick up the black bowl next to the plate and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5,traj_31,libero_spatial,pick up the black bowl next to the plate and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5,traj_34,libero_spatial,pick up the black bowl next to the plate and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5,traj_39,libero_spatial,pick up the black bowl next to the plate and place it on the plate,failure,0.008042192086577415
+libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5,traj_43,libero_spatial,pick up the black bowl next to the plate and place it on the plate,failure,0.17237488925457
+libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_2,libero_spatial,pick up the black bowl next to the ramekin and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_3,libero_spatial,pick up the black bowl next to the ramekin and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_13,libero_spatial,pick up the black bowl next to the ramekin and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_20,libero_spatial,pick up the black bowl next to the ramekin and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_21,libero_spatial,pick up the black bowl next to the ramekin and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_22,libero_spatial,pick up the black bowl next to the ramekin and place it on the plate,failure,0.5959842801094055
+libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_23,libero_spatial,pick up the black bowl next to the ramekin and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_34,libero_spatial,pick up the black bowl next to the ramekin and place it on the plate,failure,0.5942255258560181
+libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_35,libero_spatial,pick up the black bowl next to the ramekin and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_39,libero_spatial,pick up the black bowl next to the ramekin and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_3,libero_spatial,pick up the black bowl on the cookie box and place it on the plate,failure,0.5838209986686707
+libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_4,libero_spatial,pick up the black bowl on the cookie box and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_6,libero_spatial,pick up the black bowl on the cookie box and place it on the plate,failure,0.030717333778738976
+libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_13,libero_spatial,pick up the black bowl on the cookie box and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_14,libero_spatial,pick up the black bowl on the cookie box and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_18,libero_spatial,pick up the black bowl on the cookie box and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_21,libero_spatial,pick up the black bowl on the cookie box and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_28,libero_spatial,pick up the black bowl on the cookie box and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_35,libero_spatial,pick up the black bowl on the cookie box and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_data.hdf5,traj_41,libero_spatial,pick up the black bowl on the cookie box and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_1,libero_spatial,pick up the black bowl on the ramekin and place it on the plate,failure,0.013662703335285187
+libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_4,libero_spatial,pick up the black bowl on the ramekin and place it on the plate,failure,0.3015071749687195
+libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_8,libero_spatial,pick up the black bowl on the ramekin and place it on the plate,failure,0.5816256403923035
+libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_13,libero_spatial,pick up the black bowl on the ramekin and place it on the plate,failure,0.02012488804757595
+libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_15,libero_spatial,pick up the black bowl on the ramekin and place it on the plate,failure,0.5740705132484436
+libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_24,libero_spatial,pick up the black bowl on the ramekin and place it on the plate,failure,0.480160117149353
+libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_28,libero_spatial,pick up the black bowl on the ramekin and place it on the plate,failure,0.26252707839012146
+libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_29,libero_spatial,pick up the black bowl on the ramekin and place it on the plate,failure,0.53888338804245
+libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_30,libero_spatial,pick up the black bowl on the ramekin and place it on the plate,failure,0.562027633190155
+libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_data.hdf5,traj_37,libero_spatial,pick up the black bowl on the ramekin and place it on the plate,failure,0.573054313659668
+libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_data.hdf5,traj_1,libero_spatial,pick up the black bowl on the stove and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_data.hdf5,traj_2,libero_spatial,pick up the black bowl on the stove and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_data.hdf5,traj_7,libero_spatial,pick up the black bowl on the stove and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_data.hdf5,traj_10,libero_spatial,pick up the black bowl on the stove and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_data.hdf5,traj_16,libero_spatial,pick up the black bowl on the stove and place it on the plate,failure,0.0681690201163292
+libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_data.hdf5,traj_24,libero_spatial,pick up the black bowl on the stove and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_data.hdf5,traj_25,libero_spatial,pick up the black bowl on the stove and place it on the plate,failure,0.593900740146637
+libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_data.hdf5,traj_27,libero_spatial,pick up the black bowl on the stove and place it on the plate,failure,0.375379741191864
+libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_data.hdf5,traj_29,libero_spatial,pick up the black bowl on the stove and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_data.hdf5,traj_34,libero_spatial,pick up the black bowl on the stove and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_0,libero_spatial,pick up the black bowl on the wooden cabinet and place it on the plate,failure,0.5908430218696594
+libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_4,libero_spatial,pick up the black bowl on the wooden cabinet and place it on the plate,failure,0.5531750917434692
+libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_5,libero_spatial,pick up the black bowl on the wooden cabinet and place it on the plate,failure,0.5716941952705383
+libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_6,libero_spatial,pick up the black bowl on the wooden cabinet and place it on the plate,success,1.0
+libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_10,libero_spatial,pick up the black bowl on the wooden cabinet and place it on the plate,failure,0.5659218430519104
+libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_16,libero_spatial,pick up the black bowl on the wooden cabinet and place it on the plate,failure,0.5912829041481018
+libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_17,libero_spatial,pick up the black bowl on the wooden cabinet and place it on the plate,failure,0.5895302891731262
+libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_21,libero_spatial,pick up the black bowl on the wooden cabinet and place it on the plate,failure,0.5929540395736694
+libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_26,libero_spatial,pick up the black bowl on the wooden cabinet and place it on the plate,failure,0.3673432171344757
+libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_data.hdf5,traj_28,libero_spatial,pick up the black bowl on the wooden cabinet and place it on the plate,failure,0.5938575267791748
+libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_data.hdf5,traj_18,libero_object,pick up the alphabet soup and place it in the basket,failure,0.5573612451553345
+libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_data.hdf5,traj_23,libero_object,pick up the alphabet soup and place it in the basket,failure,0.5925662517547607
+libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_data.hdf5,traj_24,libero_object,pick up the alphabet soup and place it in the basket,failure,0.33465251326560974
+libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_data.hdf5,traj_25,libero_object,pick up the alphabet soup and place it in the basket,failure,0.521106481552124
+libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_data.hdf5,traj_26,libero_object,pick up the alphabet soup and place it in the basket,failure,0.5395932197570801
+libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_data.hdf5,traj_32,libero_object,pick up the alphabet soup and place it in the basket,failure,0.563800573348999
+libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_data.hdf5,traj_35,libero_object,pick up the alphabet soup and place it in the basket,failure,0.49705755710601807
+libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_data.hdf5,traj_37,libero_object,pick up the alphabet soup and place it in the basket,success,1.0
+libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_data.hdf5,traj_42,libero_object,pick up the alphabet soup and place it in the basket,failure,0.5845944285392761
+libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_data.hdf5,traj_43,libero_object,pick up the alphabet soup and place it in the basket,failure,0.5554020404815674
+libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket_data.hdf5,traj_23,libero_object,pick up the bbq sauce and place it in the basket,success,1.0
+libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket_data.hdf5,traj_26,libero_object,pick up the bbq sauce and place it in the basket,success,1.0
+libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket_data.hdf5,traj_27,libero_object,pick up the bbq sauce and place it in the basket,success,1.0
+libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket_data.hdf5,traj_28,libero_object,pick up the bbq sauce and place it in the basket,success,1.0
+libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket_data.hdf5,traj_30,libero_object,pick up the bbq sauce and place it in the basket,success,1.0
+libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket_data.hdf5,traj_32,libero_object,pick up the bbq sauce and place it in the basket,failure,0.5801154971122742
+libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket_data.hdf5,traj_34,libero_object,pick up the bbq sauce and place it in the basket,failure,0.5583095550537109
+libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket_data.hdf5,traj_35,libero_object,pick up the bbq sauce and place it in the basket,success,1.0
+libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket_data.hdf5,traj_40,libero_object,pick up the bbq sauce and place it in the basket,failure,0.4753345251083374
+libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket_data.hdf5,traj_42,libero_object,pick up the bbq sauce and place it in the basket,success,1.0
+libero_object/pick_up_the_butter_and_place_it_in_the_basket_data.hdf5,traj_22,libero_object,pick up the butter and place it in the basket,success,1.0
+libero_object/pick_up_the_butter_and_place_it_in_the_basket_data.hdf5,traj_23,libero_object,pick up the butter and place it in the basket,success,1.0
+libero_object/pick_up_the_butter_and_place_it_in_the_basket_data.hdf5,traj_28,libero_object,pick up the butter and place it in the basket,success,1.0
+libero_object/pick_up_the_butter_and_place_it_in_the_basket_data.hdf5,traj_30,libero_object,pick up the butter and place it in the basket,success,1.0
+libero_object/pick_up_the_butter_and_place_it_in_the_basket_data.hdf5,traj_31,libero_object,pick up the butter and place it in the basket,success,1.0
+libero_object/pick_up_the_butter_and_place_it_in_the_basket_data.hdf5,traj_34,libero_object,pick up the butter and place it in the basket,success,1.0
+libero_object/pick_up_the_butter_and_place_it_in_the_basket_data.hdf5,traj_38,libero_object,pick up the butter and place it in the basket,success,1.0
+libero_object/pick_up_the_butter_and_place_it_in_the_basket_data.hdf5,traj_39,libero_object,pick up the butter and place it in the basket,success,1.0
+libero_object/pick_up_the_butter_and_place_it_in_the_basket_data.hdf5,traj_40,libero_object,pick up the butter and place it in the basket,success,1.0
+libero_object/pick_up_the_butter_and_place_it_in_the_basket_data.hdf5,traj_42,libero_object,pick up the butter and place it in the basket,success,1.0
+libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket_data.hdf5,traj_25,libero_object,pick up the chocolate pudding and place it in the basket,success,1.0
+libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket_data.hdf5,traj_29,libero_object,pick up the chocolate pudding and place it in the basket,failure,0.583915650844574
+libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket_data.hdf5,traj_32,libero_object,pick up the chocolate pudding and place it in the basket,success,1.0
+libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket_data.hdf5,traj_38,libero_object,pick up the chocolate pudding and place it in the basket,success,1.0
+libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket_data.hdf5,traj_39,libero_object,pick up the chocolate pudding and place it in the basket,success,1.0
+libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket_data.hdf5,traj_41,libero_object,pick up the chocolate pudding and place it in the basket,success,1.0
+libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket_data.hdf5,traj_44,libero_object,pick up the chocolate pudding and place it in the basket,failure,0.026227183640003204
+libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket_data.hdf5,traj_45,libero_object,pick up the chocolate pudding and place it in the basket,success,1.0
+libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket_data.hdf5,traj_47,libero_object,pick up the chocolate pudding and place it in the basket,success,1.0
+libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket_data.hdf5,traj_48,libero_object,pick up the chocolate pudding and place it in the basket,failure,0.5934193134307861
+libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket_data.hdf5,traj_24,libero_object,pick up the cream cheese and place it in the basket,success,1.0
+libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket_data.hdf5,traj_25,libero_object,pick up the cream cheese and place it in the basket,success,1.0
+libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket_data.hdf5,traj_26,libero_object,pick up the cream cheese and place it in the basket,success,1.0
+libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket_data.hdf5,traj_27,libero_object,pick up the cream cheese and place it in the basket,success,1.0
+libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket_data.hdf5,traj_33,libero_object,pick up the cream cheese and place it in the basket,failure,0.5906774401664734
+libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket_data.hdf5,traj_35,libero_object,pick up the cream cheese and place it in the basket,success,1.0
+libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket_data.hdf5,traj_38,libero_object,pick up the cream cheese and place it in the basket,success,1.0
+libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket_data.hdf5,traj_39,libero_object,pick up the cream cheese and place it in the basket,success,1.0
+libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket_data.hdf5,traj_40,libero_object,pick up the cream cheese and place it in the basket,success,1.0
+libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket_data.hdf5,traj_42,libero_object,pick up the cream cheese and place it in the basket,failure,0.5959842801094055
+libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_data.hdf5,traj_20,libero_object,pick up the ketchup and place it in the basket,success,1.0
+libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_data.hdf5,traj_23,libero_object,pick up the ketchup and place it in the basket,success,1.0
+libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_data.hdf5,traj_24,libero_object,pick up the ketchup and place it in the basket,success,1.0
+libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_data.hdf5,traj_26,libero_object,pick up the ketchup and place it in the basket,success,1.0
+libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_data.hdf5,traj_27,libero_object,pick up the ketchup and place it in the basket,success,1.0
+libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_data.hdf5,traj_33,libero_object,pick up the ketchup and place it in the basket,success,1.0
+libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_data.hdf5,traj_35,libero_object,pick up the ketchup and place it in the basket,success,1.0
+libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_data.hdf5,traj_37,libero_object,pick up the ketchup and place it in the basket,failure,0.5728631615638733
+libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_data.hdf5,traj_39,libero_object,pick up the ketchup and place it in the basket,success,1.0
+libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_data.hdf5,traj_40,libero_object,pick up the ketchup and place it in the basket,success,1.0
+libero_object/pick_up_the_milk_and_place_it_in_the_basket_data.hdf5,traj_20,libero_object,pick up the milk and place it in the basket,success,1.0
+libero_object/pick_up_the_milk_and_place_it_in_the_basket_data.hdf5,traj_25,libero_object,pick up the milk and place it in the basket,success,1.0
+libero_object/pick_up_the_milk_and_place_it_in_the_basket_data.hdf5,traj_26,libero_object,pick up the milk and place it in the basket,success,1.0
+libero_object/pick_up_the_milk_and_place_it_in_the_basket_data.hdf5,traj_27,libero_object,pick up the milk and place it in the basket,success,1.0
+libero_object/pick_up_the_milk_and_place_it_in_the_basket_data.hdf5,traj_29,libero_object,pick up the milk and place it in the basket,failure,0.5705845952033997
+libero_object/pick_up_the_milk_and_place_it_in_the_basket_data.hdf5,traj_30,libero_object,pick up the milk and place it in the basket,success,1.0
+libero_object/pick_up_the_milk_and_place_it_in_the_basket_data.hdf5,traj_31,libero_object,pick up the milk and place it in the basket,failure,0.5395761728286743
+libero_object/pick_up_the_milk_and_place_it_in_the_basket_data.hdf5,traj_32,libero_object,pick up the milk and place it in the basket,success,1.0
+libero_object/pick_up_the_milk_and_place_it_in_the_basket_data.hdf5,traj_33,libero_object,pick up the milk and place it in the basket,success,1.0
+libero_object/pick_up_the_milk_and_place_it_in_the_basket_data.hdf5,traj_36,libero_object,pick up the milk and place it in the basket,success,1.0
+libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket_data.hdf5,traj_17,libero_object,pick up the orange juice and place it in the basket,failure,0.006307808216661215
+libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket_data.hdf5,traj_21,libero_object,pick up the orange juice and place it in the basket,failure,0.18609432876110077
+libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket_data.hdf5,traj_23,libero_object,pick up the orange juice and place it in the basket,failure,0.5376247763633728
+libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket_data.hdf5,traj_24,libero_object,pick up the orange juice and place it in the basket,failure,0.008668665774166584
+libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket_data.hdf5,traj_25,libero_object,pick up the orange juice and place it in the basket,failure,0.02417736127972603
+libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket_data.hdf5,traj_27,libero_object,pick up the orange juice and place it in the basket,failure,0.5705687999725342
+libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket_data.hdf5,traj_30,libero_object,pick up the orange juice and place it in the basket,failure,0.5770992040634155
+libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket_data.hdf5,traj_31,libero_object,pick up the orange juice and place it in the basket,failure,0.442421555519104
+libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket_data.hdf5,traj_39,libero_object,pick up the orange juice and place it in the basket,failure,0.0652581974864006
+libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket_data.hdf5,traj_41,libero_object,pick up the orange juice and place it in the basket,failure,0.1315252035856247
+libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket_data.hdf5,traj_21,libero_object,pick up the salad dressing and place it in the basket,success,1.0
+libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket_data.hdf5,traj_24,libero_object,pick up the salad dressing and place it in the basket,success,1.0
+libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket_data.hdf5,traj_29,libero_object,pick up the salad dressing and place it in the basket,success,1.0
+libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket_data.hdf5,traj_32,libero_object,pick up the salad dressing and place it in the basket,success,1.0
+libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket_data.hdf5,traj_35,libero_object,pick up the salad dressing and place it in the basket,failure,0.5959842801094055
+libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket_data.hdf5,traj_38,libero_object,pick up the salad dressing and place it in the basket,success,1.0
+libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket_data.hdf5,traj_42,libero_object,pick up the salad dressing and place it in the basket,success,1.0
+libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket_data.hdf5,traj_43,libero_object,pick up the salad dressing and place it in the basket,success,1.0
+libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket_data.hdf5,traj_44,libero_object,pick up the salad dressing and place it in the basket,success,1.0
+libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket_data.hdf5,traj_46,libero_object,pick up the salad dressing and place it in the basket,success,1.0
+libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_data.hdf5,traj_19,libero_object,pick up the tomato sauce and place it in the basket,success,1.0
+libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_data.hdf5,traj_20,libero_object,pick up the tomato sauce and place it in the basket,success,1.0
+libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_data.hdf5,traj_23,libero_object,pick up the tomato sauce and place it in the basket,success,1.0
+libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_data.hdf5,traj_24,libero_object,pick up the tomato sauce and place it in the basket,success,1.0
+libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_data.hdf5,traj_28,libero_object,pick up the tomato sauce and place it in the basket,success,1.0
+libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_data.hdf5,traj_31,libero_object,pick up the tomato sauce and place it in the basket,success,1.0
+libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_data.hdf5,traj_36,libero_object,pick up the tomato sauce and place it in the basket,success,1.0
+libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_data.hdf5,traj_37,libero_object,pick up the tomato sauce and place it in the basket,success,1.0
+libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_data.hdf5,traj_38,libero_object,pick up the tomato sauce and place it in the basket,success,1.0
+libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_data.hdf5,traj_39,libero_object,pick up the tomato sauce and place it in the basket,success,1.0
+libero_goal/open_the_middle_drawer_of_the_cabinet_data.hdf5,traj_7,libero_goal,open the middle drawer of the cabinet,failure,0.2779524028301239
+libero_goal/open_the_middle_drawer_of_the_cabinet_data.hdf5,traj_8,libero_goal,open the middle drawer of the cabinet,failure,0.5843314528465271
+libero_goal/open_the_middle_drawer_of_the_cabinet_data.hdf5,traj_9,libero_goal,open the middle drawer of the cabinet,failure,0.08003217726945877
+libero_goal/open_the_middle_drawer_of_the_cabinet_data.hdf5,traj_11,libero_goal,open the middle drawer of the cabinet,failure,0.5903350114822388
+libero_goal/open_the_middle_drawer_of_the_cabinet_data.hdf5,traj_23,libero_goal,open the middle drawer of the cabinet,failure,0.18206915259361267
+libero_goal/open_the_middle_drawer_of_the_cabinet_data.hdf5,traj_24,libero_goal,open the middle drawer of the cabinet,failure,0.0057191429659724236
+libero_goal/open_the_middle_drawer_of_the_cabinet_data.hdf5,traj_28,libero_goal,open the middle drawer of the cabinet,failure,0.39240625500679016
+libero_goal/open_the_middle_drawer_of_the_cabinet_data.hdf5,traj_31,libero_goal,open the middle drawer of the cabinet,failure,0.5269606709480286
+libero_goal/open_the_middle_drawer_of_the_cabinet_data.hdf5,traj_32,libero_goal,open the middle drawer of the cabinet,success,1.0
+libero_goal/open_the_middle_drawer_of_the_cabinet_data.hdf5,traj_39,libero_goal,open the middle drawer of the cabinet,failure,0.005137433297932148
+libero_goal/open_the_top_drawer_and_put_the_bowl_inside_data.hdf5,traj_0,libero_goal,open the top drawer and put the bowl inside,failure,0.011041280813515186
+libero_goal/open_the_top_drawer_and_put_the_bowl_inside_data.hdf5,traj_1,libero_goal,open the top drawer and put the bowl inside,failure,0.007436984684318304
+libero_goal/open_the_top_drawer_and_put_the_bowl_inside_data.hdf5,traj_2,libero_goal,open the top drawer and put the bowl inside,failure,0.004015710670500994
+libero_goal/open_the_top_drawer_and_put_the_bowl_inside_data.hdf5,traj_3,libero_goal,open the top drawer and put the bowl inside,success,1.0
+libero_goal/open_the_top_drawer_and_put_the_bowl_inside_data.hdf5,traj_8,libero_goal,open the top drawer and put the bowl inside,failure,0.010227185674011707
+libero_goal/open_the_top_drawer_and_put_the_bowl_inside_data.hdf5,traj_13,libero_goal,open the top drawer and put the bowl inside,failure,0.5959842801094055
+libero_goal/open_the_top_drawer_and_put_the_bowl_inside_data.hdf5,traj_15,libero_goal,open the top drawer and put the bowl inside,success,1.0
+libero_goal/open_the_top_drawer_and_put_the_bowl_inside_data.hdf5,traj_17,libero_goal,open the top drawer and put the bowl inside,failure,0.5884590148925781
+libero_goal/open_the_top_drawer_and_put_the_bowl_inside_data.hdf5,traj_18,libero_goal,open the top drawer and put the bowl inside,failure,0.5938366651535034
+libero_goal/open_the_top_drawer_and_put_the_bowl_inside_data.hdf5,traj_23,libero_goal,open the top drawer and put the bowl inside,failure,0.004338559694588184
+libero_goal/push_the_plate_to_the_front_of_the_stove_data.hdf5,traj_0,libero_goal,push the plate to the front of the stove,failure,0.5307634472846985
+libero_goal/push_the_plate_to_the_front_of_the_stove_data.hdf5,traj_3,libero_goal,push the plate to the front of the stove,failure,0.40769296884536743
+libero_goal/push_the_plate_to_the_front_of_the_stove_data.hdf5,traj_5,libero_goal,push the plate to the front of the stove,failure,0.13677889108657837
+libero_goal/push_the_plate_to_the_front_of_the_stove_data.hdf5,traj_8,libero_goal,push the plate to the front of the stove,success,1.0
+libero_goal/push_the_plate_to_the_front_of_the_stove_data.hdf5,traj_10,libero_goal,push the plate to the front of the stove,failure,0.5053496360778809
+libero_goal/push_the_plate_to_the_front_of_the_stove_data.hdf5,traj_13,libero_goal,push the plate to the front of the stove,failure,0.006123380269855261
+libero_goal/push_the_plate_to_the_front_of_the_stove_data.hdf5,traj_16,libero_goal,push the plate to the front of the stove,failure,0.4524231553077698
+libero_goal/push_the_plate_to_the_front_of_the_stove_data.hdf5,traj_20,libero_goal,push the plate to the front of the stove,success,1.0
+libero_goal/push_the_plate_to_the_front_of_the_stove_data.hdf5,traj_29,libero_goal,push the plate to the front of the stove,failure,0.21427014470100403
+libero_goal/push_the_plate_to_the_front_of_the_stove_data.hdf5,traj_31,libero_goal,push the plate to the front of the stove,success,1.0
+libero_goal/put_the_bowl_on_the_plate_data.hdf5,traj_4,libero_goal,put the bowl on the plate,success,1.0
+libero_goal/put_the_bowl_on_the_plate_data.hdf5,traj_15,libero_goal,put the bowl on the plate,success,1.0
+libero_goal/put_the_bowl_on_the_plate_data.hdf5,traj_16,libero_goal,put the bowl on the plate,success,1.0
+libero_goal/put_the_bowl_on_the_plate_data.hdf5,traj_21,libero_goal,put the bowl on the plate,failure,0.5959842801094055
+libero_goal/put_the_bowl_on_the_plate_data.hdf5,traj_23,libero_goal,put the bowl on the plate,success,1.0
+libero_goal/put_the_bowl_on_the_plate_data.hdf5,traj_24,libero_goal,put the bowl on the plate,success,1.0
+libero_goal/put_the_bowl_on_the_plate_data.hdf5,traj_28,libero_goal,put the bowl on the plate,success,1.0
+libero_goal/put_the_bowl_on_the_plate_data.hdf5,traj_33,libero_goal,put the bowl on the plate,success,1.0
+libero_goal/put_the_bowl_on_the_plate_data.hdf5,traj_34,libero_goal,put the bowl on the plate,success,1.0
+libero_goal/put_the_bowl_on_the_plate_data.hdf5,traj_41,libero_goal,put the bowl on the plate,success,1.0
+libero_goal/put_the_bowl_on_the_stove_data.hdf5,traj_4,libero_goal,put the bowl on the stove,success,1.0
+libero_goal/put_the_bowl_on_the_stove_data.hdf5,traj_6,libero_goal,put the bowl on the stove,success,1.0
+libero_goal/put_the_bowl_on_the_stove_data.hdf5,traj_9,libero_goal,put the bowl on the stove,success,1.0
+libero_goal/put_the_bowl_on_the_stove_data.hdf5,traj_11,libero_goal,put the bowl on the stove,failure,0.004015710670500994
+libero_goal/put_the_bowl_on_the_stove_data.hdf5,traj_16,libero_goal,put the bowl on the stove,success,1.0
+libero_goal/put_the_bowl_on_the_stove_data.hdf5,traj_17,libero_goal,put the bowl on the stove,success,1.0
+libero_goal/put_the_bowl_on_the_stove_data.hdf5,traj_18,libero_goal,put the bowl on the stove,success,1.0
+libero_goal/put_the_bowl_on_the_stove_data.hdf5,traj_22,libero_goal,put the bowl on the stove,success,1.0
+libero_goal/put_the_bowl_on_the_stove_data.hdf5,traj_29,libero_goal,put the bowl on the stove,success,1.0
+libero_goal/put_the_bowl_on_the_stove_data.hdf5,traj_43,libero_goal,put the bowl on the stove,success,1.0
+libero_goal/put_the_bowl_on_top_of_the_cabinet_data.hdf5,traj_1,libero_goal,put the bowl on top of the cabinet,success,1.0
+libero_goal/put_the_bowl_on_top_of_the_cabinet_data.hdf5,traj_3,libero_goal,put the bowl on top of the cabinet,failure,0.15831412374973297
+libero_goal/put_the_bowl_on_top_of_the_cabinet_data.hdf5,traj_4,libero_goal,put the bowl on top of the cabinet,success,1.0
+libero_goal/put_the_bowl_on_top_of_the_cabinet_data.hdf5,traj_6,libero_goal,put the bowl on top of the cabinet,failure,0.018630295991897583
+libero_goal/put_the_bowl_on_top_of_the_cabinet_data.hdf5,traj_9,libero_goal,put the bowl on top of the cabinet,success,1.0
+libero_goal/put_the_bowl_on_top_of_the_cabinet_data.hdf5,traj_12,libero_goal,put the bowl on top of the cabinet,success,1.0
+libero_goal/put_the_bowl_on_top_of_the_cabinet_data.hdf5,traj_14,libero_goal,put the bowl on top of the cabinet,success,1.0
+libero_goal/put_the_bowl_on_top_of_the_cabinet_data.hdf5,traj_31,libero_goal,put the bowl on top of the cabinet,success,1.0
+libero_goal/put_the_bowl_on_top_of_the_cabinet_data.hdf5,traj_32,libero_goal,put the bowl on top of the cabinet,success,1.0
+libero_goal/put_the_bowl_on_top_of_the_cabinet_data.hdf5,traj_41,libero_goal,put the bowl on top of the cabinet,failure,0.5575627088546753
+libero_goal/put_the_cream_cheese_in_the_bowl_data.hdf5,traj_3,libero_goal,put the cream cheese in the bowl,failure,0.12228742241859436
+libero_goal/put_the_cream_cheese_in_the_bowl_data.hdf5,traj_8,libero_goal,put the cream cheese in the bowl,failure,0.58297199010849
+libero_goal/put_the_cream_cheese_in_the_bowl_data.hdf5,traj_12,libero_goal,put the cream cheese in the bowl,failure,0.5536507964134216
+libero_goal/put_the_cream_cheese_in_the_bowl_data.hdf5,traj_15,libero_goal,put the cream cheese in the bowl,success,1.0
+libero_goal/put_the_cream_cheese_in_the_bowl_data.hdf5,traj_19,libero_goal,put the cream cheese in the bowl,failure,0.3412397503852844
+libero_goal/put_the_cream_cheese_in_the_bowl_data.hdf5,traj_20,libero_goal,put the cream cheese in the bowl,success,1.0
+libero_goal/put_the_cream_cheese_in_the_bowl_data.hdf5,traj_26,libero_goal,put the cream cheese in the bowl,success,1.0
+libero_goal/put_the_cream_cheese_in_the_bowl_data.hdf5,traj_35,libero_goal,put the cream cheese in the bowl,failure,0.5452954769134521
+libero_goal/put_the_cream_cheese_in_the_bowl_data.hdf5,traj_36,libero_goal,put the cream cheese in the bowl,failure,0.006471408065408468
+libero_goal/put_the_cream_cheese_in_the_bowl_data.hdf5,traj_37,libero_goal,put the cream cheese in the bowl,failure,0.10285051167011261
+libero_goal/put_the_wine_bottle_on_the_rack_data.hdf5,traj_2,libero_goal,put the wine bottle on the rack,success,1.0
+libero_goal/put_the_wine_bottle_on_the_rack_data.hdf5,traj_15,libero_goal,put the wine bottle on the rack,failure,0.5813223123550415
+libero_goal/put_the_wine_bottle_on_the_rack_data.hdf5,traj_17,libero_goal,put the wine bottle on the rack,success,1.0
+libero_goal/put_the_wine_bottle_on_the_rack_data.hdf5,traj_22,libero_goal,put the wine bottle on the rack,failure,0.2083059847354889
+libero_goal/put_the_wine_bottle_on_the_rack_data.hdf5,traj_23,libero_goal,put the wine bottle on the rack,failure,0.07222551852464676
+libero_goal/put_the_wine_bottle_on_the_rack_data.hdf5,traj_27,libero_goal,put the wine bottle on the rack,failure,0.2185468226671219
+libero_goal/put_the_wine_bottle_on_the_rack_data.hdf5,traj_29,libero_goal,put the wine bottle on the rack,failure,0.0146144088357687
+libero_goal/put_the_wine_bottle_on_the_rack_data.hdf5,traj_31,libero_goal,put the wine bottle on the rack,failure,0.036582350730895996
+libero_goal/put_the_wine_bottle_on_the_rack_data.hdf5,traj_33,libero_goal,put the wine bottle on the rack,success,1.0
+libero_goal/put_the_wine_bottle_on_the_rack_data.hdf5,traj_35,libero_goal,put the wine bottle on the rack,failure,0.27327683568000793
+libero_goal/put_the_wine_bottle_on_top_of_the_cabinet_data.hdf5,traj_0,libero_goal,put the wine bottle on top of the cabinet,failure,0.5769180059432983
+libero_goal/put_the_wine_bottle_on_top_of_the_cabinet_data.hdf5,traj_1,libero_goal,put the wine bottle on top of the cabinet,failure,0.10646471381187439
+libero_goal/put_the_wine_bottle_on_top_of_the_cabinet_data.hdf5,traj_2,libero_goal,put the wine bottle on top of the cabinet,success,1.0
+libero_goal/put_the_wine_bottle_on_top_of_the_cabinet_data.hdf5,traj_4,libero_goal,put the wine bottle on top of the cabinet,failure,0.5532432794570923
+libero_goal/put_the_wine_bottle_on_top_of_the_cabinet_data.hdf5,traj_10,libero_goal,put the wine bottle on top of the cabinet,failure,0.07439310103654861
+libero_goal/put_the_wine_bottle_on_top_of_the_cabinet_data.hdf5,traj_22,libero_goal,put the wine bottle on top of the cabinet,failure,0.5955343842506409
+libero_goal/put_the_wine_bottle_on_top_of_the_cabinet_data.hdf5,traj_28,libero_goal,put the wine bottle on top of the cabinet,failure,0.28835970163345337
+libero_goal/put_the_wine_bottle_on_top_of_the_cabinet_data.hdf5,traj_30,libero_goal,put the wine bottle on top of the cabinet,failure,0.20244352519512177
+libero_goal/put_the_wine_bottle_on_top_of_the_cabinet_data.hdf5,traj_31,libero_goal,put the wine bottle on top of the cabinet,success,1.0
+libero_goal/put_the_wine_bottle_on_top_of_the_cabinet_data.hdf5,traj_36,libero_goal,put the wine bottle on top of the cabinet,success,1.0
+libero_goal/turn_on_the_stove_data.hdf5,traj_5,libero_goal,turn on the stove,success,1.0
+libero_goal/turn_on_the_stove_data.hdf5,traj_15,libero_goal,turn on the stove,success,1.0
+libero_goal/turn_on_the_stove_data.hdf5,traj_19,libero_goal,turn on the stove,failure,0.46244820952415466
+libero_goal/turn_on_the_stove_data.hdf5,traj_23,libero_goal,turn on the stove,failure,0.5789042115211487
+libero_goal/turn_on_the_stove_data.hdf5,traj_29,libero_goal,turn on the stove,success,1.0
+libero_goal/turn_on_the_stove_data.hdf5,traj_39,libero_goal,turn on the stove,failure,0.5622075796127319
+libero_goal/turn_on_the_stove_data.hdf5,traj_42,libero_goal,turn on the stove,failure,0.008995135314762592
+libero_goal/turn_on_the_stove_data.hdf5,traj_43,libero_goal,turn on the stove,success,1.0
+libero_goal/turn_on_the_stove_data.hdf5,traj_48,libero_goal,turn on the stove,failure,0.14183299243450165
+libero_goal/turn_on_the_stove_data.hdf5,traj_49,libero_goal,turn on the stove,success,1.0
+libero_10/pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_data.hdf5,traj_2,libero_10,pick up the book and place it in the back compartment of the caddy,success,1.0
+libero_10/pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_data.hdf5,traj_3,libero_10,pick up the book and place it in the back compartment of the caddy,success,1.0
+libero_10/pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_data.hdf5,traj_4,libero_10,pick up the book and place it in the back compartment of the caddy,failure,0.5818827152252197
+libero_10/pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_data.hdf5,traj_5,libero_10,pick up the book and place it in the back compartment of the caddy,success,1.0
+libero_10/pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_data.hdf5,traj_6,libero_10,pick up the book and place it in the back compartment of the caddy,failure,0.5132474303245544
+libero_10/pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_data.hdf5,traj_18,libero_10,pick up the book and place it in the back compartment of the caddy,success,1.0
+libero_10/pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_data.hdf5,traj_30,libero_10,pick up the book and place it in the back compartment of the caddy,failure,0.5677562355995178
+libero_10/pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_data.hdf5,traj_31,libero_10,pick up the book and place it in the back compartment of the caddy,success,1.0
+libero_10/pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_data.hdf5,traj_37,libero_10,pick up the book and place it in the back compartment of the caddy,failure,0.4701938331127167
+libero_10/pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_data.hdf5,traj_40,libero_10,pick up the book and place it in the back compartment of the caddy,success,1.0
+libero_10/put_both_moka_pots_on_the_stove_data.hdf5,traj_3,libero_10,put both moka pots on the stove,failure,0.5929854512214661
+libero_10/put_both_moka_pots_on_the_stove_data.hdf5,traj_8,libero_10,put both moka pots on the stove,failure,0.5040943026542664
+libero_10/put_both_moka_pots_on_the_stove_data.hdf5,traj_11,libero_10,put both moka pots on the stove,failure,0.5451383590698242
+libero_10/put_both_moka_pots_on_the_stove_data.hdf5,traj_12,libero_10,put both moka pots on the stove,failure,0.5934492945671082
+libero_10/put_both_moka_pots_on_the_stove_data.hdf5,traj_14,libero_10,put both moka pots on the stove,failure,0.5116750597953796
+libero_10/put_both_moka_pots_on_the_stove_data.hdf5,traj_16,libero_10,put both moka pots on the stove,failure,0.5173665881156921
+libero_10/put_both_moka_pots_on_the_stove_data.hdf5,traj_19,libero_10,put both moka pots on the stove,failure,0.33946293592453003
+libero_10/put_both_moka_pots_on_the_stove_data.hdf5,traj_24,libero_10,put both moka pots on the stove,failure,0.0072030494920909405
+libero_10/put_both_moka_pots_on_the_stove_data.hdf5,traj_25,libero_10,put both moka pots on the stove,failure,0.5959842801094055
+libero_10/put_both_moka_pots_on_the_stove_data.hdf5,traj_28,libero_10,put both moka pots on the stove,failure,0.5783664584159851
+libero_10/put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_data.hdf5,traj_0,libero_10,put both the alphabet soup and the cream cheese box in the basket,success,1.0
+libero_10/put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_data.hdf5,traj_8,libero_10,put both the alphabet soup and the cream cheese box in the basket,success,1.0
+libero_10/put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_data.hdf5,traj_9,libero_10,put both the alphabet soup and the cream cheese box in the basket,failure,0.49789050221443176
+libero_10/put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_data.hdf5,traj_23,libero_10,put both the alphabet soup and the cream cheese box in the basket,failure,0.5524827241897583
+libero_10/put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_data.hdf5,traj_26,libero_10,put both the alphabet soup and the cream cheese box in the basket,failure,0.5743182301521301
+libero_10/put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_data.hdf5,traj_27,libero_10,put both the alphabet soup and the cream cheese box in the basket,failure,0.5491739511489868
+libero_10/put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_data.hdf5,traj_29,libero_10,put both the alphabet soup and the cream cheese box in the basket,failure,0.585732638835907
+libero_10/put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_data.hdf5,traj_32,libero_10,put both the alphabet soup and the cream cheese box in the basket,failure,0.5603635907173157
+libero_10/put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_data.hdf5,traj_33,libero_10,put both the alphabet soup and the cream cheese box in the basket,failure,0.5729730129241943
+libero_10/put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_data.hdf5,traj_34,libero_10,put both the alphabet soup and the cream cheese box in the basket,success,1.0
+libero_10/put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_data.hdf5,traj_0,libero_10,put both the alphabet soup and the tomato sauce in the basket,failure,0.5959842801094055
+libero_10/put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_data.hdf5,traj_2,libero_10,put both the alphabet soup and the tomato sauce in the basket,success,1.0
+libero_10/put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_data.hdf5,traj_3,libero_10,put both the alphabet soup and the tomato sauce in the basket,failure,0.5720996856689453
+libero_10/put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_data.hdf5,traj_5,libero_10,put both the alphabet soup and the tomato sauce in the basket,success,1.0
+libero_10/put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_data.hdf5,traj_13,libero_10,put both the alphabet soup and the tomato sauce in the basket,failure,0.5447484850883484
+libero_10/put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_data.hdf5,traj_15,libero_10,put both the alphabet soup and the tomato sauce in the basket,failure,0.008949154056608677
+libero_10/put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_data.hdf5,traj_18,libero_10,put both the alphabet soup and the tomato sauce in the basket,failure,0.008164468221366405
+libero_10/put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_data.hdf5,traj_19,libero_10,put both the alphabet soup and the tomato sauce in the basket,failure,0.5887799263000488
+libero_10/put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_data.hdf5,traj_26,libero_10,put both the alphabet soup and the tomato sauce in the basket,failure,0.42281538248062134
+libero_10/put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_data.hdf5,traj_27,libero_10,put both the alphabet soup and the tomato sauce in the basket,failure,0.5875234603881836
+libero_10/put_both_the_cream_cheese_box_and_the_butter_in_the_basket_data.hdf5,traj_0,libero_10,put both the cream cheese box and the butter in the basket,success,1.0
+libero_10/put_both_the_cream_cheese_box_and_the_butter_in_the_basket_data.hdf5,traj_1,libero_10,put both the cream cheese box and the butter in the basket,success,1.0
+libero_10/put_both_the_cream_cheese_box_and_the_butter_in_the_basket_data.hdf5,traj_4,libero_10,put both the cream cheese box and the butter in the basket,success,1.0
+libero_10/put_both_the_cream_cheese_box_and_the_butter_in_the_basket_data.hdf5,traj_23,libero_10,put both the cream cheese box and the butter in the basket,success,1.0
+libero_10/put_both_the_cream_cheese_box_and_the_butter_in_the_basket_data.hdf5,traj_24,libero_10,put both the cream cheese box and the butter in the basket,success,1.0
+libero_10/put_both_the_cream_cheese_box_and_the_butter_in_the_basket_data.hdf5,traj_26,libero_10,put both the cream cheese box and the butter in the basket,success,1.0
+libero_10/put_both_the_cream_cheese_box_and_the_butter_in_the_basket_data.hdf5,traj_29,libero_10,put both the cream cheese box and the butter in the basket,failure,0.5884441137313843
+libero_10/put_both_the_cream_cheese_box_and_the_butter_in_the_basket_data.hdf5,traj_31,libero_10,put both the cream cheese box and the butter in the basket,success,1.0
+libero_10/put_both_the_cream_cheese_box_and_the_butter_in_the_basket_data.hdf5,traj_36,libero_10,put both the cream cheese box and the butter in the basket,success,1.0
+libero_10/put_both_the_cream_cheese_box_and_the_butter_in_the_basket_data.hdf5,traj_41,libero_10,put both the cream cheese box and the butter in the basket,success,1.0
+libero_10/put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_data.hdf5,traj_0,libero_10,put the black bowl in the bottom drawer of the cabinet and close it,failure,0.15410810708999634
+libero_10/put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_data.hdf5,traj_3,libero_10,put the black bowl in the bottom drawer of the cabinet and close it,failure,0.0902748629450798
+libero_10/put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_data.hdf5,traj_11,libero_10,put the black bowl in the bottom drawer of the cabinet and close it,failure,0.00439552403986454
+libero_10/put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_data.hdf5,traj_12,libero_10,put the black bowl in the bottom drawer of the cabinet and close it,success,1.0
+libero_10/put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_data.hdf5,traj_16,libero_10,put the black bowl in the bottom drawer of the cabinet and close it,success,1.0
+libero_10/put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_data.hdf5,traj_19,libero_10,put the black bowl in the bottom drawer of the cabinet and close it,success,1.0
+libero_10/put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_data.hdf5,traj_22,libero_10,put the black bowl in the bottom drawer of the cabinet and close it,success,1.0
+libero_10/put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_data.hdf5,traj_24,libero_10,put the black bowl in the bottom drawer of the cabinet and close it,success,1.0
+libero_10/put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_data.hdf5,traj_29,libero_10,put the black bowl in the bottom drawer of the cabinet and close it,success,1.0
+libero_10/put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_data.hdf5,traj_30,libero_10,put the black bowl in the bottom drawer of the cabinet and close it,success,1.0
+libero_10/put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_data.hdf5,traj_5,libero_10,put the white mug on the left plate and put the yellow and white mug on the right plate,failure,0.5717078447341919
+libero_10/put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_data.hdf5,traj_6,libero_10,put the white mug on the left plate and put the yellow and white mug on the right plate,success,1.0
+libero_10/put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_data.hdf5,traj_8,libero_10,put the white mug on the left plate and put the yellow and white mug on the right plate,failure,0.586509644985199
+libero_10/put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_data.hdf5,traj_10,libero_10,put the white mug on the left plate and put the yellow and white mug on the right plate,failure,0.5803255438804626
+libero_10/put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_data.hdf5,traj_18,libero_10,put the white mug on the left plate and put the yellow and white mug on the right plate,success,1.0
+libero_10/put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_data.hdf5,traj_24,libero_10,put the white mug on the left plate and put the yellow and white mug on the right plate,failure,0.5918753743171692
+libero_10/put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_data.hdf5,traj_27,libero_10,put the white mug on the left plate and put the yellow and white mug on the right plate,success,1.0
+libero_10/put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_data.hdf5,traj_28,libero_10,put the white mug on the left plate and put the yellow and white mug on the right plate,success,1.0
+libero_10/put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_data.hdf5,traj_30,libero_10,put the white mug on the left plate and put the yellow and white mug on the right plate,failure,0.5542839765548706
+libero_10/put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_data.hdf5,traj_33,libero_10,put the white mug on the left plate and put the yellow and white mug on the right plate,success,1.0
+libero_10/put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_data.hdf5,traj_3,libero_10,put the white mug on the plate and put the chocolate pudding to the right of the plate,failure,0.5555318593978882
+libero_10/put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_data.hdf5,traj_6,libero_10,put the white mug on the plate and put the chocolate pudding to the right of the plate,success,1.0
+libero_10/put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_data.hdf5,traj_11,libero_10,put the white mug on the plate and put the chocolate pudding to the right of the plate,failure,0.5230445861816406
+libero_10/put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_data.hdf5,traj_15,libero_10,put the white mug on the plate and put the chocolate pudding to the right of the plate,failure,0.587179958820343
+libero_10/put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_data.hdf5,traj_18,libero_10,put the white mug on the plate and put the chocolate pudding to the right of the plate,success,1.0
+libero_10/put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_data.hdf5,traj_20,libero_10,put the white mug on the plate and put the chocolate pudding to the right of the plate,failure,0.5897999405860901
+libero_10/put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_data.hdf5,traj_25,libero_10,put the white mug on the plate and put the chocolate pudding to the right of the plate,failure,0.5939353704452515
+libero_10/put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_data.hdf5,traj_27,libero_10,put the white mug on the plate and put the chocolate pudding to the right of the plate,failure,0.5946720242500305
+libero_10/put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_data.hdf5,traj_28,libero_10,put the white mug on the plate and put the chocolate pudding to the right of the plate,failure,0.012697757221758366
+libero_10/put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_data.hdf5,traj_32,libero_10,put the white mug on the plate and put the chocolate pudding to the right of the plate,failure,0.5901166796684265
+libero_10/put_the_yellow_and_white_mug_in_the_microwave_and_close_it_data.hdf5,traj_2,libero_10,put the yellow and white mug in the microwave and close it,failure,0.5959842801094055
+libero_10/put_the_yellow_and_white_mug_in_the_microwave_and_close_it_data.hdf5,traj_7,libero_10,put the yellow and white mug in the microwave and close it,failure,0.11021113395690918
+libero_10/put_the_yellow_and_white_mug_in_the_microwave_and_close_it_data.hdf5,traj_8,libero_10,put the yellow and white mug in the microwave and close it,failure,0.5452304482460022
+libero_10/put_the_yellow_and_white_mug_in_the_microwave_and_close_it_data.hdf5,traj_10,libero_10,put the yellow and white mug in the microwave and close it,failure,0.1550978124141693
+libero_10/put_the_yellow_and_white_mug_in_the_microwave_and_close_it_data.hdf5,traj_14,libero_10,put the yellow and white mug in the microwave and close it,failure,0.037052787840366364
+libero_10/put_the_yellow_and_white_mug_in_the_microwave_and_close_it_data.hdf5,traj_18,libero_10,put the yellow and white mug in the microwave and close it,failure,0.17241695523262024
+libero_10/put_the_yellow_and_white_mug_in_the_microwave_and_close_it_data.hdf5,traj_22,libero_10,put the yellow and white mug in the microwave and close it,failure,0.43691810965538025
+libero_10/put_the_yellow_and_white_mug_in_the_microwave_and_close_it_data.hdf5,traj_26,libero_10,put the yellow and white mug in the microwave and close it,success,1.0
+libero_10/put_the_yellow_and_white_mug_in_the_microwave_and_close_it_data.hdf5,traj_29,libero_10,put the yellow and white mug in the microwave and close it,failure,0.3879879415035248
+libero_10/put_the_yellow_and_white_mug_in_the_microwave_and_close_it_data.hdf5,traj_32,libero_10,put the yellow and white mug in the microwave and close it,failure,0.2163861095905304
+libero_10/turn_on_the_stove_and_put_the_moka_pot_on_it_data.hdf5,traj_6,libero_10,turn on the stove and put the moka pot on it,failure,0.5185682773590088
+libero_10/turn_on_the_stove_and_put_the_moka_pot_on_it_data.hdf5,traj_9,libero_10,turn on the stove and put the moka pot on it,failure,0.09978815913200378
+libero_10/turn_on_the_stove_and_put_the_moka_pot_on_it_data.hdf5,traj_13,libero_10,turn on the stove and put the moka pot on it,success,1.0
+libero_10/turn_on_the_stove_and_put_the_moka_pot_on_it_data.hdf5,traj_20,libero_10,turn on the stove and put the moka pot on it,failure,0.5318427085876465
+libero_10/turn_on_the_stove_and_put_the_moka_pot_on_it_data.hdf5,traj_22,libero_10,turn on the stove and put the moka pot on it,success,1.0
+libero_10/turn_on_the_stove_and_put_the_moka_pot_on_it_data.hdf5,traj_23,libero_10,turn on the stove and put the moka pot on it,success,1.0
+libero_10/turn_on_the_stove_and_put_the_moka_pot_on_it_data.hdf5,traj_33,libero_10,turn on the stove and put the moka pot on it,success,1.0
+libero_10/turn_on_the_stove_and_put_the_moka_pot_on_it_data.hdf5,traj_34,libero_10,turn on the stove and put the moka pot on it,success,1.0
+libero_10/turn_on_the_stove_and_put_the_moka_pot_on_it_data.hdf5,traj_35,libero_10,turn on the stove and put the moka pot on it,success,1.0
+libero_10/turn_on_the_stove_and_put_the_moka_pot_on_it_data.hdf5,traj_37,libero_10,turn on the stove and put the moka pot on it,success,1.0

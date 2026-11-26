@@ -1,0 +1,9 @@
+{
+  "benchmark": "libero",
+  "schema": "libero_flat_hdf5_aligned_v1",
+  "augmentation_protocol": "success_reference_soft_terminal_v1",
+  "augmentation_report": "augmentation_report.json",
+  "augmentation_model": "facebook/vjepa2-vitg-fpc64-384",
+  "no_leak_reference_eval_overlap_count": 0,
+  "input_already_soft_labeled": false
+}

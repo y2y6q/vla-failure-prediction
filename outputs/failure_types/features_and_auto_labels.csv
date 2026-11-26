@@ -1,0 +1,51 @@
+traj_key,success,T,n_close_cmds,first_close_t,first_close_dz,empty_close_any,first_empty_close_t,empty_close_cmd_start_t,empty_close_start_rise,first_empty_close_dz,n_stable_holds,first_stable_hold_t,hold_endings,first_goal_release_t,reached_goal_holding,first_goal_hold_t,final_goal_dist,final_in_goal,final_width,final_holding,final_gripper_open_cmd,out_of_workspace,first_oow_t,max_z,auto_type,auto_subtype,auto_flags,auto_rationale
+traj_0,True,92,1,55,0.0025,False,,,,,1,63,end@91,,True,86,0.007,True,0.0051,True,False,False,,1.177,success,,,attrs.success == True
+traj_1,True,93,1,55,0.0027,False,,,,,1,63,end@92,,True,86,0.005,True,0.0057,True,False,False,,1.176,success,,,attrs.success == True
+traj_2,False,250,3,69,0.0391,True,91,77,0.0004,0.0393,0,,,,False,,0.0504,True,0.001,False,False,False,,1.174,grasp_failure,empty_close,regrasp;high_first_close,closed fully on nothing +0.039 m from the grasp height; no stable hold
+traj_3,False,250,5,57,0.0006,False,,,,,1,65,open@113,113,True,95,0.0784,False,0.0508,False,False,False,,1.18,place_failure,released_at_goal,regrasp,opened the gripper inside the goal region at t=113; success predicate still false
+traj_4,False,250,6,56,0.0002,True,223,209,0.0426,0.124,1,64,open@103,103,True,90,0.6453,False,0.0012,False,False,True,233,1.175,place_failure,released_at_goal,out_of_workspace;regrasp,opened the gripper inside the goal region at t=103; success predicate still false
+traj_5,False,250,9,69,0.0073,True,169,155,0.0476,0.1664,0,,,,False,,0.7886,False,0.0017,False,False,True,150,1.918,grasp_failure,no_committed_close,out_of_workspace;regrasp,never closed fully at the object height (hesitation / aborted closes); any full close happened in the air
+traj_6,True,93,1,55,-0.0001,False,,,,,1,63,end@92,,True,86,0.0094,True,0.0082,True,False,False,,1.161,success,,,attrs.success == True
+traj_7,True,111,1,55,-0.0003,False,,,,,1,64,open@107,107,True,95,0.02,True,0.018,False,True,False,,1.171,success,,,attrs.success == True
+traj_8,False,250,13,56,0.0013,False,,,,,2,65,open@123;open@202,123,True,112,0.0709,True,0.0245,False,True,False,,1.191,place_failure,released_at_goal,regrasp,opened the gripper inside the goal region at t=123; success predicate still false
+traj_9,False,250,10,59,0.011,True,99,91,0.003,0.0245,0,,,,False,,1.5922,False,0.0785,False,True,True,134,2.099,grasp_failure,empty_close,out_of_workspace;regrasp,closed fully on nothing +0.025 m from the grasp height; no stable hold
+traj_10,True,129,2,55,0.0006,False,,,,,1,63,open@106,106,True,96,0.0463,True,0.0777,False,True,False,,1.178,success,,regrasp,attrs.success == True
+traj_11,True,94,1,55,-0.0012,False,,,,,1,63,end@93,,True,88,0.0062,True,0.0048,True,False,False,,1.161,success,,,attrs.success == True
+traj_12,True,90,1,55,0.0,False,,,,,1,63,end@89,,True,84,0.004,True,0.0052,True,False,False,,1.171,success,,,attrs.success == True
+traj_13,True,97,1,54,-0.0018,False,,,,,1,62,end@96,,True,90,0.0074,True,0.0072,True,False,False,,1.172,success,,,attrs.success == True
+traj_14,True,105,1,56,-0.0004,False,,,,,1,64,end@104,,True,96,0.0194,True,0.0091,True,False,False,,1.178,success,,,attrs.success == True
+traj_15,True,96,1,55,0.0,False,,,,,1,63,end@95,,True,89,0.0092,True,0.0078,True,False,False,,1.18,success,,,attrs.success == True
+traj_16,False,250,4,57,0.0007,False,,,,,2,65,open@143;end@249,143,True,132,0.1147,False,0.0061,True,False,False,,1.194,place_failure,released_at_goal,regrasp,opened the gripper inside the goal region at t=143; success predicate still false
+traj_17,True,127,1,56,0.0004,False,,,,,1,64,open@102,102,True,94,0.0487,True,0.0785,False,True,False,,1.195,success,,,attrs.success == True
+traj_18,True,92,1,54,0.0009,False,,,,,1,62,end@91,,True,85,0.0046,True,0.0109,True,False,False,,1.166,success,,,attrs.success == True
+traj_19,True,191,1,55,-0.0002,False,,,,,1,63,open@117,117,True,97,0.0314,True,0.0796,False,True,False,,1.177,success,,,attrs.success == True
+traj_20,True,89,1,55,-0.0005,False,,,,,1,63,end@88,,True,85,0.0046,True,0.0043,True,False,False,,1.167,success,,,attrs.success == True
+traj_21,True,98,1,55,-0.0028,False,,,,,1,63,end@97,,True,91,0.0095,True,0.005,True,False,False,,1.177,success,,,attrs.success == True
+traj_22,True,91,1,53,0.0009,False,,,,,1,61,end@90,,True,84,0.0079,True,0.0051,True,False,False,,1.165,success,,,attrs.success == True
+traj_23,True,104,1,55,-0.0002,False,,,,,1,63,end@103,,True,92,0.0033,True,0.005,True,False,False,,1.188,success,,,attrs.success == True
+traj_24,True,210,4,55,-0.0011,False,,,,,1,63,open@117,117,True,95,0.0222,True,0.0783,False,False,False,,1.181,success,,regrasp,attrs.success == True
+traj_25,True,126,1,55,-0.002,False,,,,,1,63,open@101,101,True,91,0.0345,True,0.0785,False,True,False,,1.182,success,,,attrs.success == True
+traj_26,False,250,4,64,0.0001,True,174,158,0.0261,0.0591,0,,,,False,,0.9779,False,0.0036,True,False,True,155,2.1,grasp_failure,no_committed_close,out_of_workspace;regrasp,never closed fully at the object height (hesitation / aborted closes); any full close happened in the air
+traj_27,False,250,4,124,0.0087,True,171,157,0.0512,0.09,0,,,,False,,1.0474,False,0.001,False,False,True,152,2.179,grasp_failure,no_committed_close,out_of_workspace;regrasp,never closed fully at the object height (hesitation / aborted closes); any full close happened in the air
+traj_28,False,250,2,56,-0.0002,True,214,200,0.0187,0.091,1,64,open@117,117,True,101,0.6157,False,0.001,False,False,True,226,1.191,place_failure,released_at_goal,out_of_workspace;regrasp,opened the gripper inside the goal region at t=117; success predicate still false
+traj_29,True,101,1,56,0.0011,False,,,,,1,65,end@100,,True,95,0.0145,True,0.0065,True,False,False,,1.182,success,,,attrs.success == True
+traj_30,True,101,1,54,0.0001,False,,,,,1,62,end@100,,True,93,0.0225,True,0.0083,True,False,False,,1.171,success,,,attrs.success == True
+traj_31,True,98,1,55,-0.0022,False,,,,,1,63,end@97,,True,91,0.0151,True,0.0063,True,False,False,,1.182,success,,,attrs.success == True
+traj_32,True,89,1,55,0.0024,False,,,,,1,63,end@88,,True,84,0.006,True,0.005,True,False,False,,1.172,success,,,attrs.success == True
+traj_33,True,91,1,53,0.0003,False,,,,,1,61,end@90,,True,86,0.0045,True,0.0041,True,False,False,,1.175,success,,,attrs.success == True
+traj_34,True,102,1,55,0.0012,False,,,,,1,63,end@101,,True,95,0.0275,True,0.0097,True,False,False,,1.174,success,,,attrs.success == True
+traj_35,False,250,1,56,-0.001,False,,,,,1,64,end@249,,True,109,0.025,True,0.0146,True,False,False,,1.185,place_failure,held_at_goal,,"still holding the object inside the goal region at timeout, never released"
+traj_36,True,95,1,54,-0.0018,False,,,,,1,62,end@94,,True,88,0.0037,True,0.0055,True,False,False,,1.17,success,,,attrs.success == True
+traj_37,False,250,3,63,0.0375,True,84,71,-0.0017,0.0357,0,,,,False,,0.0573,True,0.001,False,False,False,,1.174,grasp_failure,empty_close,regrasp;high_first_close,closed fully on nothing +0.036 m from the grasp height; no stable hold
+traj_38,True,92,1,54,0.0007,False,,,,,1,63,end@91,,True,85,0.0092,True,0.0144,True,False,False,,1.155,success,,,attrs.success == True
+traj_39,False,250,11,64,0.0006,True,179,166,0.0666,0.2025,0,,,,False,,0.2273,False,0.0616,False,True,True,196,1.623,grasp_failure,no_committed_close,out_of_workspace;regrasp,never closed fully at the object height (hesitation / aborted closes); any full close happened in the air
+traj_40,True,105,2,54,0.0068,False,,,,,1,64,open@104,104,True,94,0.002,True,0.0105,False,True,False,,1.176,success,,regrasp,attrs.success == True
+traj_41,True,100,1,55,0.007,False,,,,,1,63,end@99,,True,93,0.0086,True,0.0042,True,False,False,,1.176,success,,,attrs.success == True
+traj_42,False,250,2,55,0.0017,True,233,219,0.0026,0.0696,1,63,open@106,106,True,94,0.2325,False,0.0013,False,False,False,,1.183,place_failure,released_at_goal,regrasp,opened the gripper inside the goal region at t=106; success predicate still false
+traj_43,False,250,5,54,-0.0009,True,220,206,0.0243,0.0794,1,62,open@117,117,True,100,0.3666,False,0.001,False,False,True,227,1.173,place_failure,released_at_goal,out_of_workspace;regrasp,opened the gripper inside the goal region at t=117; success predicate still false
+traj_44,False,250,3,55,0.0029,False,,,,,1,63,open@128,128,True,97,0.0309,True,0.0781,False,True,False,,1.174,place_failure,released_at_goal,regrasp,opened the gripper inside the goal region at t=128; success predicate still false
+traj_45,True,105,1,57,-0.0009,False,,,,,1,65,open@101,101,True,91,0.0088,True,0.017,False,True,False,,1.185,success,,,attrs.success == True
+traj_46,True,113,1,55,-0.0003,False,,,,,1,64,end@112,,True,97,0.0165,True,0.0103,True,False,False,,1.177,success,,,attrs.success == True
+traj_47,True,95,1,57,0.0047,False,,,,,1,65,end@94,,True,88,0.0093,True,0.0042,True,False,False,,1.184,success,,,attrs.success == True
+traj_48,True,92,1,56,-0.0008,False,,,,,1,64,end@91,,True,85,0.0169,True,0.0055,True,False,False,,1.16,success,,,attrs.success == True
+traj_49,False,250,3,64,0.0285,False,,,,,1,81,end@249,,False,,0.7299,False,0.0049,True,False,True,165,1.982,transport_failure,carried_away,out_of_workspace;regrasp;high_first_close,"stable lifted hold, but never lowered into the goal region; first hold ended by 'end'"

@@ -1,0 +1,263 @@
+# LIBERO 轻量级 VLA 失败预测：环境与数据准备（第 0 阶段）
+
+UVA 机器人课程 Final Project。本阶段只做环境、基线运行和数据核查，**不训练任何模型**，也不修改 VLA 权重和 LIBERO 的成功条件。
+
+- VLA：[`lerobot/smolvla_libero`](https://huggingface.co/lerobot/smolvla_libero)（冻结使用）
+- 数据：[`notmuch2/eVTA0_datasets`](https://huggingface.co/datasets/notmuch2/eVTA0_datasets)（只下载目标任务）
+- 环境：[`huggingface/lerobot`](https://github.com/huggingface/lerobot) 的 LIBERO 集成
+- 任务：LIBERO-Spatial `pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate`
+- 组内计划（分工、目标、实验、指标）：[`docs/team_plan.md`](docs/team_plan.md)
+
+## 队友快速上手
+
+仓库里不含 eVTA0 的 HDF5 数据（每个任务 2–3 GB），clone 之后用脚本下载，脚本会自动校验 SHA256：
+
+```bash
+git clone <仓库地址> vla_failure_prediction
+cd vla_failure_prediction
+bash scripts/download_evta0.sh        # 只下主任务"盘子旁"，2.3 GB
+bash scripts/download_evta0.sh all    # 加上饼干盒任务，共 5.2 GB
+pip install -r requirements-data.txt  # 数据脚本需要的包（00、03–06）
+```
+
+- Windows 上用 Git Bash 运行上面的 `bash` 命令。
+- LeRobot、LIBERO 和 SmolVLA 只能在 Linux 上安装（WSL2、实验室服务器或 Rivanna），步骤见下文"WSL2"一节和 `scripts/wsl_setup.sh`。
+- 已有的结果（统计 CSV、失败分类表、每条轨迹的关键帧图）都在 `outputs/` 里，不用重跑也能直接看。
+
+## 当前状态
+
+| 步骤 | 状态 | 产物 |
+|---|---|---|
+| 1 环境检查 | ✅ Windows 侧完成；**WSL2 未安装** | `reports/env_check_windows.json`, `reports/env_check_report.md` |
+| 2 安装 LeRobot + LIBERO | ⛔ 受阻：LIBERO 只支持 Linux，需要先装 WSL2 | `scripts/wsl_setup.sh`（已写好，未运行） |
+| 3 列出任务 ID | ⚠️ 只做了源码静态读取，待 WSL 内用官方包复核 | `scripts/01_list_libero_tasks.py` |
+| 4 运行 SmolVLA 一次 | ⛔ 受阻（依赖第 2 步） | `scripts/02_run_smolvla_once.sh`, `scripts/02b_postprocess_run.py` |
+| 5 只下载目标 HDF5 | ✅ 2,304,643,178 字节，SHA256 与 HF LFS ETag 一致 | `data/evta0/…`, `outputs/evta0_sha256.txt` |
+| 6 读取 HDF5 并统计 | ✅ | `outputs/evta0/*` |
+| 7 失败类型分类（eVTA0 17 条失败） | ✅ 规则分类 + 逐条看图核对 | `scripts/04_failure_taxonomy.py`, `outputs/failure_types/*`, `data/labels/failure_types_manual.csv` |
+| 7b 饼干盒任务 19 条失败：四类 + Timeout | ✅ 规则判定 + 逐条看图复核，并生成论文表格 | `scripts/06_failure_categories.py`, `outputs/failure_categories_cookie_box/*`, `data/labels/cookie_box_failure_review.csv` |
+| 8 SmolVLA 运行的失败分类 | ⛔ 受阻（依赖第 4 步） | 02 脚本默认开启 `--eval.recording=true`，以记录每一步的状态 |
+
+## 目录
+
+```
+vla_failure_prediction/
+├── README.md
+├── requirements-data.txt        # 数据脚本需要的包
+├── docs/                        # 组内计划 team_plan.md 及其附录
+├── scripts/
+│   ├── download_evta0.sh        # 下载 eVTA0 HDF5 并校验 SHA256
+│   ├── 00_env_check.py          # 环境检查（只用标准库，Windows / WSL 都能跑）
+│   ├── wsl_setup.sh             # WSL 内安装 LeRobot[smolvla,libero]，并记录版本
+│   ├── 01_list_libero_tasks.py  # 从已安装的 LIBERO 列出 libero_spatial 的任务
+│   ├── 02_run_smolvla_once.sh   # 官方 lerobot-eval，目标任务 1 个 episode
+│   ├── 02b_postprocess_run.py   # 从 eval 输出中提取视频、截图和成功结果
+│   ├── 03_inspect_evta0.py      # HDF5 schema、标签来源一致性检查、统计 CSV、示例图像
+│   ├── 04_failure_taxonomy.py   # 基于状态的规则失败分类、关键帧+曲线图、与人工标注对比
+│   ├── 05_task_frame_compare.py # 单任务：多来源标签核对 + 成功/失败 2×3 真实帧对比图（只读）
+│   └── 06_failure_categories.py # 失败四分类（Missed Grasp / Dropped / Wrong Placement / Unclear）+ Timeout，输出论文表
+├── data/
+│   ├── evta0_meta/              # README、标签 CSV、augmentation_report.json（共约 2 MB）
+│   ├── labels/                  # 人工/看图标注的失败类型 CSV
+│   └── evta0/libero_spatial/    # HDF5 数据（不进 git，用 download_evta0.sh 下载）
+├── outputs/evta0/               # 统计 CSV、inspection.json、成功/失败示例 PNG + GIF
+└── reports/                     # 环境报告、版本记录
+```
+
+## 第 3 步：任务 ID（初步结果）
+
+本地的上游 LIBERO 克隆（`../third_party/libero`，commit `8f1084e`）里，`libero_suite_task_map.py` 按如下顺序列出 `libero_spatial`，默认 `task_order_index=0` 对应的顺序是 `[0..9]`：
+
+| id | name |
+|---|---|
+| 0 | pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate |
+| 1 | pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate |
+| 2 | pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate |
+| 3 | pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate |
+| 4 | pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate |
+| 5 | pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate |
+| 6 | pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate |
+| 7 | pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate |
+| **8** | **pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate** ← 目标 |
+| 9 | pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate |
+
+目标任务存在。这是静态读源码得到的结果，LeRobot 实际安装的 LIBERO 包需要用 `01_list_libero_tasks.py` 再确认一次；`02_run_smolvla_once.sh` 会读那份输出，不使用写死的 8。
+
+⚠️ eVTA0 HDF5 里这个任务的 `task_index` 是 **36**，它是 eVTA0 自己对 40 个任务的编号，**不是** `--env.task_ids` 用的下标，两者不能混用。
+
+## 第 5–6 步：eVTA0 数据核查结果
+
+### 真实字段（以 `traj_0` 为例）
+
+| 字段 | shape | dtype |
+|---|---|---|
+| `obs_main_images` / `next_obs_main_images` | (T, 256, 256, 3) | **float32**，取值 [0, 1]，都是 k/255 |
+| `obs_wrist_images` / `next_obs_wrist_images` | (T, 256, 256, 3) | float32 |
+| `obs_robot_states` / `next_obs_robot_states` | (T, 8) | float32 |
+| `actions` | (T, 7) | float64 |
+| `rewards` | (T,) | float32 |
+| `dones` | (T,) | bool |
+
+和 eVTA0 README 的出入：README 写的是图像为 uint8，并且没有列出 `next_obs_*` 和 `*_robot_states`。实际 HDF5 中图像是 float32，这两类字段也存在。全部字段压缩方式都是 gzip。
+组属性包括 `success`, `task_index`, `task_prompt`, `pre_srpo_aligned_terminal_reward`, `pre_vjepa2_terminal_reward`, `augmented_terminal_reward`, `success_min_distance` 等。完整列表见 `outputs/evta0/inspection.json`。
+
+### 统计（`outputs/evta0/summary_stats.csv`）
+
+| split | 成功 | 失败 | 成功轨迹长度 T（min/中位/max） | 失败轨迹长度 T |
+|---|---|---|---|---|
+| all | 33 | 17 | 89 / 98 / 210 | 全部 250 |
+| train | 26 | 14 | 89 / 96 / 191 | 全部 250 |
+| eval | 7 | 3 | 93 / 102 / 210 | 全部 250 |
+
+逐轨迹明细见 `outputs/evta0/trajectory_stats.csv`。
+
+### 标签来源与终止条件（12 项一致性检查，50/50 全部通过）
+
+- **原始二值标签**：`attrs.success`，和 `pre_srpo_aligned_terminal_reward`、`pre_vjepa2_terminal_reward`、split CSV 的 `success`、`augmentation_report.json` 的 `original_terminal_reward` 完全一致，取值只有 0 或 1。
+- **`rewards[-1]` 不是原始标签**：成功轨迹 = 1.0；失败轨迹被改写成软目标 `0.6*sigmoid(10*(0.5-normalized_distance))`，本任务失败轨迹的取值范围是 0.004–0.596。这是 eVTA0 用 V-JEPA2 + DBSCAN 做的数据增强（见 `augmentation_report.json` 的 `reward_mapping`）。**做失败预测时应该用 `attrs.success` 作为标签，不要用 `rewards[-1] > 0.5`。**
+- **终止条件**：每条轨迹只有最后一帧 `dones=True`，非终止步 reward 全为 0。失败轨迹长度都是 250，说明失败都是**跑满 250 步截断**；成功轨迹在 89–210 步提前结束。
+- **成功判定的来源**：eVTA0 代码（`evta0/augment.py: iter_rollouts`）在没有 `success` 属性时，用原始 `rewards[-1] > 0.5` 判定成功。原始 0/1 reward 来自采集时的 LIBERO 环境，但仓库和数据卡都**没有说明**用哪个策略采集，也没有给出最大步数的配置。RLinf 集成配置里用的是 pi0.5 SFT，但这**不能证明**数据就是 pi0.5 采集的。
+- **动作尺度**：`actions` 的取值范围是 [-7.43, 5.14]，超出 LIBERO 的 `Box(-1,1)`。所以这些不是 SmolVLA/LeRobot 约定下的归一化动作，和 SmolVLA rollouts 做对比之前要先弄清楚。
+
+### 示例图像
+
+- 成功：`outputs/evta0/success_traj_0_frames.png`、`success_traj_0_main.gif`（T=92）
+- 失败：`outputs/evta0/failure_traj_2_frames.png`、`failure_traj_2_main.gif`（T=250）
+
+图像都按存储原样显示：主相机画面是正的；腕部相机画面里饼干盒上的文字看起来是镜像的。数据集没有写明图像方向约定。
+
+## 第 7 步：失败类型分类（不训练任何模型）
+
+### 方法
+
+`scripts/04_failure_taxonomy.py` 只用 HDF5 里的真实字段：`obs_robot_states`（末端 xyz、夹爪两指 qpos）和 `actions[:,6]`（夹爪开合指令）。参考量只用 **33 条成功轨迹**标定，全部写在 `outputs/failure_types/calibration.json` 里：
+- 抓取高度：成功轨迹的中位抓取高度
+- 目标区（盘子）：成功轨迹最终末端 xy 的中位数为中心，半径 = 最大偏差 + 3 cm，且高度 ≤ 成功轨迹最终高度最大值 + 3 cm
+- 工作区：成功轨迹末端位置的包围盒，每边外扩 15 cm
+- 空抓阈值：指宽 ≤ 3 mm（成功持握时最小 3.6 mm；看图确认的空抓为 1.0–2.6 mm）
+
+所有阈值集中在脚本顶部的 `CFG` 中。
+
+| 主类型 | 子类型 | 定义 |
+|---|---|---|
+| `grasp_failure` | `empty_close` | 在碗的高度附近合拢、而且合拢前手臂没有上升，手指之间却是空的（没对准） |
+| | `no_committed_close` | 在碗上方徘徊、合拢中途放弃，始终没在碗的高度真正合拢；如果后来合拢，也是在空中 |
+| `transport_failure` | `dropped` / `released_early` / `carried_away` | 稳定抓起了物体，但从未把它放低到目标区 |
+| `place_failure` | `released_at_goal` | 在目标区松开了夹爪，但 LIBERO 的成功判定仍为假 |
+| | `held_at_goal` | 拿着物体停在目标区直到超时，从未松开 |
+| | `left_goal` | 拿着物体进入了目标区，又带着它离开 |
+
+附加标记（可以和任何类型同时出现）：`out_of_workspace`（越出工作区）、`regrasp`（多次合拢）、`high_first_close`（第一次合拢比成功抓取高度高 ≥ 2 cm）。
+
+### 结果（`outputs/failure_types/failure_types_final.csv`）
+
+| 类型 | 条数 | 轨迹 |
+|---|---|---|
+| place_failure / released_at_goal | 8 | 3, 4, 8, 16, 28, 42, 43, 44 |
+| grasp_failure / no_committed_close | 4 | 5, 26, 27, 39 |
+| grasp_failure / empty_close | 3 | 2, 9, 37 |
+| place_failure / held_at_goal | 1 | 35 |
+| transport_failure / carried_away | 1 | 49 |
+
+- 17 条失败中有 9 条带 `out_of_workspace` 标记：手臂在失败后期飞出工作区，最高到 z = 2.1 m。
+- **在目标区松手的 8 条**：看放大图，碗都**歪斜地搭在盘沿上**，或者被拉下了盘子。这是看图得出的判断；数据里没有物体位姿，无法从状态上确认 `check_success` 为什么是假。
+- **与人工核对的一致性**：类型 17/17，子类型 17/17。但人工标注（`data/labels/failure_types_manual.csv`）由 Claude 看 10 帧关键帧和放大图完成，而且规则是在看过这些图之后迭代修正的（共 3 轮：加入平台期条件、目标区高度条件、合拢起点与上升量条件）。所以这个一致率**只说明规则复现了人工判断，不是在新数据上的准确率**。建议你抽查 `outputs/failure_types/sheets/*.png`。
+- **反向检查**：33 条成功轨迹中，33 条被识别出稳定持握、33 条被识别出“持物到达目标区”，0 条越出工作区。
+
+### 对后续训练的影响（已核实的差异）
+
+| 项 | eVTA0（本任务） | SmolVLA + LeRobot（源码 `main@d490e47`） |
+|---|---|---|
+| 采集策略 | 未公开 | `lerobot/smolvla_libero` |
+| 最大步数 | 250（失败都在 250 步截断） | `TASK_SUITE_MAX_STEPS["libero_spatial"] = 280` |
+| 图像 | 256×256，float32 [0,1] | 默认 360×360 uint8，代码里旋转 180° |
+| 动作范围 | [-7.43, 5.14] | `Box(-1, 1, (7,))` |
+| 状态 | 8 维（末端位置、轴角、夹爪 qpos） | 8 维，定义相同 |
+| 成功判定 | 原始 0/1，来自采集时的环境 | `env.check_success()`，成功即终止 |
+
+本任务只有 50 条轨迹（33 成功 / 17 失败），而且失败类型最多的一类也只有 8 条。直接拿它训练 CNN+MLP 或 CNN+GRU 的多类失败分类，样本量太小。
+
+## 附：“饼干盒旁的黑碗”任务的标签核对与对比图
+
+任务为 `pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate`，eVTA0 `task_index` = 30。HDF5 是按需额外下载的：2,902,839,091 字节，SHA256 `cd18b4ce…3e24e32`，与 HF LFS ETag 一致。
+
+- **成功/失败数量**：**31 成功 / 19 失败**。HDF5 `attrs.success`、`pre_srpo_aligned_terminal_reward`、`rewards[-1]==1`、split CSV、augmentation report 五个来源给出的数字完全相同。eval manifest 只含 10 条，为 8 成功 / 2 失败。逐条轨迹核对 **50/50 一致**。
+- **轨迹长度**：成功轨迹 95–208 步（中位 104）；失败轨迹全部 250 步。
+- **示例轨迹**：成功 `traj_3`（T=107），失败 `traj_29`（T=250）。规则是取标签全部一致、且出现在 eval manifest 中、编号最小的那一条。
+- **取帧**：起始、中间、结束三帧分别是 t = 0、(T−1)//2、T−1，全部取自 `obs_main_images` 的存储帧。保存的 PNG 与 HDF5 像素逐值一致（误差 0）。
+- **对比图**：3000×2240 px，256 px 原图用最近邻放大，没有插值，没有仿真渲染。
+- 产物在 `outputs/task_compare/<task>/`：对比 PNG、6 张原分辨率帧、`data_check_report.md/json`、`per_trajectory_labels.csv`。
+- 看图观察（未经状态验证）：`traj_29` 结束时，碗歪斜地搭在盘沿上，与“盘子旁”任务中 `released_at_goal` 类失败的样子相同。
+
+### 饼干盒任务 19 条失败的四类划分（`scripts/06_failure_categories.py`）
+
+| 类别 | 条数 | 占 19 条失败 | 轨迹 ID |
+|---|---:|---:|---|
+| Missed Grasp | 0 | 0.0% | – |
+| Dropped Object | 0 | 0.0% | – |
+| Wrong Placement | 18 | 94.7% | 2, 10, 12, 13, 19, 21, 22, 24, 25, 29, 32, 35, 38, 39, 42, 44, 45, 49 |
+| Other/Unclear | 1 | 5.3% | 46 |
+| Timeout（单独统计，可与上面重叠） | 19 | 100.0% | 全部 19 条 |
+
+判定依据（HDF5 里**没有物体位姿**，所以“物体运动”只能间接判断）：
+
+- **抓对了碗**：19 条失败的闭合位置都在成功轨迹抓取中位点 0.3–2.1 cm 以内。
+- **碗是否跟着夹爪走**：抬升和搬运过程中，腕部相机里黄色碗沿的像素行位置基本不动（变化 1–6 px，对应相机移动 0.10–0.15 m）。成功轨迹的这个值 ≤ 8 px。碗如果留在桌上，碗沿会随相机高度大幅移动。
+- **Wrong Placement**：在盘子上方（距目标中心 0.1–2.0 cm）、t=98–110 时张开夹爪，之后碗一直在盘子上但偏离中心（看图判断，其中 10 条明显搭在盘沿上，8 条只能看出偏心）。LIBERO 一判定成功就会终止 episode，而这些轨迹在之后 140 步以上都没有成功。
+- **traj_46 → Other/Unclear**：夹爪只夹住了碗沿（夹爪开口 1.9–2.4 cm，成功轨迹为 0.36–0.61 cm）。t=78 时碗沿在腕部图像中突跳 45 px，同时夹爪开口塌到空夹的宽度，碗落回原位。打滑前夹爪最多上升 5 cm，但无法确定碗是否真正离开过桌面，所以 Missed Grasp 和 Dropped Object 都有可能。按要求不做猜测，记为 Unclear。纯规则判为 Missed Grasp，这是规则与最终标签唯一不一致的一条（一致率 18/19）。
+- **Timeout**：19 条都跑满 250 步，只有最后一步 `done=True`，且未成功。成功轨迹最长 208 步。250 是从数据里观察到的最大长度，eVTA0 没有写明步数上限。
+- 看图结论（碗沿是否压在盘沿、清晰还是只看出偏心）由 Claude 在 256 px 图像上判断，记录在 `data/labels/cookie_box_failure_review.csv`，未经独立人工复核。
+
+产物（`outputs/failure_categories_cookie_box/`）：
+
+- `failure_categories_per_trajectory.csv`：逐条证据与理由
+- `failure_category_summary.csv`
+- `failure_category_table.tex`：booktabs + tabularx，已用 pdflatex 编译验证
+- `failure_category_table.png` 和 `.md`
+- `run_meta.json`
+
+## 复现命令
+
+### Windows（数据部分，已实际运行）
+
+```bash
+cd /e/vla_failure_prediction
+python scripts/00_env_check.py
+# 只下载目标任务 HDF5（支持断点续传）
+curl -L -C - -o data/evta0/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5 \
+  https://huggingface.co/datasets/notmuch2/eVTA0_datasets/resolve/main/data/libero/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5
+# 标签/元数据（小文件）
+B=https://huggingface.co/datasets/notmuch2/eVTA0_datasets/resolve/main
+for f in README.md data/libero/dataset_metadata.json data/libero/augmentation_report.json \
+         eval/libero/demonstrations/progress_trajectory_ids.csv \
+         eval/libero/policy_rollouts/policy400_terminal_manifest.csv \
+         train/libero/libero_trajectory_split.csv; do curl -sL -o data/evta0_meta/$(basename $f) $B/$f; done
+python scripts/03_inspect_evta0.py --hdf5 data/evta0/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5
+python scripts/04_failure_taxonomy.py --hdf5 data/evta0/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5 --manual data/labels/failure_types_manual.csv
+# 饼干盒任务：先用同样的 curl 命令下载 ..._next_to_the_cookie_box_..._data.hdf5，再运行
+COOKIE=data/evta0/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_data.hdf5
+python scripts/05_task_frame_compare.py --hdf5 $COOKIE
+python scripts/04_failure_taxonomy.py --hdf5 $COOKIE --out outputs/failure_types_cookie_box
+python scripts/06_failure_categories.py --hdf5 $COOKIE \
+  --features outputs/failure_types_cookie_box/features_and_auto_labels.csv \
+  --review data/labels/cookie_box_failure_review.csv --out outputs/failure_categories_cookie_box
+```
+
+实际使用的解释器是 `E:\Anaconda3-2024.10-1-Windows-x86_64\python.exe`（Python 3.12.7，h5py 3.11.0，numpy 1.26.4，Pillow 10.4.0）。
+
+### WSL2（第 2–4 步，尚未运行）
+
+1. 在**管理员** PowerShell 中安装 WSL2，然后重启。因为 C 盘空间不足，发行版装到 E 盘：
+   ```powershell
+   wsl --install --no-distribution
+   # 重启后
+   wsl --install -d Ubuntu-24.04 --location E:\WSL\Ubuntu-24.04
+   ```
+2. 进入 Ubuntu 后执行：
+   ```bash
+   cd /mnt/e/vla_failure_prediction
+   bash scripts/wsl_setup.sh 2>&1 | tee reports/wsl_setup.log
+   source ~/miniforge3/etc/profile.d/conda.sh && conda activate lerobot
+   python scripts/01_list_libero_tasks.py
+   bash scripts/02_run_smolvla_once.sh
+   ```

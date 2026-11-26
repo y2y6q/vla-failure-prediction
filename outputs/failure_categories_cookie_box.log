@@ -1,0 +1,47 @@
+{
+  "hdf5": "data\\evta0\\libero_spatial\\pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_data.hdf5",
+  "task_prompt": "pick up the black bowl next to the cookie box and place it on the plate",
+  "n_failures": 19,
+  "max_episode_length_in_data": 250,
+  "max_success_length": 208,
+  "reference_from_successes": {
+    "success_grasp_xy_median": [
+      0.10620000213384628,
+      -0.031300000846385956
+    ],
+    "success_grasp_xy_dev_max_m": 0.022,
+    "success_final_eef_z_median_m": 0.9518,
+    "goal_center_xy": [
+      0.08224097639322281,
+      0.24490490555763245
+    ],
+    "goal_radius_m": 0.09906102454147345
+  },
+  "cfg": {
+    "RIM_RGB_MIN": [
+      0.6,
+      0.6
+    ],
+    "RIM_B_MAX": 0.4,
+    "CARRY_START_OFFSET": 12,
+    "CARRY_END_MARGIN": 3,
+    "RIGID_RIM_MAX_PX": 10,
+    "SLIP_JUMP_PX": 30,
+    "SLIP_MAX_DZ": 0.01,
+    "SLIP_SETTLE_LAG": 3,
+    "SLIP_SETTLED_DW": 0.003
+  },
+  "auto_vs_final_agreement": "18/19",
+  "disagreements": [
+    {
+      "traj_key": "traj_46",
+      "auto_category": "Missed Grasp",
+      "category": "Other/Unclear"
+    }
+  ]
+}
+{'category': 'Missed Grasp', 'count': 0, 'percent_of_failures': 0.0, 'trajectory_ids': '', 'decision_basis': "Criterion: bowl never lifted with the gripper. No trajectory met it unambiguously (traj 46 is a candidate, see Other/Unclear); every failure closed the gripper at the target bowl (grasp xy within 0.3–2.1 cm of the successes' median grasp point)."}
+{'category': 'Dropped Object', 'count': 0, 'percent_of_failures': 0.0, 'trajectory_ids': '', 'decision_basis': 'Criterion: bowl lifted and carried, then lost before the goal region. No trajectory met it unambiguously (traj 46 is a candidate, see Other/Unclear).'}
+{'category': 'Wrong Placement', 'count': 18, 'percent_of_failures': 94.7, 'trajectory_ids': '2 10 12 13 19 21 22 24 25 29 32 35 38 39 42 44 45 49', 'decision_basis': 'Bowl carried rigidly (wrist-view rim row varies 1–6 px over 0.10–0.15 m of camera travel); gripper opened over the plate (t=98–110, 0.1–2.0 cm from the goal centre); bowl stays on the plate but off-centre, success never triggers in the remaining 140+ steps.'}
+{'category': 'Other/Unclear', 'count': 1, 'percent_of_failures': 5.3, 'trajectory_ids': '46', 'decision_basis': 'traj 46: rim pinch, bowl slipped at t=78 after ≤5 cm of gripper rise and landed back at its start; lift-off cannot be verified without object pose, so Missed Grasp vs Dropped Object is ambiguous.'}
+{'category': 'Timeout (overlapping)', 'count': 19, 'percent_of_failures': 100.0, 'trajectory_ids': '2 10 12 13 19 21 22 24 25 29 32 35 38 39 42 44 45 46 49', 'decision_basis': 'Episode ran to the maximum stored length (250 steps; all successes end by step 208) with only the last done flag set and no success.'}

@@ -1,0 +1,43 @@
+reference: {
+ "success_close_z_median": 0.9154049754142761,
+ "goal_center_xy": [
+  0.045442577451467514,
+  0.14713609218597412
+ ],
+ "goal_radius": 0.0786805907675524,
+ "goal_z_max": 1.007017104625702,
+ "workspace_lo": [
+  -0.36836455166339876,
+  -0.16856332644820213,
+  0.7626386046409607
+ ],
+ "workspace_hi": [
+  0.22180217653512954,
+  0.45874097347259524,
+  1.3451959133148192
+ ],
+ "n_success_used": 33
+}
+sanity on successes: {'success_with_stable_hold': 33, 'success_reached_goal_holding': 33, 'success_out_of_workspace': 0, 'n_success': 33}
+
+traj_2   grasp_failure     empty_close      flags=regrasp;high_first_close                 close@69 dz=0.0391 holds=0 goal_hold@None ends= final_d=0.0504 w_end=0.001
+traj_3   place_failure     released_at_goal flags=regrasp                                  close@57 dz=0.0006 holds=1 goal_hold@95 ends=open@113 final_d=0.0784 w_end=0.0508
+traj_4   place_failure     released_at_goal flags=out_of_workspace;regrasp                 close@56 dz=0.0002 holds=1 goal_hold@90 ends=open@103 final_d=0.6453 w_end=0.0012
+traj_5   grasp_failure     no_committed_close flags=out_of_workspace;regrasp                 close@69 dz=0.0073 holds=0 goal_hold@None ends= final_d=0.7886 w_end=0.0017
+traj_8   place_failure     released_at_goal flags=regrasp                                  close@56 dz=0.0013 holds=2 goal_hold@112 ends=open@123;open@202 final_d=0.0709 w_end=0.0245
+traj_9   grasp_failure     empty_close      flags=out_of_workspace;regrasp                 close@59 dz=0.011 holds=0 goal_hold@None ends= final_d=1.5922 w_end=0.0785
+traj_16  place_failure     released_at_goal flags=regrasp                                  close@57 dz=0.0007 holds=2 goal_hold@132 ends=open@143;end@249 final_d=0.1147 w_end=0.0061
+traj_26  grasp_failure     no_committed_close flags=out_of_workspace;regrasp                 close@64 dz=0.0001 holds=0 goal_hold@None ends= final_d=0.9779 w_end=0.0036
+traj_27  grasp_failure     no_committed_close flags=out_of_workspace;regrasp                 close@124 dz=0.0087 holds=0 goal_hold@None ends= final_d=1.0474 w_end=0.001
+traj_28  place_failure     released_at_goal flags=out_of_workspace;regrasp                 close@56 dz=-0.0002 holds=1 goal_hold@101 ends=open@117 final_d=0.6157 w_end=0.001
+traj_35  place_failure     held_at_goal     flags=                                         close@56 dz=-0.001 holds=1 goal_hold@109 ends=end@249 final_d=0.025 w_end=0.0146
+traj_37  grasp_failure     empty_close      flags=regrasp;high_first_close                 close@63 dz=0.0375 holds=0 goal_hold@None ends= final_d=0.0573 w_end=0.001
+traj_39  grasp_failure     no_committed_close flags=out_of_workspace;regrasp                 close@64 dz=0.0006 holds=0 goal_hold@None ends= final_d=0.2273 w_end=0.0616
+traj_42  place_failure     released_at_goal flags=regrasp                                  close@55 dz=0.0017 holds=1 goal_hold@94 ends=open@106 final_d=0.2325 w_end=0.0013
+traj_43  place_failure     released_at_goal flags=out_of_workspace;regrasp                 close@54 dz=-0.0009 holds=1 goal_hold@100 ends=open@117 final_d=0.3666 w_end=0.001
+traj_44  place_failure     released_at_goal flags=regrasp                                  close@55 dz=0.0029 holds=1 goal_hold@97 ends=open@128 final_d=0.0309 w_end=0.0781
+traj_49  transport_failure carried_away     flags=out_of_workspace;regrasp;high_first_close close@64 dz=0.0285 holds=1 goal_hold@None ends=end@249 final_d=0.7299 w_end=0.0049
+
+counts: {('grasp_failure', 'empty_close'): 3, ('place_failure', 'released_at_goal'): 8, ('grasp_failure', 'no_committed_close'): 4, ('place_failure', 'held_at_goal'): 1, ('transport_failure', 'carried_away'): 1}
+
+agreement with manual labels: type 17/17, subtype 17/17

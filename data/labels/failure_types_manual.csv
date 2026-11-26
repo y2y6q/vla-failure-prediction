@@ -1,0 +1,18 @@
+traj_key,manual_type,manual_subtype,visual_confidence,note
+traj_2,grasp_failure,empty_close,high,closed about 4 cm above grasp height and missed the bowl; hovered empty near the plate until timeout
+traj_3,place_failure,released_at_goal,medium,bowl released on the plate but left tilted on the plate rim; arm later moved away
+traj_4,place_failure,released_at_goal,medium,bowl released tilted on the plate rim; later regrasp attempt and the arm swung out of the workspace
+traj_5,grasp_failure,no_committed_close,high,hovered at bowl height with aborted close commands; rose out of the workspace and closed on air
+traj_8,place_failure,released_at_goal,medium,released at the plate and the bowl tipped onto its side on the rim; repeated regrasps at the goal until timeout
+traj_9,grasp_failure,empty_close,medium,partial closes at the bowl then a full close while starting to lift; bowl not between the fingers; then left the workspace
+traj_16,place_failure,released_at_goal,medium,released briefly at the plate then regrasped and lifted the bowl again; still holding at timeout
+traj_26,grasp_failure,no_committed_close,high,hovered at the bowl and never closed on it; rose out of the workspace and closed on air
+traj_27,grasp_failure,no_committed_close,high,hovered at the bowl and never closed on it; rose out of the workspace and closed on air
+traj_28,place_failure,released_at_goal,medium,bowl left tilted on the plate rim; later regrasp and the arm left the workspace
+traj_35,place_failure,held_at_goal,high,lowered the held bowl onto the plate and held it there for about 120 steps without releasing
+traj_37,grasp_failure,empty_close,high,closed about 4 cm above grasp height and missed; hovered empty near the plate
+traj_39,grasp_failure,no_committed_close,medium,hovered with partial closes and missed laterally (bowl at the edge of the wrist view); rose and closed on air
+traj_42,place_failure,released_at_goal,medium,bowl left tilted on the plate; later regrasp pulled it partly off
+traj_43,place_failure,released_at_goal,medium,bowl left tilted on the plate; later regrasp pulled it off the plate edge
+traj_44,place_failure,released_at_goal,medium,bowl rests tilted on the plate rim with the gripper open above it
+traj_49,transport_failure,carried_away,high,grasped the bowl by the rim and carried it up and out of the workspace; never lowered onto the plate

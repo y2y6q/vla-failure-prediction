@@ -1,0 +1,8 @@
+* text=auto
+# Shell scripts run on Linux / WSL / Rivanna and must keep LF endings.
+*.sh text eol=lf
+*.png binary
+*.gif binary
+*.jpg binary
+*.pdf binary
+*.hdf5 binary

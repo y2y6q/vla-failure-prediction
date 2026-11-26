@@ -1,0 +1,43 @@
+reference: {
+ "success_close_z_median": 0.9210088849067688,
+ "goal_center_xy": [
+  0.08224097639322281,
+  0.24490490555763245
+ ],
+ "goal_radius": 0.09906102454147345,
+ "goal_z_max": 1.0118719625473023,
+ "workspace_lo": [
+  -0.36608912944793703,
+  -0.19792751744389533,
+  0.7641482710838318
+ ],
+ "workspace_hi": [
+  0.28392296433448794,
+  0.4209813714027405,
+  1.3456052780151366
+ ],
+ "n_success_used": 31
+}
+sanity on successes: {'success_with_stable_hold': 31, 'success_reached_goal_holding': 31, 'success_out_of_workspace': 0, 'n_success': 31}
+
+traj_2   place_failure     released_at_goal flags=regrasp                                  close@46 dz=0.0005 holds=1 goal_hold@100 ends=open@110 final_d=0.0367 w_end=0.0788
+traj_10  place_failure     released_at_goal flags=regrasp                                  close@47 dz=0.0001 holds=1 goal_hold@92 ends=open@104 final_d=0.023 w_end=0.0744
+traj_12  place_failure     released_at_goal flags=                                         close@46 dz=0.0007 holds=1 goal_hold@92 ends=open@103 final_d=0.0594 w_end=0.0797
+traj_13  place_failure     released_at_goal flags=regrasp                                  close@45 dz=-0.0006 holds=1 goal_hold@93 ends=open@104 final_d=0.0755 w_end=0.0784
+traj_19  place_failure     released_at_goal flags=                                         close@46 dz=0.0018 holds=1 goal_hold@91 ends=open@101 final_d=0.0395 w_end=0.0791
+traj_21  place_failure     released_at_goal flags=regrasp                                  close@45 dz=-0.0003 holds=1 goal_hold@89 ends=open@101 final_d=0.0359 w_end=0.0528
+traj_22  place_failure     released_at_goal flags=regrasp                                  close@45 dz=-0.0026 holds=1 goal_hold@94 ends=open@104 final_d=0.0371 w_end=0.0752
+traj_24  place_failure     released_at_goal flags=                                         close@46 dz=0.0004 holds=1 goal_hold@95 ends=open@105 final_d=0.0391 w_end=0.0806
+traj_25  place_failure     released_at_goal flags=out_of_workspace;regrasp                 close@46 dz=0.0007 holds=1 goal_hold@90 ends=open@101 final_d=0.2291 w_end=0.0022
+traj_29  place_failure     released_at_goal flags=regrasp                                  close@46 dz=0.0004 holds=1 goal_hold@90 ends=open@102 final_d=0.0301 w_end=0.0414
+traj_32  place_failure     released_at_goal flags=regrasp                                  close@46 dz=-0.0015 holds=1 goal_hold@92 ends=open@103 final_d=0.0883 w_end=0.0318
+traj_35  place_failure     released_at_goal flags=regrasp                                  close@48 dz=0.0 holds=1 goal_hold@96 ends=open@106 final_d=0.0221 w_end=0.0573
+traj_38  place_failure     released_at_goal flags=regrasp                                  close@46 dz=0.0022 holds=1 goal_hold@94 ends=open@105 final_d=0.0485 w_end=0.0318
+traj_39  place_failure     released_at_goal flags=                                         close@46 dz=0.0009 holds=1 goal_hold@92 ends=open@101 final_d=0.0529 w_end=0.0679
+traj_42  place_failure     released_at_goal flags=                                         close@46 dz=-0.0006 holds=1 goal_hold@96 ends=open@106 final_d=0.071 w_end=0.0795
+traj_44  place_failure     released_at_goal flags=regrasp                                  close@46 dz=0.0002 holds=1 goal_hold@89 ends=open@101 final_d=0.1332 w_end=0.0128
+traj_45  place_failure     released_at_goal flags=regrasp                                  close@46 dz=0.0005 holds=1 goal_hold@92 ends=open@103 final_d=0.0403 w_end=0.0316
+traj_46  grasp_failure     empty_close      flags=regrasp                                  close@48 dz=-0.0031 holds=0 goal_hold@None ends= final_d=0.1118 w_end=0.0791
+traj_49  place_failure     released_at_goal flags=regrasp                                  close@46 dz=0.001 holds=1 goal_hold@87 ends=open@98 final_d=0.0281 w_end=0.0775
+
+counts: {('place_failure', 'released_at_goal'): 18, ('grasp_failure', 'empty_close'): 1}

@@ -1,0 +1,23 @@
+# eVTA0 trajectories: 2–4 GB per task. Download them with scripts/download_evta0.sh.
+data/evta0/
+
+# Any future large data, recordings and model files
+*.hdf5
+*.h5
+*.mp4
+*.safetensors
+*.pt
+*.pth
+checkpoints/
+recordings/
+wandb/
+
+# Python / editor / OS clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv*/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

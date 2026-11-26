@@ -1,0 +1,42 @@
+{
+  "hdf5": "data\\evta0\\libero_spatial\\pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_data.hdf5",
+  "task_prompt": "pick up the black bowl next to the cookie box and place it on the plate",
+  "n_failures": 19,
+  "max_episode_length_in_data": 250,
+  "max_success_length": 208,
+  "reference_from_successes": {
+    "success_grasp_xy_median": [
+      0.10620000213384628,
+      -0.031300000846385956
+    ],
+    "success_grasp_xy_dev_max_m": 0.022,
+    "success_final_eef_z_median_m": 0.9518,
+    "goal_center_xy": [
+      0.08224097639322281,
+      0.24490490555763245
+    ],
+    "goal_radius_m": 0.09906102454147345
+  },
+  "cfg": {
+    "RIM_RGB_MIN": [
+      0.6,
+      0.6
+    ],
+    "RIM_B_MAX": 0.4,
+    "CARRY_START_OFFSET": 12,
+    "CARRY_END_MARGIN": 3,
+    "RIGID_RIM_MAX_PX": 10,
+    "SLIP_JUMP_PX": 30,
+    "SLIP_MAX_DZ": 0.01,
+    "SLIP_SETTLE_LAG": 3,
+    "SLIP_SETTLED_DW": 0.003
+  },
+  "auto_vs_final_agreement": "18/19",
+  "disagreements": [
+    {
+      "traj_key": "traj_46",
+      "auto_category": "Missed Grasp",
+      "category": "Other/Unclear"
+    }
+  ]
+}

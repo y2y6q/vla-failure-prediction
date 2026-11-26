@@ -1,0 +1,6 @@
+# Packages for the data scripts (00, 03-06). Versions are the ones the existing results were produced with
+# (Python 3.12.7). LeRobot / LIBERO / SmolVLA are installed separately by scripts/wsl_setup.sh (Linux only).
+h5py==3.11.0
+numpy==1.26.4
+matplotlib==3.9.2
+Pillow==10.4.0

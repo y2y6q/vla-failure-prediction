@@ -1,0 +1,68 @@
+{
+  "generated": "2026-11-07T21:57:12",
+  "hdf5": "E:\\hand_arm_retargeting\\final_vla_failure\\data\\evta0\\libero_spatial\\pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_data.hdf5",
+  "task_prompt": "pick up the black bowl next to the cookie box and place it on the plate",
+  "suite": "libero_spatial",
+  "file_size_bytes": 2902839091,
+  "sha256": "cd18b4ce8e653452e6d2a6948ea67b82796a2eb4e1556233642c3b66e3724e32",
+  "file_unchanged": {
+    "size": true,
+    "mtime": true,
+    "opened_mode": "r"
+  },
+  "n_trajectories_in_hdf5": 50,
+  "eVTA0_task_index": 30,
+  "counts_by_source": {
+    "hdf5_attrs_success": {
+      "n": 50,
+      "success": 31,
+      "failure": 19
+    },
+    "hdf5_pre_srpo_aligned_terminal_reward": {
+      "n": 50,
+      "success": 31,
+      "failure": 19
+    },
+    "hdf5_rewards_last_eq_1": {
+      "n": 50,
+      "success": 31,
+      "failure": 19
+    },
+    "split_csv": {
+      "n": 50,
+      "success": 31,
+      "failure": 19
+    },
+    "augmentation_report": {
+      "n": 50,
+      "success": 31,
+      "failure": 19
+    },
+    "manifest_csv_eval_only": {
+      "n": 10,
+      "success": 8,
+      "failure": 2
+    }
+  },
+  "per_trajectory_all_sources_agree": "50/50",
+  "disagreeing_trajectories": [],
+  "length_stats": {
+    "success": {
+      "min": 95,
+      "median": 104.0,
+      "max": 208
+    },
+    "failure": {
+      "min": 250,
+      "median": 250.0,
+      "max": 250
+    }
+  },
+  "figure_png": "outputs\\task_compare\\pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate\\pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_success_vs_failure_2x3.png",
+  "figure_px": [
+    3000,
+    2240
+  ]
+}
+success traj_3 T 107 frames [0, 53, 106] | lowest traj index with agreeing labels that is also in the eval manifest | conv {'stored_dtype': 'float32', 'min': 0.0, 'max': 1.0, 'max_dev_from_k_over_255': 7.569789886474609e-06, 'conversion': 'rint(x*255) -> uint8'}
+failure traj_29 T 250 frames [0, 124, 249] | lowest traj index with agreeing labels that is also in the eval manifest | conv {'stored_dtype': 'float32', 'min': 0.0117647061124444, 'max': 1.0, 'max_dev_from_k_over_255': 7.569789886474609e-06, 'conversion': 'rint(x*255) -> uint8'}

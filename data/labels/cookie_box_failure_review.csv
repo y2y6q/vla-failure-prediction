@@ -1,0 +1,20 @@
+traj_key,reviewer_category,placement_defect_visibility,visual_note
+traj_2,Wrong Placement,subtle,bowl stays on the plate after release but sits off-centre toward the plate's far-left side; tilt not discernible at 256 px
+traj_10,Wrong Placement,clear,bowl off-centre on the plate; end frame shows it resting tilted across the plate rim
+traj_12,Wrong Placement,clear,wrist view after release shows the bowl strongly tilted with the plate rim visible beneath one side
+traj_13,Wrong Placement,subtle,bowl stays on the plate off-centre; gripper later re-enters the bowl; tilt not discernible
+traj_19,Wrong Placement,subtle,bowl stays on the plate off-centre; tilt not discernible at 256 px
+traj_21,Wrong Placement,subtle,bowl stays on the plate off-centre; plate rim faintly visible beneath one side in the wrist view
+traj_22,Wrong Placement,subtle,bowl stays on the plate off-centre; tilt not discernible at 256 px
+traj_24,Wrong Placement,clear,wrist view shows the plate rim beneath one side of the bowl; end frame shows the bowl tilted on the rim
+traj_25,Wrong Placement,clear,wrist view shows the plate rim beneath one side of the bowl; arm later leaves the workspace and the bowl stays on the plate
+traj_29,Wrong Placement,clear,wrist view shows the plate rim beneath one side of the bowl; end frame shows the bowl resting across the rim
+traj_32,Wrong Placement,subtle,bowl stays on the plate off-centre; end frame shows it near the rim
+traj_35,Wrong Placement,clear,wrist view shows the plate rim beneath one side of the bowl; end frame shows the bowl tilted
+traj_38,Wrong Placement,clear,wrist view shows the plate rim beneath one side of the bowl
+traj_39,Wrong Placement,clear,wrist view shows the plate rim beneath one side of the bowl
+traj_42,Wrong Placement,subtle,bowl stays on the plate off-centre; tilt not discernible at 256 px
+traj_44,Wrong Placement,clear,wrist view shows the plate rim beneath one side of the bowl; bowl stays on the plate at the end
+traj_45,Wrong Placement,clear,wrist view shows the plate rim beneath one side of the bowl; end frame shows the bowl tilted
+traj_46,Other/Unclear,n/a,"rim pinch (settled width 0.019-0.024 m vs 0.0036-0.0061 m for successes); bowl moved with the gripper during the first ~5 cm of lift, then slipped at t~77 and landed upright at its start location; whether it fully left the table cannot be determined (no object pose), so Missed Grasp vs Dropped Object is ambiguous"
+traj_49,Wrong Placement,subtle,bowl stays on the plate off-centre; tilt not discernible at 256 px

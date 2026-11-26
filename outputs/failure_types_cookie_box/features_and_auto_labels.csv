@@ -1,0 +1,51 @@
+traj_key,success,T,n_close_cmds,first_close_t,first_close_dz,empty_close_any,first_empty_close_t,empty_close_cmd_start_t,empty_close_start_rise,first_empty_close_dz,n_stable_holds,first_stable_hold_t,hold_endings,first_goal_release_t,reached_goal_holding,first_goal_hold_t,final_goal_dist,final_in_goal,final_width,final_holding,final_gripper_open_cmd,out_of_workspace,first_oow_t,max_z,auto_type,auto_subtype,auto_flags,auto_rationale
+traj_0,True,208,1,46,-0.0013,False,,,,,1,54,open@105,105,True,94,0.0592,True,0.0794,False,True,False,,1.177,success,,,attrs.success == True
+traj_1,True,104,1,47,0.0005,False,,,,,1,55,end@103,,True,97,0.013,True,0.0048,True,False,False,,1.187,success,,,attrs.success == True
+traj_2,False,250,2,46,0.0005,False,,,,,1,54,open@110,110,True,100,0.0367,True,0.0788,False,False,False,,1.169,place_failure,released_at_goal,regrasp,opened the gripper inside the goal region at t=110; success predicate still false
+traj_3,True,107,1,46,-0.0002,False,,,,,1,54,open@102,102,True,91,0.017,True,0.0227,False,True,False,,1.17,success,,,attrs.success == True
+traj_4,True,98,1,46,-0.0008,False,,,,,1,55,end@97,,True,91,0.012,True,0.0046,True,False,False,,1.161,success,,,attrs.success == True
+traj_5,True,208,2,46,-0.0007,False,,,,,1,55,open@107,107,True,94,0.0373,True,0.077,False,True,False,,1.17,success,,regrasp,attrs.success == True
+traj_6,True,152,1,45,-0.0009,False,,,,,1,54,open@101,101,True,88,0.0197,True,0.0795,False,True,False,,1.176,success,,,attrs.success == True
+traj_7,True,206,2,46,-0.0003,False,,,,,1,55,open@103,103,True,91,0.0433,True,0.0788,False,True,False,,1.175,success,,regrasp,attrs.success == True
+traj_8,True,182,1,45,0.0,False,,,,,1,53,open@106,106,True,96,0.0222,True,0.0794,False,True,False,,1.175,success,,,attrs.success == True
+traj_9,True,95,1,45,0.0002,False,,,,,1,53,end@94,,True,88,0.0053,True,0.0048,True,False,False,,1.17,success,,,attrs.success == True
+traj_10,False,250,6,47,0.0001,False,,,,,1,56,open@104,104,True,92,0.023,True,0.0744,False,False,False,,1.174,place_failure,released_at_goal,regrasp,opened the gripper inside the goal region at t=104; success predicate still false
+traj_11,True,100,1,46,0.0002,False,,,,,1,54,end@99,,True,93,0.0085,True,0.0043,True,False,False,,1.187,success,,,attrs.success == True
+traj_12,False,250,1,46,0.0007,False,,,,,1,55,open@103,103,True,92,0.0594,True,0.0797,False,True,False,,1.18,place_failure,released_at_goal,,opened the gripper inside the goal region at t=103; success predicate still false
+traj_13,False,250,7,45,-0.0006,False,,,,,1,53,open@104,104,True,93,0.0755,True,0.0784,False,True,False,,1.178,place_failure,released_at_goal,regrasp,opened the gripper inside the goal region at t=104; success predicate still false
+traj_14,True,100,2,47,0.0,False,,,,,1,58,end@99,,True,93,0.0077,True,0.0046,True,False,False,,1.172,success,,regrasp,attrs.success == True
+traj_15,True,100,1,47,0.0017,False,,,,,1,56,end@99,,True,92,0.0109,True,0.0041,True,False,False,,1.185,success,,,attrs.success == True
+traj_16,True,101,1,47,0.0,False,,,,,1,56,end@100,,True,93,0.0058,True,0.0053,True,False,False,,1.173,success,,,attrs.success == True
+traj_17,True,197,5,47,0.001,False,,,,,1,56,open@106,106,True,94,0.0588,True,0.0786,False,True,False,,1.195,success,,regrasp,attrs.success == True
+traj_18,True,163,1,43,0.0006,False,,,,,1,52,open@100,100,True,89,0.0443,True,0.0796,False,True,False,,1.166,success,,,attrs.success == True
+traj_19,False,250,1,46,0.0018,False,,,,,1,55,open@101,101,True,91,0.0395,True,0.0791,False,True,False,,1.171,place_failure,released_at_goal,,opened the gripper inside the goal region at t=101; success predicate still false
+traj_20,True,191,1,46,0.0004,False,,,,,1,55,open@104,104,True,92,0.0204,True,0.0783,False,True,False,,1.176,success,,,attrs.success == True
+traj_21,False,250,3,45,-0.0003,False,,,,,1,54,open@101,101,True,89,0.0359,True,0.0528,False,True,False,,1.158,place_failure,released_at_goal,regrasp,opened the gripper inside the goal region at t=101; success predicate still false
+traj_22,False,250,2,45,-0.0026,False,,,,,1,54,open@104,104,True,94,0.0371,True,0.0752,False,True,False,,1.169,place_failure,released_at_goal,regrasp,opened the gripper inside the goal region at t=104; success predicate still false
+traj_23,True,96,1,44,-0.0006,False,,,,,1,52,end@95,,True,89,0.0015,True,0.0044,True,False,False,,1.174,success,,,attrs.success == True
+traj_24,False,250,1,46,0.0004,False,,,,,1,55,open@105,105,True,95,0.0391,True,0.0806,False,True,False,,1.155,place_failure,released_at_goal,,opened the gripper inside the goal region at t=105; success predicate still false
+traj_25,False,250,3,46,0.0007,True,247,233,0.0302,0.0758,1,55,open@101,101,True,90,0.2291,False,0.0022,False,False,True,247,1.164,place_failure,released_at_goal,out_of_workspace;regrasp,opened the gripper inside the goal region at t=101; success predicate still false
+traj_26,True,187,1,47,-0.0011,False,,,,,1,55,open@105,105,True,94,0.0367,True,0.0794,False,True,False,,1.173,success,,,attrs.success == True
+traj_27,True,99,1,46,0.0001,False,,,,,1,54,end@98,,True,92,0.0116,True,0.0048,True,False,False,,1.172,success,,,attrs.success == True
+traj_28,True,106,1,46,-0.0048,False,,,,,1,54,end@105,,True,98,0.0219,True,0.0049,True,False,False,,1.177,success,,,attrs.success == True
+traj_29,False,250,2,46,0.0004,False,,,,,1,55,open@102,102,True,90,0.0301,True,0.0414,False,False,False,,1.164,place_failure,released_at_goal,regrasp,opened the gripper inside the goal region at t=102; success predicate still false
+traj_30,True,101,1,46,-0.0009,False,,,,,1,55,end@100,,True,94,0.0121,True,0.0047,True,False,False,,1.168,success,,,attrs.success == True
+traj_31,True,102,1,46,-0.0004,False,,,,,1,55,end@101,,True,95,0.0087,True,0.0049,True,False,False,,1.168,success,,,attrs.success == True
+traj_32,False,250,3,46,-0.0015,False,,,,,1,54,open@103,103,True,92,0.0883,True,0.0318,False,False,False,,1.173,place_failure,released_at_goal,regrasp,opened the gripper inside the goal region at t=103; success predicate still false
+traj_33,True,96,1,47,0.0009,False,,,,,1,56,end@95,,True,90,0.006,True,0.0049,True,False,False,,1.184,success,,,attrs.success == True
+traj_34,True,97,1,46,-0.0018,False,,,,,1,55,end@96,,True,90,0.0019,True,0.0043,True,False,False,,1.173,success,,,attrs.success == True
+traj_35,False,250,6,48,0.0,False,,,,,1,57,open@106,106,True,96,0.0221,True,0.0573,False,False,False,,1.194,place_failure,released_at_goal,regrasp,opened the gripper inside the goal region at t=106; success predicate still false
+traj_36,True,159,1,47,0.002,False,,,,,1,55,open@102,102,True,91,0.0305,True,0.0796,False,True,False,,1.196,success,,,attrs.success == True
+traj_37,True,97,1,46,-0.0009,False,,,,,1,55,end@96,,True,90,0.0054,True,0.0047,True,False,False,,1.17,success,,,attrs.success == True
+traj_38,False,250,2,46,0.0022,False,,,,,1,55,open@105,105,True,94,0.0485,True,0.0318,False,False,False,,1.192,place_failure,released_at_goal,regrasp,opened the gripper inside the goal region at t=105; success predicate still false
+traj_39,False,250,1,46,0.0009,False,,,,,1,55,open@101,101,True,92,0.0529,True,0.0679,False,True,False,,1.178,place_failure,released_at_goal,,opened the gripper inside the goal region at t=101; success predicate still false
+traj_40,True,194,2,44,0.0009,False,,,,,1,55,open@100,100,True,89,0.0691,True,0.0792,False,True,False,,1.158,success,,regrasp,attrs.success == True
+traj_41,True,200,1,47,-0.0001,False,,,,,1,55,open@105,105,True,93,0.0502,True,0.0796,False,True,False,,1.181,success,,,attrs.success == True
+traj_42,False,250,1,46,-0.0006,False,,,,,1,55,open@106,106,True,96,0.071,True,0.0795,False,True,False,,1.182,place_failure,released_at_goal,,opened the gripper inside the goal region at t=106; success predicate still false
+traj_43,True,96,1,46,-0.0001,False,,,,,1,54,end@95,,True,91,0.0075,True,0.004,True,False,False,,1.169,success,,,attrs.success == True
+traj_44,False,250,2,46,0.0002,False,,,,,1,55,open@101,101,True,89,0.1332,False,0.0128,False,True,False,,1.164,place_failure,released_at_goal,regrasp,opened the gripper inside the goal region at t=101; success predicate still false
+traj_45,False,250,6,46,0.0005,False,,,,,1,55,open@103,103,True,92,0.0403,True,0.0316,False,False,False,,1.17,place_failure,released_at_goal,regrasp,opened the gripper inside the goal region at t=103; success predicate still false
+traj_46,False,250,2,48,-0.0031,True,82,48,-0.0307,-0.0031,0,,,,False,,0.1118,False,0.0791,False,True,False,,1.182,grasp_failure,empty_close,regrasp,closed fully on nothing -0.003 m from the grasp height; no stable hold
+traj_47,True,96,1,45,0.002,False,,,,,1,53,end@95,,True,89,0.0092,True,0.0047,True,False,False,,1.178,success,,,attrs.success == True
+traj_48,True,176,1,46,0.001,False,,,,,1,55,open@102,102,True,90,0.0414,True,0.0795,False,True,False,,1.162,success,,,attrs.success == True
+traj_49,False,250,5,46,0.001,False,,,,,1,55,open@98,98,True,87,0.0281,True,0.0775,False,False,False,,1.19,place_failure,released_at_goal,regrasp,opened the gripper inside the goal region at t=98; success predicate still false

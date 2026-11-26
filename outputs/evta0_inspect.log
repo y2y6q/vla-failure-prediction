@@ -1,0 +1,338 @@
+{
+  "hdf5": "data\\evta0\\libero_spatial\\pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5",
+  "task_prompt": "pick up the black bowl next to the plate and place it on the plate",
+  "n_trajectories": 50,
+  "n_success": 33,
+  "n_failure": 17,
+  "failure_soft_terminal_target": {
+    "min": 0.004015710670500994,
+    "max": 0.5959842801094055,
+    "mean": 0.23188410143313162
+  },
+  "checks": {
+    "attr_success == csv_success": {
+      "n_ok": 50,
+      "n_bad": 0,
+      "bad": []
+    },
+    "attr_success == report.success": {
+      "n_ok": 50,
+      "n_bad": 0,
+      "bad": []
+    },
+    "success <=> terminal_reward == 1.0": {
+      "n_ok": 50,
+      "n_bad": 0,
+      "bad": []
+    },
+    "failure terminal_reward in (0,1)  [soft label]": {
+      "n_ok": 50,
+      "n_bad": 0,
+      "bad": []
+    },
+    "attr_pre_srpo_aligned_terminal_reward == float(success)  [raw binary label]": {
+      "n_ok": 50,
+      "n_bad": 0,
+      "bad": []
+    },
+    "attr_pre_vjepa2_terminal_reward == float(success)  [raw binary label]": {
+      "n_ok": 50,
+      "n_bad": 0,
+      "bad": []
+    },
+    "terminal_reward == attr augmented_terminal_reward": {
+      "n_ok": 50,
+      "n_bad": 0,
+      "bad": []
+    },
+    "report.original_terminal_reward == float(success)": {
+      "n_ok": 50,
+      "n_bad": 0,
+      "bad": []
+    },
+    "terminal_reward == report.augmented_terminal_reward": {
+      "n_ok": 50,
+      "n_bad": 0,
+      "bad": []
+    },
+    "only last done is True": {
+      "n_ok": 50,
+      "n_bad": 0,
+      "bad": []
+    },
+    "non-terminal rewards all zero": {
+      "n_ok": 50,
+      "n_bad": 0,
+      "bad": []
+    },
+    "manifest outcome matches (eval rows only)": {
+      "n_ok": 50,
+      "n_bad": 0,
+      "bad": []
+    }
+  },
+  "visuals": {
+    "success": {
+      "png": "outputs\\evta0\\success_traj_0_frames.png",
+      "gif": "outputs\\evta0\\success_traj_0_main.gif",
+      "frames_shown": [
+        0,
+        13,
+        26,
+        39,
+        52,
+        65,
+        78,
+        91
+      ]
+    },
+    "failure": {
+      "png": "outputs\\evta0\\failure_traj_2_frames.png",
+      "gif": "outputs\\evta0\\failure_traj_2_main.gif",
+      "frames_shown": [
+        0,
+        36,
+        71,
+        107,
+        142,
+        178,
+        213,
+        249
+      ]
+    }
+  },
+  "outputs": [
+    "outputs\\evta0\\trajectory_stats.csv",
+    "outputs\\evta0\\summary_stats.csv"
+  ]
+}
+
+SCHEMA: {
+  "file_attrs": {
+    "augmentation_model": "/mnt/storage/users/hfwang_data/models/huggingface_cache/models--facebook--vjepa2-vitg-fpc64-384/snapshots/12ca91694b230e0d4b5b0078af6f4ae1d51e933d",
+    "augmentation_protocol": "libero_srpo_aligned_success_reference_soft_terminal_v1"
+  },
+  "top_level_keys_count": 50,
+  "top_level_key_examples": [
+    "traj_0",
+    "traj_1",
+    "traj_10",
+    "traj_11",
+    "traj_12",
+    "traj_13",
+    "traj_14",
+    "traj_15",
+    "traj_16",
+    "traj_17"
+  ],
+  "example_groups": {
+    "traj_0": {
+      "attrs": {
+        "augmentation_method": "srpo_aligned_vjepa2_dbscan_euclidean_sigmoid_v1",
+        "augmentation_model": "/mnt/storage/users/hfwang_data/models/huggingface_cache/models--facebook--vjepa2-vitg-fpc64-384/snapshots/12ca91694b230e0d4b5b0078af6f4ae1d51e933d",
+        "augmentation_protocol": "libero_srpo_aligned_success_reference_soft_terminal_v1",
+        "augmented_terminal_reward": 1.0,
+        "normalized_success_distance": NaN,
+        "pre_srpo_aligned_terminal_reward": 1.0,
+        "pre_vjepa2_terminal_reward": 1.0,
+        "srpo_distance_group_size": 0,
+        "success": true,
+        "success_min_distance": 12.768958608680773,
+        "success_similarity": NaN,
+        "task_index": 36,
+        "task_prompt": "pick up the black bowl next to the plate and place it on the plate",
+        "terminal_reward_changed": false,
+        "terminal_reward_delta": 0.0,
+        "valid_embedding": true
+      },
+      "datasets": {
+        "actions": {
+          "shape": [
+            92,
+            7
+          ],
+          "dtype": "float64",
+          "compression": "gzip"
+        },
+        "dones": {
+          "shape": [
+            92
+          ],
+          "dtype": "bool",
+          "compression": "gzip"
+        },
+        "next_obs_main_images": {
+          "shape": [
+            92,
+            256,
+            256,
+            3
+          ],
+          "dtype": "float32",
+          "compression": "gzip"
+        },
+        "next_obs_robot_states": {
+          "shape": [
+            92,
+            8
+          ],
+          "dtype": "float32",
+          "compression": "gzip"
+        },
+        "next_obs_wrist_images": {
+          "shape": [
+            92,
+            256,
+            256,
+            3
+          ],
+          "dtype": "float32",
+          "compression": "gzip"
+        },
+        "obs_main_images": {
+          "shape": [
+            92,
+            256,
+            256,
+            3
+          ],
+          "dtype": "float32",
+          "compression": "gzip"
+        },
+        "obs_robot_states": {
+          "shape": [
+            92,
+            8
+          ],
+          "dtype": "float32",
+          "compression": "gzip"
+        },
+        "obs_wrist_images": {
+          "shape": [
+            92,
+            256,
+            256,
+            3
+          ],
+          "dtype": "float32",
+          "compression": "gzip"
+        },
+        "rewards": {
+          "shape": [
+            92
+          ],
+          "dtype": "float32",
+          "compression": "gzip"
+        }
+      }
+    },
+    "traj_1": {
+      "attrs": {
+        "augmentation_method": "srpo_aligned_vjepa2_dbscan_euclidean_sigmoid_v1",
+        "augmentation_model": "/mnt/storage/users/hfwang_data/models/huggingface_cache/models--facebook--vjepa2-vitg-fpc64-384/snapshots/12ca91694b230e0d4b5b0078af6f4ae1d51e933d",
+        "augmentation_protocol": "libero_srpo_aligned_success_reference_soft_terminal_v1",
+        "augmented_terminal_reward": 1.0,
+        "normalized_success_distance": NaN,
+        "pre_srpo_aligned_terminal_reward": 1.0,
+        "pre_vjepa2_terminal_reward": 1.0,
+        "srpo_distance_group_size": 0,
+        "success": true,
+        "success_min_distance": 12.982751049399013,
+        "success_similarity": NaN,
+        "task_index": 36,
+        "task_prompt": "pick up the black bowl next to the plate and place it on the plate",
+        "terminal_reward_changed": false,
+        "terminal_reward_delta": 0.0,
+        "valid_embedding": true
+      },
+      "datasets": {
+        "actions": {
+          "shape": [
+            93,
+            7
+          ],
+          "dtype": "float64",
+          "compression": "gzip"
+        },
+        "dones": {
+          "shape": [
+            93
+          ],
+          "dtype": "bool",
+          "compression": "gzip"
+        },
+        "next_obs_main_images": {
+          "shape": [
+            93,
+            256,
+            256,
+            3
+          ],
+          "dtype": "float32",
+          "compression": "gzip"
+        },
+        "next_obs_robot_states": {
+          "shape": [
+            93,
+            8
+          ],
+          "dtype": "float32",
+          "compression": "gzip"
+        },
+        "next_obs_wrist_images": {
+          "shape": [
+            93,
+            256,
+            256,
+            3
+          ],
+          "dtype": "float32",
+          "compression": "gzip"
+        },
+        "obs_main_images": {
+          "shape": [
+            93,
+            256,
+            256,
+            3
+          ],
+          "dtype": "float32",
+          "compression": "gzip"
+        },
+        "obs_robot_states": {
+          "shape": [
+            93,
+            8
+          ],
+          "dtype": "float32",
+          "compression": "gzip"
+        },
+        "obs_wrist_images": {
+          "shape": [
+            93,
+            256,
+            256,
+            3
+          ],
+          "dtype": "float32",
+          "compression": "gzip"
+        },
+        "rewards": {
+          "shape": [
+            93
+          ],
+          "dtype": "float32",
+          "compression": "gzip"
+        }
+      }
+    }
+  }
+}
+
+SUMMARY:
+{'split': 'all', 'outcome': 'success', 'n': 33, 'T_min': 89, 'T_mean': 106.3, 'T_median': 98.0, 'T_max': 210}
+{'split': 'all', 'outcome': 'failure', 'n': 17, 'T_min': 250, 'T_mean': 250.0, 'T_median': 250.0, 'T_max': 250}
+{'split': 'train', 'outcome': 'success', 'n': 26, 'T_min': 89, 'T_mean': 102.9, 'T_median': 96.0, 'T_max': 191}
+{'split': 'train', 'outcome': 'failure', 'n': 14, 'T_min': 250, 'T_mean': 250.0, 'T_median': 250.0, 'T_max': 250}
+{'split': 'eval', 'outcome': 'success', 'n': 7, 'T_min': 93, 'T_mean': 118.9, 'T_median': 102.0, 'T_max': 210}
+{'split': 'eval', 'outcome': 'failure', 'n': 3, 'T_min': 250, 'T_mean': 250.0, 'T_median': 250.0, 'T_max': 250}

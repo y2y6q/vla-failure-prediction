@@ -1,0 +1,401 @@
+suite,episode_index,task_prompt
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket
+libero_10,8,put both the alphabet soup and the tomato sauce in the basket
+libero_10,11,put the white mug on the plate and put the chocolate pudding to the right of the plate
+libero_10,12,put both the cream cheese box and the butter in the basket
+libero_10,14,put the black bowl in the bottom drawer of the cabinet and close it
+libero_10,17,put both the cream cheese box and the butter in the basket
+libero_10,26,put both the alphabet soup and the tomato sauce in the basket
+libero_10,31,put the black bowl in the bottom drawer of the cabinet and close it
+libero_10,34,put the yellow and white mug in the microwave and close it
+libero_10,37,put the white mug on the plate and put the chocolate pudding to the right of the plate
+libero_10,39,put both the alphabet soup and the tomato sauce in the basket
+libero_10,43,put both the cream cheese box and the butter in the basket
+libero_10,46,put both moka pots on the stove
+libero_10,47,pick up the book and place it in the back compartment of the caddy
+libero_10,50,turn on the stove and put the moka pot on it
+libero_10,55,pick up the book and place it in the back compartment of the caddy
+libero_10,61,pick up the book and place it in the back compartment of the caddy
+libero_10,64,pick up the book and place it in the back compartment of the caddy
+libero_10,70,put both moka pots on the stove
+libero_10,71,put both the alphabet soup and the tomato sauce in the basket
+libero_10,81,pick up the book and place it in the back compartment of the caddy
+libero_10,82,put both the alphabet soup and the cream cheese box in the basket
+libero_10,83,put both the alphabet soup and the cream cheese box in the basket
+libero_10,84,put the yellow and white mug in the microwave and close it
+libero_10,85,put the white mug on the left plate and put the yellow and white mug on the right plate
+libero_10,87,turn on the stove and put the moka pot on it
+libero_10,88,put the white mug on the left plate and put the yellow and white mug on the right plate
+libero_10,99,put the yellow and white mug in the microwave and close it
+libero_10,100,put both moka pots on the stove
+libero_10,106,put both moka pots on the stove
+libero_10,107,put the white mug on the left plate and put the yellow and white mug on the right plate
+libero_10,110,put the white mug on the plate and put the chocolate pudding to the right of the plate
+libero_10,120,put the black bowl in the bottom drawer of the cabinet and close it
+libero_10,121,put the white mug on the left plate and put the yellow and white mug on the right plate
+libero_10,126,put the yellow and white mug in the microwave and close it
+libero_10,137,put both the alphabet soup and the tomato sauce in the basket
+libero_10,143,put both moka pots on the stove
+libero_10,144,put the black bowl in the bottom drawer of the cabinet and close it
+libero_10,145,put the yellow and white mug in the microwave and close it
+libero_10,146,put the white mug on the plate and put the chocolate pudding to the right of the plate
+libero_10,150,turn on the stove and put the moka pot on it
+libero_10,159,pick up the book and place it in the back compartment of the caddy
+libero_10,176,put the white mug on the plate and put the chocolate pudding to the right of the plate
+libero_10,177,put the black bowl in the bottom drawer of the cabinet and close it
+libero_10,179,put both moka pots on the stove
+libero_10,181,put both the alphabet soup and the tomato sauce in the basket
+libero_10,183,put both the cream cheese box and the butter in the basket
+libero_10,186,put the yellow and white mug in the microwave and close it
+libero_10,198,put the black bowl in the bottom drawer of the cabinet and close it
+libero_10,201,put both the cream cheese box and the butter in the basket
+libero_10,203,turn on the stove and put the moka pot on it
+libero_10,204,put both moka pots on the stove
+libero_10,205,put both the alphabet soup and the cream cheese box in the basket
+libero_10,206,put the white mug on the plate and put the chocolate pudding to the right of the plate
+libero_10,211,put the white mug on the left plate and put the yellow and white mug on the right plate
+libero_10,219,put both the alphabet soup and the tomato sauce in the basket
+libero_10,222,put both the alphabet soup and the cream cheese box in the basket
+libero_10,223,put both the alphabet soup and the cream cheese box in the basket
+libero_10,224,put the white mug on the plate and put the chocolate pudding to the right of the plate
+libero_10,225,turn on the stove and put the moka pot on it
+libero_10,230,put the yellow and white mug in the microwave and close it
+libero_10,232,put both the cream cheese box and the butter in the basket
+libero_10,234,put both the alphabet soup and the tomato sauce in the basket
+libero_10,239,turn on the stove and put the moka pot on it
+libero_10,246,put both the alphabet soup and the cream cheese box in the basket
+libero_10,248,put the white mug on the plate and put the chocolate pudding to the right of the plate
+libero_10,249,put the white mug on the left plate and put the yellow and white mug on the right plate
+libero_10,252,put the white mug on the plate and put the chocolate pudding to the right of the plate
+libero_10,262,put the black bowl in the bottom drawer of the cabinet and close it
+libero_10,265,put both the alphabet soup and the cream cheese box in the basket
+libero_10,266,put both the alphabet soup and the cream cheese box in the basket
+libero_10,267,put the white mug on the left plate and put the yellow and white mug on the right plate
+libero_10,273,put both the cream cheese box and the butter in the basket
+libero_10,274,put the black bowl in the bottom drawer of the cabinet and close it
+libero_10,275,put both the alphabet soup and the cream cheese box in the basket
+libero_10,282,put the yellow and white mug in the microwave and close it
+libero_10,284,put both the cream cheese box and the butter in the basket
+libero_10,292,turn on the stove and put the moka pot on it
+libero_10,295,put the white mug on the left plate and put the yellow and white mug on the right plate
+libero_10,298,pick up the book and place it in the back compartment of the caddy
+libero_10,299,pick up the book and place it in the back compartment of the caddy
+libero_10,303,turn on the stove and put the moka pot on it
+libero_10,306,put both moka pots on the stove
+libero_10,307,put the white mug on the left plate and put the yellow and white mug on the right plate
+libero_10,314,put both moka pots on the stove
+libero_10,320,put both the cream cheese box and the butter in the basket
+libero_10,321,turn on the stove and put the moka pot on it
+libero_10,323,put the white mug on the left plate and put the yellow and white mug on the right plate
+libero_10,324,put the yellow and white mug in the microwave and close it
+libero_10,325,put the white mug on the plate and put the chocolate pudding to the right of the plate
+libero_10,332,put both the cream cheese box and the butter in the basket
+libero_10,334,put both the alphabet soup and the tomato sauce in the basket
+libero_10,336,put both the alphabet soup and the tomato sauce in the basket
+libero_10,337,put the black bowl in the bottom drawer of the cabinet and close it
+libero_10,338,put the black bowl in the bottom drawer of the cabinet and close it
+libero_10,351,turn on the stove and put the moka pot on it
+libero_10,357,put the yellow and white mug in the microwave and close it
+libero_10,366,pick up the book and place it in the back compartment of the caddy
+libero_10,374,pick up the book and place it in the back compartment of the caddy
+libero_10,376,put both moka pots on the stove
+libero_goal,3,open the top drawer and put the bowl inside
+libero_goal,4,open the top drawer and put the bowl inside
+libero_goal,6,put the wine bottle on top of the cabinet
+libero_goal,7,push the plate to the front of the stove
+libero_goal,8,open the top drawer and put the bowl inside
+libero_goal,10,put the wine bottle on top of the cabinet
+libero_goal,17,put the wine bottle on top of the cabinet
+libero_goal,23,put the bowl on top of the cabinet
+libero_goal,24,put the wine bottle on the rack
+libero_goal,25,put the wine bottle on top of the cabinet
+libero_goal,30,open the top drawer and put the bowl inside
+libero_goal,34,put the cream cheese in the bowl
+libero_goal,36,put the bowl on the stove
+libero_goal,41,push the plate to the front of the stove
+libero_goal,53,put the wine bottle on top of the cabinet
+libero_goal,54,put the bowl on the plate
+libero_goal,56,turn on the stove
+libero_goal,63,push the plate to the front of the stove
+libero_goal,65,put the bowl on top of the cabinet
+libero_goal,66,put the bowl on the stove
+libero_goal,67,put the bowl on top of the cabinet
+libero_goal,77,put the bowl on top of the cabinet
+libero_goal,86,open the top drawer and put the bowl inside
+libero_goal,90,open the middle drawer of the cabinet
+libero_goal,93,push the plate to the front of the stove
+libero_goal,94,open the middle drawer of the cabinet
+libero_goal,111,open the middle drawer of the cabinet
+libero_goal,112,put the cream cheese in the bowl
+libero_goal,114,put the bowl on top of the cabinet
+libero_goal,118,open the middle drawer of the cabinet
+libero_goal,121,put the bowl on the stove
+libero_goal,125,turn on the stove
+libero_goal,127,push the plate to the front of the stove
+libero_goal,134,put the bowl on the plate
+libero_goal,135,put the bowl on top of the cabinet
+libero_goal,139,put the cream cheese in the bowl
+libero_goal,143,put the bowl on the plate
+libero_goal,147,open the top drawer and put the bowl inside
+libero_goal,149,put the wine bottle on top of the cabinet
+libero_goal,151,put the bowl on the stove
+libero_goal,159,open the top drawer and put the bowl inside
+libero_goal,161,put the cream cheese in the bowl
+libero_goal,163,put the wine bottle on the rack
+libero_goal,177,put the wine bottle on top of the cabinet
+libero_goal,179,put the bowl on the stove
+libero_goal,180,open the top drawer and put the bowl inside
+libero_goal,181,open the top drawer and put the bowl inside
+libero_goal,184,put the bowl on the plate
+libero_goal,186,put the bowl on the stove
+libero_goal,188,turn on the stove
+libero_goal,191,put the bowl on top of the cabinet
+libero_goal,199,turn on the stove
+libero_goal,200,put the wine bottle on the rack
+libero_goal,201,put the bowl on the stove
+libero_goal,203,put the bowl on the plate
+libero_goal,205,push the plate to the front of the stove
+libero_goal,208,put the cream cheese in the bowl
+libero_goal,209,put the wine bottle on top of the cabinet
+libero_goal,212,put the wine bottle on top of the cabinet
+libero_goal,221,put the cream cheese in the bowl
+libero_goal,224,push the plate to the front of the stove
+libero_goal,228,put the bowl on the plate
+libero_goal,232,open the middle drawer of the cabinet
+libero_goal,237,put the bowl on the stove
+libero_goal,243,turn on the stove
+libero_goal,246,put the wine bottle on the rack
+libero_goal,247,put the bowl on the plate
+libero_goal,248,open the top drawer and put the bowl inside
+libero_goal,252,open the middle drawer of the cabinet
+libero_goal,266,put the wine bottle on top of the cabinet
+libero_goal,272,put the wine bottle on the rack
+libero_goal,274,put the bowl on the plate
+libero_goal,276,put the bowl on the plate
+libero_goal,292,put the wine bottle on the rack
+libero_goal,293,open the middle drawer of the cabinet
+libero_goal,294,put the bowl on the stove
+libero_goal,298,put the cream cheese in the bowl
+libero_goal,301,push the plate to the front of the stove
+libero_goal,304,put the wine bottle on the rack
+libero_goal,314,open the middle drawer of the cabinet
+libero_goal,317,put the bowl on top of the cabinet
+libero_goal,320,put the bowl on top of the cabinet
+libero_goal,324,open the middle drawer of the cabinet
+libero_goal,340,put the wine bottle on the rack
+libero_goal,348,put the bowl on the plate
+libero_goal,349,turn on the stove
+libero_goal,367,turn on the stove
+libero_goal,374,turn on the stove
+libero_goal,378,put the wine bottle on the rack
+libero_goal,382,push the plate to the front of the stove
+libero_goal,388,put the bowl on top of the cabinet
+libero_goal,392,put the cream cheese in the bowl
+libero_goal,397,put the cream cheese in the bowl
+libero_goal,398,put the cream cheese in the bowl
+libero_goal,399,push the plate to the front of the stove
+libero_goal,400,open the middle drawer of the cabinet
+libero_goal,407,put the bowl on the stove
+libero_goal,419,put the wine bottle on the rack
+libero_goal,420,turn on the stove
+libero_goal,421,turn on the stove
+libero_object,195,pick up the alphabet soup and place it in the basket
+libero_object,196,pick up the milk and place it in the basket
+libero_object,197,pick up the ketchup and place it in the basket
+libero_object,201,pick up the bbq sauce and place it in the basket
+libero_object,202,pick up the salad dressing and place it in the basket
+libero_object,205,pick up the butter and place it in the basket
+libero_object,207,pick up the butter and place it in the basket
+libero_object,220,pick up the ketchup and place it in the basket
+libero_object,221,pick up the salad dressing and place it in the basket
+libero_object,222,pick up the ketchup and place it in the basket
+libero_object,223,pick up the chocolate pudding and place it in the basket
+libero_object,227,pick up the bbq sauce and place it in the basket
+libero_object,231,pick up the ketchup and place it in the basket
+libero_object,235,pick up the ketchup and place it in the basket
+libero_object,237,pick up the orange juice and place it in the basket
+libero_object,242,pick up the orange juice and place it in the basket
+libero_object,250,pick up the cream cheese and place it in the basket
+libero_object,251,pick up the cream cheese and place it in the basket
+libero_object,254,pick up the cream cheese and place it in the basket
+libero_object,255,pick up the milk and place it in the basket
+libero_object,260,pick up the bbq sauce and place it in the basket
+libero_object,261,pick up the chocolate pudding and place it in the basket
+libero_object,262,pick up the cream cheese and place it in the basket
+libero_object,263,pick up the tomato sauce and place it in the basket
+libero_object,264,pick up the salad dressing and place it in the basket
+libero_object,266,pick up the orange juice and place it in the basket
+libero_object,267,pick up the alphabet soup and place it in the basket
+libero_object,268,pick up the alphabet soup and place it in the basket
+libero_object,269,pick up the butter and place it in the basket
+libero_object,270,pick up the bbq sauce and place it in the basket
+libero_object,271,pick up the milk and place it in the basket
+libero_object,273,pick up the milk and place it in the basket
+libero_object,277,pick up the orange juice and place it in the basket
+libero_object,278,pick up the milk and place it in the basket
+libero_object,280,pick up the tomato sauce and place it in the basket
+libero_object,284,pick up the butter and place it in the basket
+libero_object,286,pick up the orange juice and place it in the basket
+libero_object,289,pick up the chocolate pudding and place it in the basket
+libero_object,292,pick up the milk and place it in the basket
+libero_object,293,pick up the alphabet soup and place it in the basket
+libero_object,295,pick up the alphabet soup and place it in the basket
+libero_object,298,pick up the milk and place it in the basket
+libero_object,302,pick up the milk and place it in the basket
+libero_object,305,pick up the ketchup and place it in the basket
+libero_object,306,pick up the butter and place it in the basket
+libero_object,307,pick up the orange juice and place it in the basket
+libero_object,309,pick up the milk and place it in the basket
+libero_object,310,pick up the tomato sauce and place it in the basket
+libero_object,313,pick up the ketchup and place it in the basket
+libero_object,316,pick up the salad dressing and place it in the basket
+libero_object,317,pick up the butter and place it in the basket
+libero_object,318,pick up the bbq sauce and place it in the basket
+libero_object,321,pick up the tomato sauce and place it in the basket
+libero_object,323,pick up the bbq sauce and place it in the basket
+libero_object,329,pick up the bbq sauce and place it in the basket
+libero_object,332,pick up the orange juice and place it in the basket
+libero_object,335,pick up the ketchup and place it in the basket
+libero_object,337,pick up the bbq sauce and place it in the basket
+libero_object,339,pick up the orange juice and place it in the basket
+libero_object,340,pick up the milk and place it in the basket
+libero_object,342,pick up the chocolate pudding and place it in the basket
+libero_object,345,pick up the alphabet soup and place it in the basket
+libero_object,346,pick up the cream cheese and place it in the basket
+libero_object,349,pick up the ketchup and place it in the basket
+libero_object,357,pick up the salad dressing and place it in the basket
+libero_object,361,pick up the chocolate pudding and place it in the basket
+libero_object,362,pick up the salad dressing and place it in the basket
+libero_object,369,pick up the tomato sauce and place it in the basket
+libero_object,370,pick up the orange juice and place it in the basket
+libero_object,376,pick up the butter and place it in the basket
+libero_object,377,pick up the cream cheese and place it in the basket
+libero_object,378,pick up the butter and place it in the basket
+libero_object,379,pick up the butter and place it in the basket
+libero_object,380,pick up the alphabet soup and place it in the basket
+libero_object,383,pick up the tomato sauce and place it in the basket
+libero_object,388,pick up the ketchup and place it in the basket
+libero_object,391,pick up the cream cheese and place it in the basket
+libero_object,393,pick up the orange juice and place it in the basket
+libero_object,394,pick up the chocolate pudding and place it in the basket
+libero_object,395,pick up the cream cheese and place it in the basket
+libero_object,404,pick up the chocolate pudding and place it in the basket
+libero_object,406,pick up the cream cheese and place it in the basket
+libero_object,407,pick up the chocolate pudding and place it in the basket
+libero_object,408,pick up the butter and place it in the basket
+libero_object,412,pick up the alphabet soup and place it in the basket
+libero_object,415,pick up the salad dressing and place it in the basket
+libero_object,416,pick up the tomato sauce and place it in the basket
+libero_object,421,pick up the salad dressing and place it in the basket
+libero_object,423,pick up the bbq sauce and place it in the basket
+libero_object,425,pick up the salad dressing and place it in the basket
+libero_object,428,pick up the bbq sauce and place it in the basket
+libero_object,430,pick up the chocolate pudding and place it in the basket
+libero_object,432,pick up the tomato sauce and place it in the basket
+libero_object,434,pick up the cream cheese and place it in the basket
+libero_object,436,pick up the alphabet soup and place it in the basket
+libero_object,438,pick up the alphabet soup and place it in the basket
+libero_object,442,pick up the tomato sauce and place it in the basket
+libero_object,443,pick up the chocolate pudding and place it in the basket
+libero_object,445,pick up the salad dressing and place it in the basket
+libero_object,446,pick up the tomato sauce and place it in the basket
+libero_spatial,2,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate
+libero_spatial,4,pick up the black bowl on the ramekin and place it on the plate
+libero_spatial,8,pick up the black bowl on the stove and place it on the plate
+libero_spatial,9,pick up the black bowl on the stove and place it on the plate
+libero_spatial,11,pick up the black bowl between the plate and the ramekin and place it on the plate
+libero_spatial,21,pick up the black bowl between the plate and the ramekin and place it on the plate
+libero_spatial,27,pick up the black bowl on the ramekin and place it on the plate
+libero_spatial,29,pick up the black bowl on the wooden cabinet and place it on the plate
+libero_spatial,30,pick up the black bowl next to the cookie box and place it on the plate
+libero_spatial,33,pick up the black bowl next to the ramekin and place it on the plate
+libero_spatial,36,pick up the black bowl next to the ramekin and place it on the plate
+libero_spatial,46,pick up the black bowl next to the plate and place it on the plate
+libero_spatial,48,pick up the black bowl next to the cookie box and place it on the plate
+libero_spatial,51,pick up the black bowl on the wooden cabinet and place it on the plate
+libero_spatial,54,pick up the black bowl from table center and place it on the plate
+libero_spatial,58,pick up the black bowl on the cookie box and place it on the plate
+libero_spatial,60,pick up the black bowl on the cookie box and place it on the plate
+libero_spatial,65,pick up the black bowl on the wooden cabinet and place it on the plate
+libero_spatial,67,pick up the black bowl on the cookie box and place it on the plate
+libero_spatial,74,pick up the black bowl on the wooden cabinet and place it on the plate
+libero_spatial,85,pick up the black bowl next to the plate and place it on the plate
+libero_spatial,88,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate
+libero_spatial,97,pick up the black bowl from table center and place it on the plate
+libero_spatial,103,pick up the black bowl on the stove and place it on the plate
+libero_spatial,104,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate
+libero_spatial,113,pick up the black bowl next to the cookie box and place it on the plate
+libero_spatial,115,pick up the black bowl next to the ramekin and place it on the plate
+libero_spatial,118,pick up the black bowl between the plate and the ramekin and place it on the plate
+libero_spatial,122,pick up the black bowl from table center and place it on the plate
+libero_spatial,123,pick up the black bowl on the stove and place it on the plate
+libero_spatial,126,pick up the black bowl next to the plate and place it on the plate
+libero_spatial,127,pick up the black bowl on the ramekin and place it on the plate
+libero_spatial,129,pick up the black bowl on the wooden cabinet and place it on the plate
+libero_spatial,144,pick up the black bowl on the cookie box and place it on the plate
+libero_spatial,152,pick up the black bowl next to the plate and place it on the plate
+libero_spatial,158,pick up the black bowl on the wooden cabinet and place it on the plate
+libero_spatial,163,pick up the black bowl on the stove and place it on the plate
+libero_spatial,167,pick up the black bowl from table center and place it on the plate
+libero_spatial,174,pick up the black bowl on the wooden cabinet and place it on the plate
+libero_spatial,176,pick up the black bowl on the cookie box and place it on the plate
+libero_spatial,180,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate
+libero_spatial,187,pick up the black bowl next to the cookie box and place it on the plate
+libero_spatial,188,pick up the black bowl between the plate and the ramekin and place it on the plate
+libero_spatial,193,pick up the black bowl on the wooden cabinet and place it on the plate
+libero_spatial,199,pick up the black bowl from table center and place it on the plate
+libero_spatial,201,pick up the black bowl on the ramekin and place it on the plate
+libero_spatial,207,pick up the black bowl on the cookie box and place it on the plate
+libero_spatial,208,pick up the black bowl on the ramekin and place it on the plate
+libero_spatial,209,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate
+libero_spatial,212,pick up the black bowl next to the cookie box and place it on the plate
+libero_spatial,219,pick up the black bowl next to the ramekin and place it on the plate
+libero_spatial,225,pick up the black bowl next to the ramekin and place it on the plate
+libero_spatial,227,pick up the black bowl next to the plate and place it on the plate
+libero_spatial,228,pick up the black bowl on the cookie box and place it on the plate
+libero_spatial,229,pick up the black bowl next to the ramekin and place it on the plate
+libero_spatial,234,pick up the black bowl next to the ramekin and place it on the plate
+libero_spatial,236,pick up the black bowl on the wooden cabinet and place it on the plate
+libero_spatial,241,pick up the black bowl next to the cookie box and place it on the plate
+libero_spatial,242,pick up the black bowl next to the plate and place it on the plate
+libero_spatial,243,pick up the black bowl between the plate and the ramekin and place it on the plate
+libero_spatial,248,pick up the black bowl from table center and place it on the plate
+libero_spatial,251,pick up the black bowl on the wooden cabinet and place it on the plate
+libero_spatial,253,pick up the black bowl from table center and place it on the plate
+libero_spatial,265,pick up the black bowl next to the cookie box and place it on the plate
+libero_spatial,273,pick up the black bowl next to the cookie box and place it on the plate
+libero_spatial,281,pick up the black bowl next to the plate and place it on the plate
+libero_spatial,291,pick up the black bowl next to the plate and place it on the plate
+libero_spatial,300,pick up the black bowl on the ramekin and place it on the plate
+libero_spatial,306,pick up the black bowl between the plate and the ramekin and place it on the plate
+libero_spatial,309,pick up the black bowl on the cookie box and place it on the plate
+libero_spatial,313,pick up the black bowl between the plate and the ramekin and place it on the plate
+libero_spatial,318,pick up the black bowl between the plate and the ramekin and place it on the plate
+libero_spatial,327,pick up the black bowl next to the ramekin and place it on the plate
+libero_spatial,328,pick up the black bowl between the plate and the ramekin and place it on the plate
+libero_spatial,330,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate
+libero_spatial,332,pick up the black bowl on the stove and place it on the plate
+libero_spatial,334,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate
+libero_spatial,335,pick up the black bowl next to the ramekin and place it on the plate
+libero_spatial,337,pick up the black bowl on the ramekin and place it on the plate
+libero_spatial,344,pick up the black bowl on the ramekin and place it on the plate
+libero_spatial,346,pick up the black bowl next to the cookie box and place it on the plate
+libero_spatial,348,pick up the black bowl next to the plate and place it on the plate
+libero_spatial,351,pick up the black bowl next to the cookie box and place it on the plate
+libero_spatial,354,pick up the black bowl between the plate and the ramekin and place it on the plate
+libero_spatial,355,pick up the black bowl on the stove and place it on the plate
+libero_spatial,357,pick up the black bowl on the cookie box and place it on the plate
+libero_spatial,358,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate
+libero_spatial,361,pick up the black bowl from table center and place it on the plate
+libero_spatial,364,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate
+libero_spatial,365,pick up the black bowl on the ramekin and place it on the plate
+libero_spatial,373,pick up the black bowl on the stove and place it on the plate
+libero_spatial,376,pick up the black bowl on the stove and place it on the plate
+libero_spatial,378,pick up the black bowl next to the plate and place it on the plate
+libero_spatial,388,pick up the black bowl next to the ramekin and place it on the plate
+libero_spatial,401,pick up the black bowl on the cookie box and place it on the plate
+libero_spatial,407,pick up the black bowl from table center and place it on the plate
+libero_spatial,425,pick up the black bowl from table center and place it on the plate
+libero_spatial,426,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate
+libero_spatial,428,pick up the black bowl on the ramekin and place it on the plate
+libero_spatial,430,pick up the black bowl on the stove and place it on the plate

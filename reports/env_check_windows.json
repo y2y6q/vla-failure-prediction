@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-11-07T20:38:30",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "system": "Windows",
+  "release": "11",
+  "machine": "AMD64",
+  "in_wsl": false,
+  "python": "3.12.7",
+  "python_executable": "E:\\Anaconda3-2024.10-1-Windows-x86_64\\python.exe",
+  "cpu_count": 16,
+  "nvidia_smi": {
+    "cmd": "nvidia-smi --query-gpu=name,memory.total,memory.used,driver_version --format=csv,noheader",
+    "found": true,
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144 MiB, 1467 MiB, 546.30",
+    "stderr": ""
+  },
+  "nvidia_smi_cuda": {
+    "cmd": "nvidia-smi",
+    "found": true,
+    "returncode": 0,
+    "stderr": ""
+  },
+  "driver_max_cuda": "12.3",
+  "nvcc": {
+    "cmd": "nvcc --version",
+    "found": false
+  },
+  "ffmpeg": {
+    "cmd": "ffmpeg -version",
+    "found": false
+  },
+  "wsl_status": {
+    "cmd": "wsl --status",
+    "found": true,
+    "returncode": 50,
+    "stdout": "",
+    "stderr": "*g�[ň\u0002�(u�N \u0000L\u0000i\u0000n\u0000u\u0000x\u0000 \u0000�v \u0000W\u0000i\u0000n\u0000d\u0000o\u0000w\u0000s\u0000 \u0000P[�|�~\u00020�S\u001a�ǏЏL� \u0000\u001c w\u0000s\u0000l\u0000.\u0000e\u0000x\u0000e\u0000 \u0000-\u0000-\u0000i\u0000n\u0000s\u0000t\u0000a\u0000l\u0000l\u0000\u001d  \u0000ۏL��[ň\u00020\r\u0000\r\u0000\n\u0000\tgsQ��~�Oo`\f������ \u0000h\u0000t\u0000t\u0000p\u0000s\u0000:\u0000/\u0000/\u0000a\u0000k\u0000a\u0000.\u0000m\u0000s\u0000/\u0000w\u0000s\u0000l\u0000i\u0000n\u0000s\u0000t\u0000a\u0000l\u0000l\u0000\r\u0000\r\u0000\n\u0000"
+  },
+  "wsl_list": {
+    "cmd": "wsl -l -v",
+    "found": true,
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "*g�[ň\u0002�(u�N \u0000L\u0000i\u0000n\u0000u\u0000x\u0000 \u0000�v \u0000W\u0000i\u0000n\u0000d\u0000o\u0000w\u0000s\u0000 \u0000P[�|�~\u00020�S\u001a�ǏЏL� \u0000\u001c w\u0000s\u0000l\u0000.\u0000e\u0000x\u0000e\u0000 \u0000-\u0000-\u0000i\u0000n\u0000s\u0000t\u0000a\u0000l\u0000l\u0000\u001d  \u0000ۏL��[ň\u00020\r\u0000\r\u0000\n\u0000\tgsQ��~�Oo`\f������ \u0000h\u0000t\u0000t\u0000p\u0000s\u0000:\u0000/\u0000/\u0000a\u0000k\u0000a\u0000.\u0000m\u0000s\u0000/\u0000w\u0000s\u0000l\u0000i\u0000n\u0000s\u0000t\u0000a\u0000l\u0000l\u0000\r\u0000\r\u0000\n\u0000"
+  },
+  "torch": {
+    "error": "ModuleNotFoundError(\"No module named 'torch'\")"
+  },
+  "disk_free_gb_project_drive": 79.8
+}

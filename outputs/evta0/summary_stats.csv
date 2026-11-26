@@ -1,0 +1,7 @@
+split,outcome,n,T_min,T_mean,T_median,T_max
+all,success,33,89,106.3,98.0,210
+all,failure,17,250,250.0,250.0,250
+train,success,26,89,102.9,96.0,191
+train,failure,14,250,250.0,250.0,250
+eval,success,7,93,118.9,102.0,210
+eval,failure,3,250,250.0,250.0,250
