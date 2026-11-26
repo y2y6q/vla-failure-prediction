@@ -10,7 +10,9 @@ Why this wrapper exists (LeRobot d490e47 = 0.7.1, the version setup_linux.sh ins
 What it changes: only the folder each rollout records into, <task dir>/episode_000, episode_001, ...
 Policy, environment, initial states, seeds, the step limit, LIBERO's success check and eval_info.json all stay
 lerobot-eval's own. It also prints one "[episode] {...}" line per finished episode and appends the same line
-to <task dir>/episodes.jsonl, because lerobot-eval itself writes results only at the very end.
+to <task dir>/episodes.jsonl, because lerobot-eval itself writes results only at the very end. That line
+includes model_queries: how many times the policy predicted a new action chunk in the episode, counted by
+wrapping the policy's _get_action_chunk without changing its inputs or outputs.
 
 Only --eval.batch_size=1 is supported: then one rollout is one episode, and episode k starts from LIBERO
 initial state k (LiberoEnv.reset uses init_state_id, which starts at 0 and grows by n_envs=1 per reset,
@@ -31,12 +33,36 @@ import lerobot.scripts.lerobot_eval as lerobot_eval
 
 _original_rollout = lerobot_eval.rollout
 _episode_counter = {"next": 0}
+_chunk_calls = {"n": 0}
+
+
+def _count_model_queries(policy) -> bool:
+    """Count how often the policy predicts a new action chunk (read-only: the result is passed through).
+
+    SmolVLA's select_action calls self._get_action_chunk only when its action queue is empty
+    (src/lerobot/policies/smolvla/modeling_smolvla.py, select_action), so this is the number of model queries.
+    """
+    if getattr(policy, "_07a_counting", False):
+        return True
+    inner = getattr(policy, "_get_action_chunk", None)
+    if inner is None:
+        return False
+
+    def counted(*a, **k):
+        _chunk_calls["n"] += 1
+        return inner(*a, **k)
+
+    policy._get_action_chunk = counted
+    policy._07a_counting = True
+    return True
 
 
 def _rollout_one_recording_per_episode(*args, **kwargs):
     env = kwargs["env"] if "env" in kwargs else args[0]
     if env.num_envs != 1:
         raise SystemExit(f"07a supports --eval.batch_size=1 only; got {env.num_envs} envs per batch")
+    counting = _count_model_queries(kwargs.get("policy"))
+    _chunk_calls["n"] = 0
 
     episode = _episode_counter["next"]
     task_dir = kwargs.get("recording_dir")
@@ -59,6 +85,7 @@ def _rollout_one_recording_per_episode(*args, **kwargs):
         "success": success,
         "n_steps": n_steps,
         "wall_s": round(wall_s, 1),
+        "model_queries": _chunk_calls["n"] if counting else None,
         "recording_dir": None if task_dir is None else f"episode_{episode:03d}",
     }
     print("[episode] " + json.dumps(row), flush=True)

@@ -8,6 +8,12 @@
 #
 #   bash scripts/07_run_smolvla_batch.sh                      # 50 episodes, seed 1000
 #   N_EPISODES=10 SEED=2000 bash scripts/07_run_smolvla_batch.sh
+#   N_ACTION_STEPS=10 bash scripts/07_run_smolvla_batch.sh    # replan every 10 steps (team_plan Exp 2, groups A/B/C)
+#
+# N_ACTION_STEPS: how many actions of each predicted chunk are executed before SmolVLA looks again
+# (--policy.n_action_steps, as in LeRobot's own LIBERO docs for pi05). Unset = the checkpoint's own value,
+# which for lerobot/smolvla_libero is 50 = its whole chunk (config.json: chunk_size 50, n_action_steps 50).
+# It changes how often the frozen model is queried, not its weights.
 #
 # Episode k uses LIBERO initial state k (the suite has 50 per task) and seed SEED+k. Seed 1000 makes
 # episode 0 the same setup as the single run of 02_run_smolvla_once.sh.
@@ -26,11 +32,17 @@ TASK_ID="$(python -c "import json;print(json.load(open('$PROJ/reports/libero_spa
 SEED="${SEED:-1000}"
 N_EPISODES="${N_EPISODES:-50}"
 export MUJOCO_GL="${MUJOCO_GL:-egl}"
-RUN="$PROJ/outputs/smolvla_batch_$(date +%Y%m%d_%H%M%S)"
+EXTRA=()
+TAG=""
+if [ -n "${N_ACTION_STEPS:-}" ]; then
+  EXTRA+=("--policy.n_action_steps=$N_ACTION_STEPS")
+  TAG="nas${N_ACTION_STEPS}_"
+fi
+RUN="$PROJ/outputs/smolvla_batch_${TAG}$(date +%Y%m%d_%H%M%S)"
 mkdir -p "$RUN"
 
 {
-  echo "date=$(date -Is) host=$(hostname -s) MUJOCO_GL=$MUJOCO_GL TASK_ID=$TASK_ID SEED=$SEED N_EPISODES=$N_EPISODES"
+  echo "date=$(date -Is) host=$(hostname -s) MUJOCO_GL=$MUJOCO_GL TASK_ID=$TASK_ID SEED=$SEED N_EPISODES=$N_EPISODES N_ACTION_STEPS=${N_ACTION_STEPS:-checkpoint default}"
   echo "slurm_job=${SLURM_JOB_ID:-none} repo_commit=$(git -C "$PROJ" rev-parse --short HEAD 2>/dev/null || echo unknown)"
   python -c "import lerobot,torch;print('lerobot',getattr(lerobot,'__version__','?'),'torch',torch.__version__)"
   nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv || echo "nvidia-smi not available"
@@ -47,6 +59,7 @@ python "$PROJ/scripts/07a_eval_one_recording_per_episode.py" \
   --seed="$SEED" \
   --eval.recording=true \
   --output_dir="$RUN" \
+  ${EXTRA[@]+"${EXTRA[@]}"} \
   2>&1 | tee "$RUN/lerobot_eval.log"
 
 # COMPARE_RUN=outputs/smolvla_run_... (optional): an earlier single run with the same SEED; 07b then checks that

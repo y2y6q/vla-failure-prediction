@@ -24,6 +24,7 @@ import argparse
 import csv
 import json
 import math
+import re
 import statistics
 from pathlib import Path
 
@@ -117,6 +118,15 @@ def strip(episode_dir: Path, n_frames: int, title: str, out: Path, size: int = 2
     cv2.imwrite(str(out), np.vstack([head, *rows]))
 
 
+def n_action_steps_from_log(run: Path) -> int | None:
+    """The policy's n_action_steps as lerobot-eval printed its config at start-up (pformat of the cfg)."""
+    log = run / "lerobot_eval.log"
+    if not log.exists():
+        return None
+    m = re.search(r"'n_action_steps':\s*(\d+)", log.read_text(errors="replace"))
+    return int(m.group(1)) if m else None
+
+
 def count_init_states(suite: str, task_id: int) -> tuple[int | None, str]:
     """How many fixed initial states LIBERO has for this task (episode k uses state k mod this number)."""
     try:
@@ -161,6 +171,10 @@ def main() -> None:
     live = [json.loads(line) for line in jsonl.read_text().splitlines() if line.strip()] if jsonl.exists() else []
     check("episodes.jsonl exists", bool(live), str(jsonl))
     n_init, init_src = count_init_states(suite, task_id) if suite is not None else (None, "no task")
+    # SmolVLA refills its action queue only when it is empty (modeling_smolvla.py, select_action), so an
+    # episode of n steps queries the model ceil(n / n_action_steps) times.
+    nas = n_action_steps_from_log(run)
+    check("n_action_steps read from lerobot_eval.log", nas is not None, str(nas))
 
     rows = []
     for e in live:
@@ -184,6 +198,8 @@ def main() -> None:
             "n_steps": e["n_steps"],
             "timeout": (not e["success"]) and e["n_steps"] >= a.max_steps,
             "wall_s": e["wall_s"],
+            "vla_calls": e.get("model_queries"),
+            "vla_calls_expected": math.ceil(e["n_steps"] / nas) if nas else None,
             "recorded_frames": rec_frames,
             "recorded_success": rec_success,
             "eval_info_success": ev_success,
@@ -198,6 +214,9 @@ def main() -> None:
             problems.append(f"recorded next.success {rec_success} != {e['success']}")
         if info is not None and ev_success is not None and bool(ev_success) != e["success"]:
             problems.append(f"eval_info success {ev_success} != {e['success']}")
+        if row["vla_calls"] is not None and row["vla_calls"] != row["vla_calls_expected"]:
+            problems.append(f"counted {row['vla_calls']} model queries, expected ceil(steps/n_action_steps)="
+                            f"{row['vla_calls_expected']}")
         if rec_last_done is not True:
             problems.append(f"last next.done is {rec_last_done}")
         for key, n in vids.items():
@@ -296,6 +315,11 @@ def main() -> None:
         },
         "wall_s_total": round(sum(r["wall_s"] for r in rows), 1),
         "max_steps": a.max_steps,
+        "policy_n_action_steps": nas,
+        "mean_vla_calls": round(statistics.mean(r["vla_calls"] for r in rows), 2)
+        if rows and all(r["vla_calls"] is not None for r in rows) else None,
+        "mean_vla_calls_expected": round(statistics.mean(r["vla_calls_expected"] for r in rows), 2)
+        if rows and nas else None,
         "n_init_states": n_init,
         "eval_info_overall": None if not info else {
             k: info["overall"].get(k) for k in ("n_episodes", "n_success", "pc_success", "pc_success_ci95", "eval_s")},
