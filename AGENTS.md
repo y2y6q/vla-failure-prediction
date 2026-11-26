@@ -18,7 +18,8 @@ UVA 机器人课程的 final project：给冻结的 `lerobot/smolvla_libero` 做
 - 不修改 `data/evta0/` 里的原始 HDF5，不生成或伪造仿真截图。
 - 只用 `scripts/download_evta0.sh` 下载需要的任务，不要下载 eVTA0 的全部数据（135 GB）。
 - HDF5、模型权重、录像和 `recordings/` 不进 git（`.gitignore` 已排除）。
-- 失败预测器（CNN 等）的训练按 `docs/team_plan.md` 的分工进行，组里没确定之前不要开始训练。
+- 失败预测器（CNN 等）可以训练：2026-11-26 用户决定由用户和 Claude 承担全部分工，并同意开始训练（先用 Rivanna 上已有的 RTX 3090，同时排队 A40）。只训练失败预测器，SmolVLA 本身仍然冻结。
+- Rivanna 上只用课程账户 `cs6501-cbx8wm-bas`，每个作业都写明 `-A cs6501-cbx8wm-bas`。
 
 ## 记录
 
