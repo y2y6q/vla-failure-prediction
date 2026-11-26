@@ -1,0 +1,6 @@
+host=udc-an28-18
+lerobot_commit=d490e472a5d1a207cfe0255caaaf74b6d66e4656
+python 3.12.16
+torch 2.14.1+cu126 cuda 12.6 avail True
+lerobot 0.7.1
+mujoco 3.8.1

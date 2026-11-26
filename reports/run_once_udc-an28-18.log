@@ -1,0 +1,279 @@
+date=2026-11-26T00:49:15-05:00 MUJOCO_GL=egl TASK_ID=8 SEED=1000
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 3090, 20 MiB, 24576 MiB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING 2026-11-26 00:49:34 s/_http.py:1023 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING 2026-11-26 00:49:34 figs/eval.py:73 No job name provided, using 'libero_smolvla' as job name.
+INFO 2026-11-26 00:49:34 bot_eval.py:813 {'env': {'camera_name': 'agentview_image,robot0_eye_in_hand_image',
+         'camera_name_mapping': None,
+         'control_mode': 'relative',
+         'disable_env_checker': True,
+         'episode_length': None,
+         'features': {},
+         'features_map': {},
+         'fps': 20,
+         'hard_reset': True,
+         'init_states': True,
+         'is_libero_plus': False,
+         'max_parallel_tasks': 1,
+         'obs_type': 'pixels_agent_pos',
+         'observation_height': 360,
+         'observation_width': 360,
+         'render_mode': 'rgb_array',
+         'server': None,
+         'task': 'libero_spatial',
+         'task_ids': [8]},
+ 'eval': {'batch_size': 1,
+          'max_episode_steps': None,
+          'n_episodes': 1,
+          'recording': True,
+          'recording_private': False,
+          'recording_repo_id': None,
+          'use_async_envs': True},
+ 'job_name': 'libero_smolvla',
+ 'output_dir': PosixPath('/home/sdr3dd/vla_failure_prediction/outputs/smolvla_run_20261126_004915'),
+ 'policy': {'adapt_to_pi_aloha': False,
+            'add_image_special_tokens': False,
+            'attention_mode': 'cross_attn',
+            'chunk_size': 50,
+            'compile_mode': 'max-autotune',
+            'compile_model': False,
+            'device': 'cuda',
+            'dtype': None,
+            'empty_cameras': 0,
+            'expert_width_multiplier': 0.75,
+            'freeze_vision_encoder': False,
+            'input_features': {'observation.images.camera1': {'shape': (3,
+                                                                        256,
+                                                                        256),
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.camera2': {'shape': (3,
+                                                                        256,
+                                                                        256),
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.state': {'shape': (8,),
+                                                     'type': <FeatureType.STATE: 'STATE'>}},
+            'license': None,
+            'load_vlm_weights': True,
+            'max_action_dim': 32,
+            'max_period': 4.0,
+            'max_state_dim': 32,
+            'min_period': 0.004,
+            'n_action_steps': 50,
+            'n_obs_steps': 1,
+            'normalization_mapping': {'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'STATE': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>},
+            'num_expert_layers': 0,
+            'num_steps': 10,
+            'num_vlm_layers': 16,
+            'optimizer_betas': (0.9, 0.95),
+            'optimizer_eps': 1e-08,
+            'optimizer_fused': None,
+            'optimizer_grad_clip_norm': 10.0,
+            'optimizer_lr': 0.0001,
+            'optimizer_weight_decay': 1e-10,
+            'output_features': {'action': {'shape': (7,),
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'pad_language_to': 'max_length',
+            'prefix_length': 0,
+            'pretrained_path': PosixPath('lerobot/smolvla_libero'),
+            'pretrained_revision': None,
+            'private': None,
+            'push_to_hub': True,
+            'repo_id': 'pepijn223/smolvla_libero',
+            'resize_imgs_with_padding': (512, 512),
+            'rtc_config': None,
+            'scheduler_decay_lr': 2.5e-06,
+            'scheduler_decay_steps': 25000,
+            'scheduler_warmup_steps': 1000,
+            'self_attn_every_n_layers': 2,
+            'tags': None,
+            'tokenizer_max_length': 48,
+            'train_expert_only': False,
+            'train_state_proj': True,
+            'use_amp': False,
+            'use_cache': True,
+            'use_delta_joint_actions_aloha': False,
+            'use_peft': False,
+            'vlm_model_name': 'HuggingFaceTB/SmolVLM2-500M-Video-Instruct'},
+ 'rename_map': {'observation.images.image': 'observation.images.camera1',
+                'observation.images.image2': 'observation.images.camera2'},
+ 'seed': 1000,
+ 'tf32': True,
+ 'trust_remote_code': False}
+INFO 2026-11-26 00:49:34 bot_eval.py:835 Output dir: /home/sdr3dd/vla_failure_prediction/outputs/smolvla_run_20261126_004915
+INFO 2026-11-26 00:49:34 bot_eval.py:837 Making environment (batch_size=1, async=True).
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING 2026-11-26 00:49:34 e/__init__.py:7 No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING 2026-11-26 00:49:34 e/__init__.py:8 It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING 2026-11-26 00:49:34 e/__init__.py:9 To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+INFO 2026-11-26 00:49:34 tesupport.py:24 No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+INFO 2026-11-26 00:49:35 s/libero.py:510 Creating LIBERO envs | suites=['libero_spatial'] | n_envs(per task)=1 | init_states=True
+INFO 2026-11-26 00:49:35 s/libero.py:517 Restricting to task_ids=[8]
+INFO 2026-11-26 00:49:35 bot_eval.py:862 Making policy.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:   0%|          | 1/489 [00:00<02:33,  3.19it/s]Loading weights:   5%|▌         | 25/489 [00:00<00:06, 76.86it/s]Loading weights:  12%|█▏        | 59/489 [00:00<00:02, 157.48it/s]Loading weights:  17%|█▋        | 83/489 [00:00<00:02, 163.83it/s]Loading weights:  22%|██▏       | 110/489 [00:00<00:02, 185.53it/s]Loading weights:  28%|██▊       | 136/489 [00:00<00:01, 203.32it/s]Loading weights:  33%|███▎      | 159/489 [00:00<00:01, 200.28it/s]Loading weights:  37%|███▋      | 181/489 [00:01<00:01, 194.28it/s]Loading weights:  41%|████▏     | 202/489 [00:01<00:01, 191.92it/s]Loading weights:  45%|████▌     | 222/489 [00:01<00:01, 185.79it/s]Loading weights:  52%|█████▏    | 253/489 [00:01<00:01, 217.14it/s]Loading weights:  56%|█████▋    | 276/489 [00:01<00:01, 206.38it/s]Loading weights:  68%|██████▊   | 333/489 [00:01<00:00, 304.34it/s]Loading weights:  78%|███████▊  | 381/489 [00:01<00:00, 305.16it/s]Loading weights:  94%|█████████▎| 458/489 [00:01<00:00, 411.35it/s]Loading weights: 100%|██████████| 489/489 [00:01<00:00, 247.54it/s]
+/sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `snapshot_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+Reducing the number of VLM layers to 16 ...
+Local assets not found. Downloading from HuggingFace Hub...
+Downloading LIBERO assets from Hugging Face...
+Fetching 586 files:   0%|          | 0/586 [00:00<?, ?it/s]Fetching 586 files:   1%|          | 3/586 [00:00<00:19, 29.60it/s]Fetching 586 files:   2%|▏         | 12/586 [00:00<00:09, 61.08it/s]Fetching 586 files:   3%|▎         | 18/586 [00:00<00:09, 57.35it/s]Fetching 586 files:   4%|▍         | 24/586 [00:00<00:09, 57.21it/s]Fetching 586 files:   6%|▌         | 35/586 [00:00<00:07, 73.44it/s]Fetching 586 files:   8%|▊         | 49/586 [00:00<00:05, 91.79it/s]Fetching 586 files:  11%|█         | 65/586 [00:00<00:05, 102.84it/s]Fetching 586 files:  13%|█▎        | 78/586 [00:00<00:05, 101.32it/s]Fetching 586 files:  15%|█▌        | 89/586 [00:01<00:05, 98.58it/s] Fetching 586 files:  17%|█▋        | 99/586 [00:01<00:05, 93.85it/s]Fetching 586 files:  19%|█▊        | 109/586 [00:01<00:05, 85.06it/s]Fetching 586 files:  20%|██        | 118/586 [00:01<00:05, 78.41it/s]Fetching 586 files:  22%|██▏       | 128/586 [00:01<00:05, 82.96it/s]Fetching 586 files:  24%|██▎       | 138/586 [00:01<00:05, 87.35it/s]Fetching 586 files:  25%|██▌       | 147/586 [00:01<00:05, 87.60it/s]Fetching 586 files:  27%|██▋       | 157/586 [00:01<00:04, 87.85it/s]Fetching 586 files:  28%|██▊       | 166/586 [00:01<00:05, 79.22it/s]Fetching 586 files:  30%|██▉       | 175/586 [00:02<00:06, 64.64it/s]Fetching 586 files:  31%|███       | 183/586 [00:02<00:06, 63.11it/s]Fetching 586 files:  32%|███▏      | 190/586 [00:02<00:06, 57.38it/s]Fetching 586 files:  34%|███▍      | 198/586 [00:02<00:06, 58.50it/s]Fetching 586 files:  35%|███▍      | 205/586 [00:02<00:07, 53.39it/s]Fetching 586 files:  37%|███▋      | 215/586 [00:02<00:05, 63.05it/s]Fetching 586 files:  38%|███▊      | 225/586 [00:02<00:05, 71.43it/s]Fetching 586 files:  40%|███▉      | 233/586 [00:03<00:05, 64.15it/s]Fetching 586 files:  41%|████      | 240/586 [00:03<00:05, 59.28it/s]Fetching 586 files:  42%|████▏     | 247/586 [00:03<00:05, 61.37it/s]Fetching 586 files:  44%|████▎     | 256/586 [00:03<00:04, 68.39it/s]Fetching 586 files:  45%|████▌     | 264/586 [00:03<00:04, 64.73it/s]Fetching 586 files:  46%|████▋     | 272/586 [00:03<00:04, 67.85it/s]Fetching 586 files:  48%|████▊     | 280/586 [00:03<00:04, 65.19it/s]Fetching 586 files:  49%|████▉     | 287/586 [00:03<00:04, 63.61it/s]Fetching 586 files:  50%|█████     | 294/586 [00:04<00:04, 60.74it/s]Fetching 586 files:  51%|█████▏    | 301/586 [00:04<00:04, 58.85it/s]Fetching 586 files:  53%|█████▎    | 308/586 [00:04<00:04, 59.74it/s]Fetching 586 files:  54%|█████▍    | 315/586 [00:04<00:04, 56.73it/s]Fetching 586 files:  55%|█████▌    | 323/586 [00:04<00:04, 57.15it/s]Fetching 586 files:  56%|█████▋    | 330/586 [00:04<00:04, 60.25it/s]Fetching 586 files:  58%|█████▊    | 337/586 [00:04<00:04, 61.66it/s]Fetching 586 files:  59%|█████▊    | 344/586 [00:04<00:04, 59.06it/s]Fetching 586 files:  60%|█████▉    | 350/586 [00:05<00:04, 52.14it/s]Fetching 586 files:  61%|██████    | 356/586 [00:05<00:04, 52.38it/s]Fetching 586 files:  62%|██████▏   | 364/586 [00:05<00:03, 58.88it/s]Fetching 586 files:  63%|██████▎   | 372/586 [00:05<00:03, 61.47it/s]Fetching 586 files:  65%|██████▍   | 379/586 [00:05<00:03, 57.24it/s]Fetching 586 files:  66%|██████▌   | 386/586 [00:05<00:03, 55.27it/s]Fetching 586 files:  67%|██████▋   | 392/586 [00:05<00:03, 54.08it/s]Fetching 586 files:  69%|██████▊   | 402/586 [00:05<00:02, 62.11it/s]Fetching 586 files:  70%|██████▉   | 409/586 [00:06<00:02, 62.23it/s]Fetching 586 files:  71%|███████   | 416/586 [00:06<00:03, 47.41it/s]Fetching 586 files:  72%|███████▏  | 422/586 [00:06<00:03, 44.54it/s]Fetching 586 files:  73%|███████▎  | 427/586 [00:06<00:03, 41.74it/s]Fetching 586 files:  74%|███████▎  | 432/586 [00:06<00:03, 39.89it/s]Fetching 586 files:  75%|███████▍  | 437/586 [00:06<00:03, 40.85it/s]Fetching 586 files:  75%|███████▌  | 442/586 [00:07<00:03, 38.24it/s]Fetching 586 files:  76%|███████▋  | 448/586 [00:07<00:03, 42.02it/s]Fetching 586 files:  77%|███████▋  | 454/586 [00:07<00:02, 46.09it/s]Fetching 586 files:  79%|███████▉  | 462/586 [00:07<00:02, 54.71it/s]Fetching 586 files:  80%|████████  | 469/586 [00:07<00:02, 58.29it/s]Fetching 586 files:  81%|████████  | 476/586 [00:07<00:02, 51.40it/s]Fetching 586 files:  83%|████████▎ | 488/586 [00:07<00:01, 66.43it/s]Fetching 586 files:  85%|████████▍ | 496/586 [00:07<00:01, 60.38it/s]Fetching 586 files:  86%|████████▌ | 504/586 [00:08<00:01, 63.77it/s]Fetching 586 files:  87%|████████▋ | 511/586 [00:08<00:01, 63.07it/s]Fetching 586 files:  88%|████████▊ | 518/586 [00:08<00:01, 57.74it/s]Fetching 586 files:  90%|████████▉ | 526/586 [00:08<00:00, 60.65it/s]Fetching 586 files:  91%|█████████ | 534/586 [00:08<00:00, 64.01it/s]Fetching 586 files:  93%|█████████▎| 544/586 [00:08<00:00, 73.37it/s]Fetching 586 files:  94%|█████████▍| 553/586 [00:08<00:00, 77.80it/s]Fetching 586 files:  96%|█████████▌| 564/586 [00:08<00:00, 85.05it/s]Fetching 586 files:  98%|█████████▊| 573/586 [00:08<00:00, 86.26it/s]Fetching 586 files:  99%|█████████▉| 582/586 [00:09<00:00, 85.13it/s]Fetching 586 files: 100%|██████████| 586/586 [00:09<00:00, 64.29it/s]
+INFO 2026-11-26 00:50:12 gs/video.py:193 Using video codec: libsvtav1
+INFO 2026-11-26 00:50:12 gs/video.py:193 Using video codec: hevc
+Assets downloaded successfully to /home/sdr3dd/.cache/libero/assets
+Map:   0%|          | 0/94 [00:00<?, ? examples/s]Map: 100%|██████████| 94/94 [00:00<00:00, 2067.74 examples/s]
+/sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=211473) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 360 / 360 / 20 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 360 / 360 / 20 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+INFO 2026-11-26 00:50:23 bot_eval.py:908 Overall Aggregated Metrics:
+INFO 2026-11-26 00:50:23 bot_eval.py:909 {'avg_sum_reward': 1.0, 'avg_max_reward': 1.0, 'pc_success': 100.0, 'n_episodes': 1, 'n_success': 1, 'pc_success_ci95': [20.654931437723747, 100.0], 'eval_s': 34.054471492767334, 'eval_ep_s': 34.05447268486023, 'video_paths': [], 'predicted_video_paths': []}
+INFO 2026-11-26 00:50:23 bot_eval.py:911 Success rate 100.0% (1/1 episodes, 95% Wilson interval 20.7% to 100.0%)
+INFO 2026-11-26 00:50:23 bot_eval.py:922 
+Aggregated Metrics for per_task:
+INFO 2026-11-26 00:50:23 bot_eval.py:923 [{'task_group': 'libero_spatial', 'task_id': 8, 'metrics': {'sum_rewards': [1.0], 'max_rewards': [1.0], 'successes': [True], 'video_paths': [], 'predicted_video_paths': []}, 'n_episodes': 1, 'n_success': 1, 'pc_success': 100.0, 'pc_success_ci95': [20.654931437723747, 100.0]}]
+INFO 2026-11-26 00:50:23 bot_eval.py:922 
+Aggregated Metrics for per_group:
+INFO 2026-11-26 00:50:23 bot_eval.py:923 {'libero_spatial': {'avg_sum_reward': 1.0, 'avg_max_reward': 1.0, 'pc_success': 100.0, 'n_episodes': 1, 'n_success': 1, 'pc_success_ci95': [20.654931437723747, 100.0], 'video_paths': [], 'predicted_video_paths': []}}
+INFO 2026-11-26 00:50:23 bot_eval.py:922 
+Aggregated Metrics for overall:
+INFO 2026-11-26 00:50:23 bot_eval.py:923 {'avg_sum_reward': 1.0, 'avg_max_reward': 1.0, 'pc_success': 100.0, 'n_episodes': 1, 'n_success': 1, 'pc_success_ci95': [20.654931437723747, 100.0], 'eval_s': 34.054471492767334, 'eval_ep_s': 34.05447268486023, 'video_paths': [], 'predicted_video_paths': []}
+INFO 2026-11-26 00:50:23 bot_eval.py:941 End of eval
+{
+  "run_dir": "/home/sdr3dd/vla_failure_prediction/outputs/smolvla_run_20261126_004915",
+  "files": [
+    "eval_info.json",
+    "lerobot_eval.log",
+    "recordings/libero_spatial_8/data/chunk-000/file-000.parquet",
+    "recordings/libero_spatial_8/meta/episodes/chunk-000/file-000.parquet",
+    "recordings/libero_spatial_8/meta/info.json",
+    "recordings/libero_spatial_8/meta/stats.json",
+    "recordings/libero_spatial_8/meta/tasks.parquet",
+    "recordings/libero_spatial_8/videos/observation.images.image/chunk-000/file-000.mp4",
+    "recordings/libero_spatial_8/videos/observation.images.image2/chunk-000/file-000.mp4",
+    "run_meta.txt",
+    "task_descriptions.json"
+  ],
+  "videos": [
+    "recordings/libero_spatial_8/videos/observation.images.image/chunk-000/file-000.mp4",
+    "recordings/libero_spatial_8/videos/observation.images.image2/chunk-000/file-000.mp4"
+  ],
+  "screenshots": [
+    "screenshot_file-000_first_f0.png",
+    "screenshot_file-000_middle_f47.png",
+    "screenshot_file-000_last_f93.png",
+    "screenshot_file-000_first_f0.png",
+    "screenshot_file-000_middle_f47.png",
+    "screenshot_file-000_last_f93.png"
+  ],
+  "eval_info_files": [
+    "eval_info.json"
+  ],
+  "eval_info_top_keys": [
+    "per_task",
+    "per_group",
+    "overall"
+  ]
+}
+{
+  "per_task": [
+    {
+      "task_group": "libero_spatial",
+      "task_id": 8,
+      "metrics": {
+        "sum_rewards": [
+          1.0
+        ],
+        "max_rewards": [
+          1.0
+        ],
+        "successes": [
+          true
+        ],
+        "video_paths": [],
+        "predicted_video_paths": []
+      },
+      "n_episodes": 1,
+      "n_success": 1,
+      "pc_success": 100.0,
+      "pc_success_ci95": [
+        20.654931437723747,
+        100.0
+      ]
+    }
+  ],
+  "per_group": {
+    "libero_spatial": {
+      "avg_sum_reward": 1.0,
+      "avg_max_reward": 1.0,
+      "pc_success": 100.0,
+      "n_episodes": 1,
+      "n_success": 1,
+      "pc_success_ci95": [
+        20.654931437723747,
+        100.0
+      ],
+      "video_paths": [],
+      "predicted_video_paths": []
+    }
+  },
+  "overall": {
+    "avg_sum_reward": 1.0,
+    "avg_max_reward": 1.0,
+    "pc_success": 100.0,
+    "n_episodes": 1,
+    "n_success": 1,
+    "pc_success_ci95": [
+      20.654931437723747,
+      100.0
+    ],
+    "eval_s": 34.054471492767334,
+    "eval_ep_s": 34.05447268486023,
+    "video_paths": [],
+    "predicted_video_paths": []
+  }
+}

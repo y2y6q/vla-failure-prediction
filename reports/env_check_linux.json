@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-11-26T00:25:52",
+  "platform": "Linux-4.18.0-553.124.1.el8_10.x86_64-x86_64-with-glibc2.28",
+  "system": "Linux",
+  "release": "4.18.0-553.124.1.el8_10.x86_64",
+  "machine": "x86_64",
+  "in_wsl": false,
+  "python": "3.12.16",
+  "python_executable": "/sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/bin/python",
+  "cpu_count": 32,
+  "nvidia_smi": {
+    "cmd": "nvidia-smi --query-gpu=name,memory.total,memory.used,driver_version --format=csv,noheader",
+    "found": true,
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3090, 24576 MiB, 20 MiB, 595.71.05",
+    "stderr": ""
+  },
+  "nvidia_smi_cuda": {
+    "cmd": "nvidia-smi",
+    "found": true,
+    "returncode": 0,
+    "stderr": ""
+  },
+  "driver_max_cuda": "13.2",
+  "nvcc": {
+    "cmd": "nvcc --version",
+    "found": false
+  },
+  "ffmpeg": {
+    "cmd": "ffmpeg -version",
+    "found": true,
+    "returncode": 0,
+    "stdout": "ffmpeg version 5.1 Copyright (c) 2000-2022 the FFmpeg developers",
+    "stderr": ""
+  },
+  "torch": {
+    "version": "2.14.1+cu126",
+    "cuda_build": "12.6",
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3090"
+  },
+  "disk_free_gb_project_drive": 5411840.7
+}

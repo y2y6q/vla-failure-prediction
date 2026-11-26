@@ -1,0 +1,96 @@
+{
+  "run_dir": "outputs/smolvla_run_20261126_004915",
+  "files": [
+    "eval_info.json",
+    "lerobot_eval.log",
+    "postprocess.log",
+    "recordings/libero_spatial_8/data/chunk-000/file-000.parquet",
+    "recordings/libero_spatial_8/meta/episodes/chunk-000/file-000.parquet",
+    "recordings/libero_spatial_8/meta/info.json",
+    "recordings/libero_spatial_8/meta/stats.json",
+    "recordings/libero_spatial_8/meta/tasks.parquet",
+    "recordings/libero_spatial_8/videos/observation.images.image/chunk-000/file-000.mp4",
+    "recordings/libero_spatial_8/videos/observation.images.image2/chunk-000/file-000.mp4",
+    "run_meta.txt",
+    "run_summary.json",
+    "task_descriptions.json"
+  ],
+  "videos": [
+    "recordings/libero_spatial_8/videos/observation.images.image/chunk-000/file-000.mp4",
+    "recordings/libero_spatial_8/videos/observation.images.image2/chunk-000/file-000.mp4"
+  ],
+  "screenshots": [
+    "screenshot_recordings__libero_spatial_8__videos__observation.images.image__chunk-000__file-000_first_f0.png",
+    "screenshot_recordings__libero_spatial_8__videos__observation.images.image__chunk-000__file-000_middle_f47.png",
+    "screenshot_recordings__libero_spatial_8__videos__observation.images.image__chunk-000__file-000_last_f93.png",
+    "screenshot_recordings__libero_spatial_8__videos__observation.images.image2__chunk-000__file-000_first_f0.png",
+    "screenshot_recordings__libero_spatial_8__videos__observation.images.image2__chunk-000__file-000_middle_f47.png",
+    "screenshot_recordings__libero_spatial_8__videos__observation.images.image2__chunk-000__file-000_last_f93.png"
+  ],
+  "eval_info_files": [
+    "eval_info.json"
+  ],
+  "eval_info_top_keys": [
+    "per_task",
+    "per_group",
+    "overall"
+  ]
+}
+{
+  "per_task": [
+    {
+      "task_group": "libero_spatial",
+      "task_id": 8,
+      "metrics": {
+        "sum_rewards": [
+          1.0
+        ],
+        "max_rewards": [
+          1.0
+        ],
+        "successes": [
+          true
+        ],
+        "video_paths": [],
+        "predicted_video_paths": []
+      },
+      "n_episodes": 1,
+      "n_success": 1,
+      "pc_success": 100.0,
+      "pc_success_ci95": [
+        20.654931437723747,
+        100.0
+      ]
+    }
+  ],
+  "per_group": {
+    "libero_spatial": {
+      "avg_sum_reward": 1.0,
+      "avg_max_reward": 1.0,
+      "pc_success": 100.0,
+      "n_episodes": 1,
+      "n_success": 1,
+      "pc_success_ci95": [
+        20.654931437723747,
+        100.0
+      ],
+      "video_paths": [],
+      "predicted_video_paths": []
+    }
+  },
+  "overall": {
+    "avg_sum_reward": 1.0,
+    "avg_max_reward": 1.0,
+    "pc_success": 100.0,
+    "n_episodes": 1,
+    "n_success": 1,
+    "pc_success_ci95": [
+      20.654931437723747,
+      100.0
+    ],
+    "eval_s": 34.054471492767334,
+    "eval_ep_s": 34.05447268486023,
+    "video_paths": [],
+    "predicted_video_paths": []
+  }
+}
