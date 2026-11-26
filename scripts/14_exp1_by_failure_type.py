@@ -94,14 +94,16 @@ def main() -> None:
         w.writeheader()
         for r in table:
             w.writerow({k: r.get(k, "") for k in keys})
-    fmt = lambda v: "–" if v == "" or v is None or (isinstance(v, float) and np.isnan(v)) else (
-        f"{v:.2f}" if isinstance(v, float) and abs(v) < 1.5 else f"{v:.0f}")
+    def fmt(v, share: bool) -> str:      # shares with 2 decimals, step counts as whole steps
+        if v == "" or v is None or (isinstance(v, float) and np.isnan(v)):
+            return "–"
+        return f"{v:.2f}" if share else f"{v:.0f}"
     lines = ["| 方法 | 阈值 | 类别 | 条数 | 报警比例 | 报警时刻中位数 | 失败时刻中位数 | Δt 中位数 | 在失败前报警的比例 |",
              "|---|---|---|---:|---:|---:|---:|---:|---:|"]
     for r in sorted(table, key=lambda r: (r["threshold"], r["method"], r["category"])):
-        lines.append(f"| {r['method']} | {r['threshold']} | {r['category']} | {r['n']} | {fmt(r['alarm_share'])} "
-                     f"| {fmt(r['t_warn_median'])} | {fmt(r.get('t_fail_median', ''))} | {fmt(r.get('lead_median', ''))} "
-                     f"| {fmt(r.get('warned_before_fail_share', ''))} |")
+        lines.append(f"| {r['method']} | {r['threshold']} | {r['category']} | {r['n']} | {fmt(r['alarm_share'], True)} "
+                     f"| {fmt(r['t_warn_median'], False)} | {fmt(r.get('t_fail_median', ''), False)} "
+                     f"| {fmt(r.get('lead_median', ''), False)} | {fmt(r.get('warned_before_fail_share', ''), True)} |")
     lines.append("\n多种子的方法先逐个种子算，再取平均。(successes) 一行的报警比例就是误报率。"
                  "Δt = t_fail − t_warn，只统计报了警的失败；正数表示在失败发生前报警。")
     (a.out / "by_failure_type.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
