@@ -9,6 +9,7 @@
 #   bash scripts/07_run_smolvla_batch.sh                      # 50 episodes, seed 1000
 #   N_EPISODES=10 SEED=2000 bash scripts/07_run_smolvla_batch.sh
 #   N_ACTION_STEPS=10 bash scripts/07_run_smolvla_batch.sh    # replan every 10 steps (team_plan Exp 2, groups A/B/C)
+#   N_ACTION_STEPS=10 SIGNAL_SAMPLES=8 bash scripts/07_run_smolvla_batch.sh   # same, plus the training-free signal
 #
 # N_ACTION_STEPS: how many actions of each predicted chunk are executed before SmolVLA looks again
 # (--policy.n_action_steps, as in LeRobot's own LIBERO docs for pi05). Unset = the checkpoint's own value,
@@ -38,11 +39,17 @@ if [ -n "${N_ACTION_STEPS:-}" ]; then
   EXTRA+=("--policy.n_action_steps=$N_ACTION_STEPS")
   TAG="nas${N_ACTION_STEPS}_"
 fi
+# SIGNAL_SAMPLES=K (K >= 2): also record the training-free signal (spread of K extra action samples per query) to
+# recordings/<task>/signals.jsonl; the executed actions do not change (see 07a's docstring).
+if [ -n "${SIGNAL_SAMPLES:-}" ] && [ "$SIGNAL_SAMPLES" != "0" ]; then
+  export VLA_SIGNAL_SAMPLES="$SIGNAL_SAMPLES"
+  TAG="${TAG}sig${SIGNAL_SAMPLES}_"
+fi
 RUN="$PROJ/outputs/smolvla_batch_${TAG}$(date +%Y%m%d_%H%M%S)"
 mkdir -p "$RUN"
 
 {
-  echo "date=$(date -Is) host=$(hostname -s) MUJOCO_GL=$MUJOCO_GL TASK_ID=$TASK_ID SEED=$SEED N_EPISODES=$N_EPISODES N_ACTION_STEPS=${N_ACTION_STEPS:-checkpoint default}"
+  echo "date=$(date -Is) host=$(hostname -s) MUJOCO_GL=$MUJOCO_GL TASK_ID=$TASK_ID SEED=$SEED N_EPISODES=$N_EPISODES N_ACTION_STEPS=${N_ACTION_STEPS:-checkpoint default} SIGNAL_SAMPLES=${SIGNAL_SAMPLES:-0}"
   echo "slurm_job=${SLURM_JOB_ID:-none} repo_commit=$(git -C "$PROJ" rev-parse --short HEAD 2>/dev/null || echo unknown)"
   python -c "import lerobot,torch;print('lerobot',getattr(lerobot,'__version__','?'),'torch',torch.__version__)"
   nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv || echo "nvidia-smi not available"

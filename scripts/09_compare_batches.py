@@ -8,7 +8,8 @@ implied by the step count, ceil(steps / n_action_steps)), and the failure-type c
 Each run is also compared with a reference run episode by episode. Episode k of every 07 run starts from LIBERO
 initial state k with seed SEED+k, so the pairs share the initial scene; the script stops if they do not. Reported:
 b = reference succeeded and this run failed, c = reference failed and this run succeeded, and the exact two-sided
-McNemar p-value (binomial test of b against b+c at 0.5).
+McNemar p-value (binomial test of b against b+c at 0.5); and how many episodes have exactly the same success and
+step count as the reference (a replay check when the run should reproduce the reference, e.g. with signals on).
 
     python scripts/09_compare_batches.py --ref outputs/smolvla_batch_<ts> \
         --runs outputs/smolvla_batch_nas5_<ts> outputs/smolvla_batch_nas10_<ts> ... --out outputs/exp2_no_disturbance
@@ -101,7 +102,8 @@ def main() -> None:
     a = ap.parse_args()
     ref = load_run(a.ref)
     runs = [load_run(r) for r in a.runs]
-    rows = [{**describe(ref), "vs_ref_b_ref_ok_run_fail": "", "vs_ref_c_ref_fail_run_ok": "", "mcnemar_p": ""}]
+    rows = [{**describe(ref), "vs_ref_b_ref_ok_run_fail": "", "vs_ref_c_ref_fail_run_ok": "", "mcnemar_p": "",
+             "same_success_and_steps_as_ref": ""}]
     for d in runs:
         if set(d["eps"]) != set(ref["eps"]):
             raise SystemExit(f"{d['run']}: different episode numbers than the reference")
@@ -111,8 +113,10 @@ def main() -> None:
                 raise SystemExit(f"{d['run']} episode {k}: seed/init state differ from the reference")
         b = sum(ref["eps"][k]["success"] and not e["success"] for k, e in d["eps"].items())
         c = sum(not ref["eps"][k]["success"] and e["success"] for k, e in d["eps"].items())
+        same = sum((e["success"], e["steps"]) == (ref["eps"][k]["success"], ref["eps"][k]["steps"])
+                   for k, e in d["eps"].items())
         rows.append({**describe(d), "vs_ref_b_ref_ok_run_fail": b, "vs_ref_c_ref_fail_run_ok": c,
-                     "mcnemar_p": f"{mcnemar_exact(b, c):.2g}"})
+                     "mcnemar_p": f"{mcnemar_exact(b, c):.2g}", "same_success_and_steps_as_ref": same})
     rows.sort(key=lambda r: r["n_action_steps"])
 
     a.out.mkdir(parents=True, exist_ok=True)
