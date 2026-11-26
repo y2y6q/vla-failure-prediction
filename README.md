@@ -10,7 +10,7 @@ UVA 机器人课程 Final Project。本阶段只做环境、基线运行和数�
 
 ## 部署（队友和 AI agent 照这一节做）
 
-分两部分。**A 数据部分**在任何系统上都能做，已实际验证。**B 仿真部分**（LeRobot + LIBERO + SmolVLA）只能在 Linux 上装，2026-11-26 已在 Rivanna（RTX 3090）上把安装、列任务、跑 SmolVLA 一次这三步都跑通。项目规则见 [`AGENTS.md`](AGENTS.md)，例如不训练、不修改 VLA，也不改 LIBERO 的成功条件。
+分两部分。**A 数据部分**在任何系统上都能做，已实际验证。**B 仿真部分**（LeRobot + LIBERO + SmolVLA）只能在 Linux 上装，2026-11-26 已在 Rivanna（RTX 3090）上把安装、列任务、跑 SmolVLA 一次这三步都跑通，还跑了 50 条批量和实验 2 的固定间隔组（见"第 8–10 步"和"当前状态"）。项目规则见 [`AGENTS.md`](AGENTS.md)，例如不训练、不修改 VLA，也不改 LIBERO 的成功条件。
 
 已有的结果（统计 CSV、失败分类表、每条轨迹的关键帧图）都在 `outputs/` 里，不重跑也能直接看。
 
@@ -117,7 +117,9 @@ bash scripts/02_run_smolvla_once.sh
 | 6 读取 HDF5 并统计 | ✅ | `outputs/evta0/*` |
 | 7 失败类型分类（eVTA0 17 条失败） | ✅ 规则分类 + 逐条看图核对 | `scripts/04_failure_taxonomy.py`, `outputs/failure_types/*`, `data/labels/failure_types_manual.csv` |
 | 7b 饼干盒任务 19 条失败：四类 + Timeout | ✅ 规则判定 + 逐条看图复核，并生成论文表格 | `scripts/06_failure_categories.py`, `outputs/failure_categories_cookie_box/*`, `data/labels/cookie_box_failure_review.csv` |
-| 8 SmolVLA 运行的失败分类 | ⏳ 未开始，已不受阻：第 4 步的录制里有逐步的 state、action 和 success | 02 脚本默认开启 `--eval.recording=true`，以记录每一步的状态 |
+| 8 SmolVLA 批量 50 条（检查点默认：每 50 步查询一次模型） | ✅ 25/50 成功（50%，95% CI 36.6–63.4%），失败全部是 280 步超时；07b 的 11 项检查全部通过 | `scripts/07_run_smolvla_batch.sh`, `scripts/07a_eval_one_recording_per_episode.py`, `scripts/07b_summarize_batch.py`, `outputs/smolvla_batch_20261126_034050/`, `reports/batch50_udc-an28-18.log` |
+| 9 SmolVLA 运行的失败分类 | ✅ 状态规则 + 看图（Claude 初看，**待第二人复核**）：基线 25 条 = 没抓到碗 12 / 放错位置 13；B 组 9 条 = 5 / 4；没有掉落 | `scripts/08_smolvla_failure_types.py`, `data/labels/smolvla_batch_*_review.csv`, `outputs/smolvla_batch_*/failure_types*` |
+| 10 实验 2 无扰动：A 每 5 步 / B 每 10 步 / C 每 20 步 | B ✅ 41/50；A、C ⏳ 正在 Rivanna 上跑；D 组和扰动条件未开始 | `scripts/09_compare_batches.py`, `outputs/smolvla_batch_nas10_20261126_035939/` |
 
 ## 目录
 
@@ -137,13 +139,22 @@ vla_failure_prediction/
 │   ├── 03_inspect_evta0.py      # HDF5 schema、标签来源一致性检查、统计 CSV、示例图像
 │   ├── 04_failure_taxonomy.py   # 基于状态的规则失败分类、关键帧+曲线图、与人工标注对比
 │   ├── 05_task_frame_compare.py # 单任务：多来源标签核对 + 成功/失败 2×3 真实帧对比图（只读）
-│   └── 06_failure_categories.py # 失败四分类（Missed Grasp / Dropped / Wrong Placement / Unclear）+ Timeout，输出论文表
+│   ├── 06_failure_categories.py # 失败四分类（Missed Grasp / Dropped / Wrong Placement / Unclear）+ Timeout，输出论文表
+│   ├── 07_run_smolvla_batch.sh  # SmolVLA 批量 N 条并逐条录制；N_ACTION_STEPS=k 改成每 k 步查询一次模型
+│   ├── 07a_eval_one_recording_per_episode.py  # lerobot-eval 包装：每条录进自己的文件夹，数模型调用次数
+│   ├── 07b_summarize_batch.py   # 批量结果汇总、11 项检查、首末帧总览图、每条失败的 6 帧图
+│   ├── 08_smolvla_failure_types.py  # SmolVLA 录像的失败四分类（复用 04 的规则）+ 与看图标注对比 + 加密帧图
+│   └── 09_compare_batches.py    # 几组批量结果配对比较（实验 2 表格）
 ├── data/
 │   ├── evta0_meta/              # README、标签 CSV、augmentation_report.json（共约 2 MB）
 │   ├── labels/                  # 人工/看图标注的失败类型 CSV
 │   └── evta0/libero_spatial/    # HDF5 数据（不进 git，用 download_evta0.sh 下载）
-├── outputs/evta0/               # 统计 CSV、inspection.json、成功/失败示例 PNG + GIF
-└── reports/                     # 环境报告、版本记录
+├── outputs/
+│   ├── evta0/                   # 统计 CSV、inspection.json、成功/失败示例 PNG + GIF
+│   ├── smolvla_run_<时间>/       # 02 的单次运行
+│   ├── smolvla_batch_[nasN_]<时间>/  # 07 的批量运行：汇总、检查、图、08 的失败分类（录像 recordings/ 不进 git）
+│   └── exp2_no_disturbance/     # 09 生成的实验 2 对比表
+└── reports/                     # 环境报告、版本记录、运行日志
 ```
 
 ## 第 3 步：任务 ID（已实测确认）
@@ -258,6 +269,62 @@ vla_failure_prediction/
 | 成功判定 | 原始 0/1，来自采集时的环境 | `env.check_success()`，成功即终止 |
 
 本任务只有 50 条轨迹（33 成功 / 17 失败），而且失败类型最多的一类也只有 8 条。直接拿它训练 CNN+MLP 或 CNN+GRU 的多类失败分类，样本量太小。
+
+## 第 8–10 步：SmolVLA 50 条批量运行、失败分类、实验 2（无扰动）
+
+全部在 Rivanna（`udc-an28-18`，RTX 3090，课程账户 `cs6501-cbx8wm-bas`）上跑。模型是冻结的 `lerobot/smolvla_libero`（revision `a24f1f38`），任务是盘子旁（libero_spatial 任务 8），成功与否全部由 LIBERO 自己的 `check_success` 判定，没有改过。
+
+### 怎么跑
+
+```bash
+# 在 GPU 作业里跑。Rivanna 上从登录节点放到节点上：setsid nohup srun --jobid=<作业号> --overlap bash ... > <日志> 2>&1 < /dev/null &
+bash scripts/07_run_smolvla_batch.sh                     # 50 条，seed 1000；检查点默认设置（每 50 步查询一次模型）
+N_ACTION_STEPS=10 bash scripts/07_run_smolvla_batch.sh   # 实验 2 的 B 组：每执行 10 步就重新查询一次
+python scripts/08_smolvla_failure_types.py --run-dir outputs/smolvla_batch_<…> --review data/labels/<…>_review.csv
+python scripts/09_compare_batches.py --ref outputs/smolvla_batch_20261126_034050 --runs outputs/smolvla_batch_nas*_… --out outputs/exp2_no_disturbance
+```
+
+- **07**（`07_run_smolvla_batch.sh`）：参数和 02 完全相同，只是 `--eval.n_episodes=50`，并通过 07a 启动 `lerobot-eval`。第 k 条用 LIBERO 的第 k 个初始状态（这个任务一共 50 个）和 seed 1000+k，所以第 0 条和 02 的单次运行是同一个场景，每一组实验也都用同样的 50 个场景。设置 `N_ACTION_STEPS` 时加上 `--policy.n_action_steps=N`，输出目录名里带 `nasN_`。
+- **07a**（`07a_eval_one_recording_per_episode.py`）：绕开 LeRobot 0.7.1 的一个录制问题。`rollout()` 每一批都在同一个文件夹新建 LeRobotDataset（`lerobot_eval.py:240-257`），而建数据集时用的是 `mkdir(exist_ok=False)`（`dataset_metadata.py:842`）。所以开着 `--eval.recording=true` 跑多于一批，第二批就会报 `FileExistsError`。07a 只做一件事：让每条 episode 录进自己的 `episode_XXX/` 文件夹。策略、环境、初始状态、seed、步数上限、成功判定和 `eval_info.json` 都还是 `lerobot-eval` 自己的。它还会每条打印一行 `[episode] {...}`，并数出这一条调用了几次模型（只包一层计数，不改输入输出）。
+- **07b**（`07b_summarize_batch.py`）：汇总并做 11 项检查，结果写在 `batch_summary.json` 的 `checks` 里。检查内容：每条都录到了；逐条核对录制的帧数、成功标记和视频帧数与 `eval_info.json` 一致；seed = 1000 + 编号；50 个初始画面互不相同；第 0 条的第一帧和 02 单次运行的第一帧逐像素相同；失败率区间 = 100 − LeRobot 给的成功率区间；模型调用次数 = ceil(步数 / n_action_steps)。另外出两张总览图（每条的第一帧和最后一帧，失败的加红框），并给每条失败出一张 6 个时刻的图（`failures/`）。
+- **08**（`08_smolvla_failure_types.py`）：失败分类，见下文。
+- **09**（`09_compare_batches.py`）：把几组放在一起比，见下文。
+
+### 基线：检查点默认设置，25/50 成功
+
+`outputs/smolvla_batch_20261126_034050/`，日志 `reports/batch50_udc-an28-18.log`。
+
+- **成功 25/50（50%，95% CI 36.6–63.4%）**。成功的平均 107 步（中位 96），25 条失败**全部跑满 280 步超时**。07b 的 11 项检查全部通过。这一组跑的时候 07a 还没有调用计数，平均 4.18 次调用是按步数算出来的。
+- **这个成功率比 SmolVLA 论文低，原因已经查清，不是装错了。** 这个检查点的 `config.json` 里 `chunk_size = 50`、`n_action_steps = 50`：模型一次预测 50 步动作，然后不看画面、闭着眼把 50 步全部执行完，才再看一次。一条 280 步的 episode 最多只查询 6 次模型。论文（arXiv 2506.01844）的仿真评测是每执行一步就重新预测，LIBERO-Spatial 报的是 90%（每个任务 10 次）。论文表 13 的消融（从头训练的模型，LIBERO 四个套件平均）也显示：每次执行 1 / 10 / 30 / 50 步，平均成功率是 80.3 / 82.8 / 70.8 / 51.8%。检查点的版本、图像方向和相机对应关系（rename_map）都核对过，和 LeRobot 文档一致。
+- `n_action_steps` 只决定"执行几步再看一次"，不改模型权重，也不改成功判定。这正是实验 2 要比的量，所以基线顺便成了实验 2 的参考组。
+
+### 失败分类（08：状态规则 + 看图复核）
+
+**方法**
+
+- 08 直接复用 04 的 `calibrate` / `features` / `classify`，一行没改。LeRobot 录制的 `observation.state` 和 eVTA0 的排列相同（`lerobot/sim/integrations/libero.py` 里拼成：末端位置 3 维、轴角 3 维、两指 qpos 2 维）。`action[:,6]` 是夹爪指令，+1 合、−1 开；从录像核对过，指令变号后指宽随之变化。参考量（抓取高度、盘子区域、工作区）只用**同一组里成功的 episode** 标定，不看失败的。
+- 四类的判定顺序和 06 相同：没有"稳定抬起的持握" → Missed Grasp（没抓到碗）；持握后在盘子区域张开夹爪 → Wrong Placement（放错位置）；持握在别处结束 → Dropped Object（掉落）；其他 → Other/Unclear。Timeout 单独统计。
+- 和 06 的差别：06 还在腕部图像里追踪碗沿，确认碗确实跟着夹爪走。这一步的像素阈值是按 eVTA0 的 256 px 图像定的，没有搬到 360 px 的 SmolVLA 录像上。所以 08 的"持握"只看状态，**分不出夹住的是碗还是别的东西**。
+- 为了补上这一点，每组失败都由 Claude 先**看 07b 的失败图、在运行 08 之前**独立标一遍（`data/labels/<运行>_review.csv`）。两者不一致的，用 `08 --frames` 出更密的帧（每帧标出指宽、夹爪指令、手的高度）再判一次，结论写在同一个 CSV 的 `adjudicated_category` / `adjudication_note` 里。看图标注都**还需要第二个人复核**。
+
+**结果**
+
+| 组 | 失败数 | 没抓到碗 | 掉落 | 放错位置 | 其他 | 状态规则与看图一致 |
+|---|---:|---:|---:|---:|---:|---|
+| 基线（每 50 步） | 25 | 12 | 0 | 13 | 0 | 23/25 |
+| B 组（每 10 步） | 9 | 5 | 0 | 4 | 0 | 9/9 |
+
+- **两条不一致**（`failure_types_frames/` 里有加密的帧图）：
+  - 第 39 条：规则判"掉落"。加密帧显示，手指夹住的是**盘子边**（指宽 1.6–1.9 cm），把盘子抬起约 8 cm 后盘子滑落，碗从来没有在两指之间。所以最终是 Missed Grasp。这正是"只看状态分不出夹的是什么"的例子。
+  - 第 44 条：看图初判 Other/Unclear，因为超时时碗被夹在空中。加密帧显示，第 111 步时碗在盘子边上，夹爪已经张开（指令 −1）；之后模型又把碗夹起来。按组里的定义，这算 Wrong Placement。
+- 另外抽查了两条一致的（第 4、11 条）。这两条的 `final_holding` 为真，原因分别是最后手指捏住了盘沿、最后夹爪正在合拢，不影响分类。
+- **放错位置**的 17 条（两组合计），碗都是被搬到盘子上方、在第 94–119 步松开，结果碗搭在盘沿上或落在盘子旁边。**没抓到碗**的 17 条，第一次合拢都在第 47–52 步，手指在第 61–75 步合到底时中间是空的，之后大多在盘子上方徘徊到超时。
+
+### 实验 2（无扰动）：每隔几步重新查询一次模型
+
+team_plan 的设计是 A 每 5 步、B 每 10 步、C 每 20 步、D 由风险决定，每组 30 次。这里每组跑了 **50 次**，这样每组都用同样的 50 个初始场景（第 0–49 个），可以逐个场景配对比较。D 组要等实验 1 的预测器，还没做；"碗移动 3 cm"的扰动条件也还没做。
+
+结果见 `outputs/exp2_no_disturbance/comparison.md`（09 生成），A、C 两组跑完后补进下表。
 
 ## 附：“饼干盒旁的黑碗”任务的标签核对与对比图
 
