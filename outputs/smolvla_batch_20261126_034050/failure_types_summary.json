@@ -1,0 +1,132 @@
+{
+  "run_dir": "outputs/smolvla_batch_20261126_034050",
+  "n_failures": 25,
+  "n_timeout": 25,
+  "auto_counts": {
+    "Missed Grasp": 11,
+    "Dropped Object": 1,
+    "Wrong Placement": 13,
+    "Other/Unclear": 0
+  },
+  "reviewer_counts": {
+    "Missed Grasp": 12,
+    "Dropped Object": 0,
+    "Wrong Placement": 12,
+    "Other/Unclear": 1
+  },
+  "n_reviewed": 25,
+  "n_agree": 23,
+  "disagreements": [
+    {
+      "episode": 39,
+      "auto_category": "Dropped Object",
+      "reviewer_category": "Missed Grasp",
+      "auto_reason": "first stable hold ended by 'slip@258' (fingers closed on nothing / gripper opened), and the gripper was never opened inside the plate region",
+      "visual_note": "gripper never holds the bowl; around step 167 it lifts and tilts the plate edge and the plate falls back",
+      "adjudicated_category": "Missed Grasp",
+      "adjudication_note": "re-checked on extra frames after the state rule said Dropped Object: from t=233 the fingers pinch the PLATE rim (w 1.6-1.9 cm), lift the plate about 8 cm (t=250) and it slips out at t=258; the bowl is never between the fingers. The state rule cannot tell which object is held"
+    },
+    {
+      "episode": 44,
+      "auto_category": "Wrong Placement",
+      "reviewer_category": "Other/Unclear",
+      "auto_reason": "stable hold, gripper opened inside the plate region at t=111",
+      "visual_note": "bowl grasped and carried; at timeout the bowl is tilted in the air beside the plate (held or slipping cannot be told from the frames)",
+      "adjudicated_category": "Wrong Placement",
+      "adjudication_note": "re-checked on extra frames after the state rule said Wrong Placement: bowl pinched by its rim from t=62, carried over the plate, gripper commanded open at t=111 (action -1) with the wrist view showing the plate rim under the bowl; afterwards the policy re-grasped and lifted the bowl (t=200) and it is still in the air at timeout. Under the team definition the release over the plate edge is a Wrong Placement"
+    }
+  ],
+  "final_counts": {
+    "Missed Grasp": 12,
+    "Dropped Object": 0,
+    "Wrong Placement": 13,
+    "Other/Unclear": 0
+  },
+  "frame_sheets": {
+    "39": {
+      "file": "failure_types_frames/episode_039.jpg",
+      "steps": [
+        150,
+        167,
+        200,
+        225,
+        233,
+        240,
+        250,
+        258,
+        265,
+        279
+      ]
+    },
+    "44": {
+      "file": "failure_types_frames/episode_044.jpg",
+      "steps": [
+        55,
+        62,
+        90,
+        105,
+        111,
+        118,
+        140,
+        200,
+        223,
+        279
+      ]
+    },
+    "4": {
+      "file": "failure_types_frames/episode_004.jpg",
+      "steps": [
+        45,
+        50,
+        55,
+        64,
+        80,
+        120,
+        180,
+        230,
+        260,
+        279
+      ]
+    },
+    "11": {
+      "file": "failure_types_frames/episode_011.jpg",
+      "steps": [
+        50,
+        59,
+        80,
+        100,
+        119,
+        130,
+        160,
+        200,
+        250,
+        279
+      ]
+    }
+  },
+  "subtypes_04": {
+    "place_failure/released_at_goal": 13,
+    "grasp_failure/empty_close": 11,
+    "place_failure/left_goal": 1
+  },
+  "reference_from_successes": {
+    "success_close_z_median": 0.9233944416046143,
+    "goal_center_xy": [
+      0.05570090934634209,
+      0.15391622483730316
+    ],
+    "goal_radius": 0.1091780511827772,
+    "goal_z_max": 1.0144045639038086,
+    "workspace_lo": [
+      -0.36784190833568575,
+      -0.168714414909482,
+      0.760727858543396
+    ],
+    "workspace_hi": [
+      0.27634246051311495,
+      0.4910325348377228,
+      1.343454623222351
+    ],
+    "n_success_used": 25
+  }
+}
