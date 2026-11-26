@@ -15,6 +15,9 @@ import cv2
 
 
 def grab(video: Path, out_dir: Path) -> list[str]:
+    # With --eval.recording=true every camera's video is called file-000.mp4, so the name must come from
+    # the whole relative path (it contains the camera key), or the second camera overwrites the first.
+    name = str(video.relative_to(out_dir).with_suffix("")).replace("/", "__")
     cap = cv2.VideoCapture(str(video))
     n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     saved = []
@@ -22,7 +25,7 @@ def grab(video: Path, out_dir: Path) -> list[str]:
         cap.set(cv2.CAP_PROP_POS_FRAMES, idx)
         ok, frame = cap.read()
         if ok:
-            p = out_dir / f"screenshot_{video.stem}_{tag}_f{idx}.png"
+            p = out_dir / f"screenshot_{name}_{tag}_f{idx}.png"
             cv2.imwrite(str(p), frame)
             saved.append(p.name)
     cap.release()

@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Install LeRobot + LIBERO + SmolVLA on Linux (WSL2 Ubuntu, a lab GPU server, or Rivanna) and record versions.
 # Follows https://huggingface.co/docs/lerobot/installation and /libero (read 2026-11-07).
-# NOT RUN YET on any machine. If a step fails, keep the log and report the error; do not swap the
-# model, the task or the data to make it pass.
+# Ran without errors on Rivanna (udc-an28-18, RTX 3090, 2026-11-26; log in reports/setup_udc-an28-18.log).
+# Not yet run on WSL2 or a lab server. If a step fails, keep the log and report the error; do not swap
+# the model, the task or the data to make it pass.
 #
 # Usage (from the repo root; on Rivanna run it inside a GPU job, not on a login node):
 #   bash scripts/setup_linux.sh 2>&1 | tee "reports/setup_$(hostname -s).log"

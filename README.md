@@ -10,7 +10,7 @@ UVA 机器人课程 Final Project。本阶段只做环境、基线运行和数�
 
 ## 部署（队友和 AI agent 照这一节做）
 
-分两部分。**A 数据部分**在任何系统上都能做，已实际验证。**B 仿真部分**（LeRobot + LIBERO + SmolVLA）只能在 Linux 上装，脚本写好了但**还没在任何机器上跑过**。项目规则见 [`AGENTS.md`](AGENTS.md)，例如不训练、不修改 VLA，也不改 LIBERO 的成功条件。
+分两部分。**A 数据部分**在任何系统上都能做，已实际验证。**B 仿真部分**（LeRobot + LIBERO + SmolVLA）只能在 Linux 上装，2026-11-26 已在 Rivanna（RTX 3090）上把安装、列任务、跑 SmolVLA 一次这三步都跑通。项目规则见 [`AGENTS.md`](AGENTS.md)，例如不训练、不修改 VLA，也不改 LIBERO 的成功条件。
 
 已有的结果（统计 CSV、失败分类表、每条轨迹的关键帧图）都在 `outputs/` 里，不重跑也能直接看。
 
@@ -40,9 +40,9 @@ diff outputs/check_evta0/summary_stats.csv outputs/evta0/summary_stats.csv && ec
 
 期望输出：脚本退出码 0。`SUMMARY:` 下面第一行是 `'n': 33`（成功），第二行是 `'n': 17`（失败，`T_min` 和 `T_max` 都是 250）。最后打印 `same as repo`。
 
-### B. 仿真部分：LeRobot + LIBERO + SmolVLA（只能在 Linux 上装，未验证）
+### B. 仿真部分：LeRobot + LIBERO + SmolVLA（只能在 Linux 上装，已在 Rivanna 上验证）
 
-LeRobot 的 `[libero]` 依赖只支持 Linux。可选的机器有三种：实验室 GPU 服务器、Rivanna、Windows 上的 WSL2。用哪一台还没定，见 `docs/team_plan.md` 第 8 节。
+LeRobot 的 `[libero]` 依赖只支持 Linux。可选的机器有三种：实验室 GPU 服务器、Rivanna、Windows 上的 WSL2。目前在 Rivanna 上用课程的 allocation 跑通了（见下文"各机器的注意事项"）；实验室服务器和 WSL2 没有试过。
 
 前提：
 
@@ -82,19 +82,23 @@ bash scripts/02_run_smolvla_once.sh
 每一步的期望结果：
 
 - **`setup_linux.sh`**：最后打印 `[done] setup finished`。如果 `reports/versions_<机器名>.txt` 里 `avail False`，说明 PyTorch 看不到 GPU，要换 `TORCH_INDEX`。
-- **`01_list_libero_tasks.py`**：打印 libero_spatial 的 10 个任务，目标任务那一行标 `<== target`，最后一行是 `target found: True`。按源码静态阅读，目标任务 id 应该是 8（见下文"第 3 步"），以实际输出为准。结果写到 `reports/libero_spatial_tasks.json`，02 脚本从这个文件读任务 id。
+- **`01_list_libero_tasks.py`**：打印 libero_spatial 的 10 个任务，目标任务那一行标 `<== target`，最后一行是 `target found: True`。Rivanna 上实测目标任务 id 是 **8**（`reports/list_libero_tasks_udc-an28-18.log`）。结果写到 `reports/libero_spatial_tasks.json`，02 脚本从这个文件读任务 id。
+  - 第一次 import LIBERO 时它会问 `Do you want to specify a custom path for the dataset folder? (Y/N)`。回答 `N` 就行，因为我们不用 LIBERO 自带的数据集；它会写一个 `~/.libero/config.yaml`。所以第一次要在能打字回答的终端里跑。
 - **`02_run_smolvla_once.sh`**：用官方 `lerobot-eval` 在目标任务上跑 1 个 episode。第一次运行会从 Hugging Face 下载 `lerobot/smolvla_libero`（约 0.9 GB）。
   - 输出在 `outputs/smolvla_run_<时间>/`，包括 `lerobot_eval.log`、逐步记录 `recordings/`，以及 02b 打印的文件清单和成功与否。
+  - 脚本带了 `--rename_map`。仿真器的两个相机叫 `image`（正面 agentview）和 `image2`（腕部），模型要的输入叫 `camera1` 和 `camera2`。这个对应关系照抄自模型自己的 `train_config.json`（训练时就是这么对应的）。少了它，`lerobot-eval` 在开始前就会报 `Checkpoint feature missing from the simulator (check --rename_map): observation.images.camera1`。
+  - Rivanna 实测（seed 1000）：LIBERO 判定成功，94 步，约 34 秒（`reports/run_once_udc-an28-18.log`，`outputs/smolvla_run_20261126_004915/`）。录制里有两路 360×360 视频、`observation.state`（8 维）、`action`（7 维）、`next.success`、`next.done`。视频和 parquet 不进 git。
   - 单个 episode 失败是正常的实验结果，不是安装错误。
   - 如果报 EGL 渲染错误，试 `MUJOCO_GL=osmesa bash scripts/02_run_smolvla_once.sh`。osmesa 需要系统里有 `libosmesa6`。
 
 各机器的注意事项：
 
-- **Rivanna**
-  - 学生不能自己申请，需要老师把我们加进课程或课题组的 allocation。
-  - 不要在登录节点上装环境。先申请 `interactive` 分区的 GPU 会话，在会话里运行。
-  - Rivanna 不是 Ubuntu，也没有 sudo，脚本会跳过 apt。缺系统库时找 RC 支持。
-  - RC 文档没写计算节点能否联网、是否支持 EGL，这两点要实际试。
+- **Rivanna**（2026-11-25/26 实测）
+  - 课程的 allocation 叫 `cs6501-cbx8wm-bas`，用 `allocations` 命令可以看到。课件里写的 `cs6501-cbx8wm` 提交后 1 秒就被系统取消，要用带 `-bas` 的名字。每个作业都要明确写这个账户（OOD 表单里的 Allocation，或 `-A cs6501-cbx8wm-bas`），不要依赖默认账户。
+  - 不要在登录节点上装环境。先申请 GPU 会话，在会话里运行。11-25 晚上 `gpu` 分区的 A40 排队约 1600 个作业；`interactive` 分区带 1 块 GPU（分到的是 RTX 3090 24 GB）1 分钟内就分到了，最长 12 小时。
+  - Rivanna 不是 Ubuntu，也没有 sudo，脚本会跳过 apt。实测不缺系统库。
+  - 计算节点能联网（GitHub、PyPI、conda-forge、Hugging Face 都通），`MUJOCO_GL=egl` 渲染正常。系统里没有 OSMesa。
+  - OOD 网页终端闲置一会儿就会断开。长任务从登录节点这样放到 GPU 节点上跑，断线也不受影响：`setsid nohup srun --jobid=<作业号> --overlap bash scripts/02_run_smolvla_once.sh > reports/<日志名>.log 2>&1 < /dev/null &`。需要交互（比如第一次 import LIBERO）时用 `srun --jobid=<作业号> --overlap --pty bash` 进到节点里。
   - home 空间紧张时用 `CONDA_DIR=/scratch/$USER/miniforge3`。scratch 上的文件 90 天不访问会被清掉。
 - **实验室服务器**：先问清 CUDA 驱动版本，以及有没有 sudo。
 - **WSL2**：安装步骤见下文"复现命令 → WSL2"。C 盘空间不够，发行版要装到 E 盘。
@@ -105,15 +109,15 @@ bash scripts/02_run_smolvla_once.sh
 
 | 步骤 | 状态 | 产物 |
 |---|---|---|
-| 1 环境检查 | ✅ Windows 侧完成；**WSL2 未安装** | `reports/env_check_windows.json`, `reports/env_check_report.md` |
-| 2 安装 LeRobot + LIBERO | ⛔ 受阻：LIBERO 只支持 Linux，需要一台 Linux 机器 | `scripts/setup_linux.sh`（已写好，未运行） |
-| 3 列出任务 ID | ⚠️ 只做了源码静态读取，待 WSL 内用官方包复核 | `scripts/01_list_libero_tasks.py` |
-| 4 运行 SmolVLA 一次 | ⛔ 受阻（依赖第 2 步） | `scripts/02_run_smolvla_once.sh`, `scripts/02b_postprocess_run.py` |
+| 1 环境检查 | ✅ Windows 侧完成（WSL2 未安装）；✅ Rivanna 计算节点 `udc-an28-18` | `reports/env_check_windows.json`, `reports/env_check_report.md`, `reports/env_check_linux.json` |
+| 2 安装 LeRobot + LIBERO | ✅ Rivanna 上装好：torch 2.14.1+cu126（能用 GPU）、lerobot 0.7.1、mujoco 3.8.1 | `scripts/setup_linux.sh`, `reports/setup_udc-an28-18.log`, `reports/versions_udc-an28-18.txt`, `reports/pip_freeze_udc-an28-18.txt`, `reports/conda_list_udc-an28-18.txt` |
+| 3 列出任务 ID | ✅ 已安装的 LIBERO 实测目标任务 id = 8，与源码静态读取一致 | `scripts/01_list_libero_tasks.py`, `reports/libero_spatial_tasks.json`, `reports/list_libero_tasks_udc-an28-18.log` |
+| 4 运行 SmolVLA 一次 | ✅ Rivanna 上跑 1 个 episode（seed 1000）：LIBERO 判定成功，94 步。第一次因缺 `--rename_map` 失败，已修 | `scripts/02_run_smolvla_once.sh`, `scripts/02b_postprocess_run.py`, `reports/run_once_udc-an28-18.log`, `reports/run_once_udc-an28-18_try1_missing_rename_map.log`, `outputs/smolvla_run_20261126_004915/` |
 | 5 只下载目标 HDF5 | ✅ 2,304,643,178 字节，SHA256 与 HF LFS ETag 一致 | `data/evta0/…`, `outputs/evta0_sha256.txt` |
 | 6 读取 HDF5 并统计 | ✅ | `outputs/evta0/*` |
 | 7 失败类型分类（eVTA0 17 条失败） | ✅ 规则分类 + 逐条看图核对 | `scripts/04_failure_taxonomy.py`, `outputs/failure_types/*`, `data/labels/failure_types_manual.csv` |
 | 7b 饼干盒任务 19 条失败：四类 + Timeout | ✅ 规则判定 + 逐条看图复核，并生成论文表格 | `scripts/06_failure_categories.py`, `outputs/failure_categories_cookie_box/*`, `data/labels/cookie_box_failure_review.csv` |
-| 8 SmolVLA 运行的失败分类 | ⛔ 受阻（依赖第 4 步） | 02 脚本默认开启 `--eval.recording=true`，以记录每一步的状态 |
+| 8 SmolVLA 运行的失败分类 | ⏳ 未开始，已不受阻：第 4 步的录制里有逐步的 state、action 和 success | 02 脚本默认开启 `--eval.recording=true`，以记录每一步的状态 |
 
 ## 目录
 
@@ -142,7 +146,7 @@ vla_failure_prediction/
 └── reports/                     # 环境报告、版本记录
 ```
 
-## 第 3 步：任务 ID（初步结果）
+## 第 3 步：任务 ID（已实测确认）
 
 上游 LIBERO 仓库（`Lifelong-Robot-Learning/LIBERO`，commit `8f1084e`）里，`libero_suite_task_map.py` 按如下顺序列出 `libero_spatial`，默认 `task_order_index=0` 对应的顺序是 `[0..9]`：
 
@@ -159,7 +163,7 @@ vla_failure_prediction/
 | **8** | **pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate** ← 目标 |
 | 9 | pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate |
 
-目标任务存在。这是静态读源码得到的结果，LeRobot 实际安装的 LIBERO 包需要用 `01_list_libero_tasks.py` 再确认一次；`02_run_smolvla_once.sh` 会读那份输出，不使用写死的 8。
+目标任务存在。上表原本是静态读源码得到的；2026-11-26 在 Rivanna 上用 LeRobot 实际安装的 LIBERO 包跑 `01_list_libero_tasks.py`，10 个任务的顺序和名字与上表完全一致，目标 id = 8（`reports/list_libero_tasks_udc-an28-18.log`）。`02_run_smolvla_once.sh` 读的是那份输出，不使用写死的 8。
 
 ⚠️ eVTA0 HDF5 里这个任务的 `task_index` 是 **36**，它是 eVTA0 自己对 40 个任务的编号，**不是** `--env.task_ids` 用的下标，两者不能混用。
 

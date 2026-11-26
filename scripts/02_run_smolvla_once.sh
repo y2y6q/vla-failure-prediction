@@ -32,12 +32,17 @@ lerobot-eval \
   --env.type=libero \
   --env.task=libero_spatial \
   --env.task_ids="[$TASK_ID]" \
+  --rename_map='{"observation.images.image": "observation.images.camera1", "observation.images.image2": "observation.images.camera2"}' \
   --eval.batch_size=1 \
   --eval.n_episodes=1 \
   --seed="$SEED" \
   --eval.recording="${RECORD:-true}" \
   --output_dir="$RUN" \
   2>&1 | tee "$RUN/lerobot_eval.log"
+# --rename_map is copied from the checkpoint's own train_config.json (huggingface.co/lerobot/smolvla_libero):
+# the env names its cameras image (agentview) / image2 (wrist), the policy expects camera1 / camera2.
+# Without it lerobot-eval stops with "Checkpoint feature missing from the simulator ... camera1"
+# (seen on Rivanna 2026-11-26).
 # --eval.recording=true (LeRobot main@d490e47, lerobot_eval.py:884) writes a local LeRobotDataset of
 # every step (observation, action, next.success, next.done) to $RUN/recordings, which the failure
 # classifier needs; it is not pushed anywhere because recording_repo_id is unset. With recording on,
