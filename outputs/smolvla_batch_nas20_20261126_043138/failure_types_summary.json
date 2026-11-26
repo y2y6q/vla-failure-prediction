@@ -1,0 +1,98 @@
+{
+  "run_dir": "outputs/smolvla_batch_nas20_20261126_043138",
+  "n_failures": 12,
+  "n_timeout": 12,
+  "auto_counts": {
+    "Missed Grasp": 5,
+    "Dropped Object": 1,
+    "Wrong Placement": 6,
+    "Other/Unclear": 0
+  },
+  "reviewer_counts": {
+    "Missed Grasp": 6,
+    "Dropped Object": 0,
+    "Wrong Placement": 5,
+    "Other/Unclear": 1
+  },
+  "n_reviewed": 12,
+  "n_agree": 10,
+  "disagreements": [
+    {
+      "episode": 29,
+      "auto_category": "Wrong Placement",
+      "reviewer_category": "Other/Unclear",
+      "auto_reason": "stable hold, gripper opened inside the plate region at t=103",
+      "visual_note": "bowl carried to the plate's right edge from step 112; it stays large in the wrist view up to 279 so from 6 frames I cannot tell whether the gripper ever opened",
+      "adjudicated_category": "",
+      "adjudication_note": ""
+    },
+    {
+      "episode": 33,
+      "auto_category": "Dropped Object",
+      "reviewer_category": "Missed Grasp",
+      "auto_reason": "first stable hold ended by 'open@194' (fingers closed on nothing / gripper opened), and the gripper was never opened inside the plate region",
+      "visual_note": "gripper empty over the plate; at step 167 the plate is tilted under the fingers (rim pinched)",
+      "adjudicated_category": "",
+      "adjudication_note": ""
+    }
+  ],
+  "final_counts": {
+    "Missed Grasp": 6,
+    "Dropped Object": 0,
+    "Wrong Placement": 5,
+    "Other/Unclear": 1
+  },
+  "frame_sheets": {
+    "29": {
+      "file": "failure_types_frames/episode_029.jpg",
+      "steps": [
+        90,
+        98,
+        103,
+        110,
+        130,
+        180,
+        240,
+        279
+      ]
+    },
+    "33": {
+      "file": "failure_types_frames/episode_033.jpg",
+      "steps": [
+        150,
+        160,
+        167,
+        175,
+        185,
+        194,
+        205,
+        240
+      ]
+    }
+  },
+  "subtypes_04": {
+    "grasp_failure/empty_close": 5,
+    "place_failure/released_at_goal": 6,
+    "place_failure/left_goal": 1
+  },
+  "reference_from_successes": {
+    "success_close_z_median": 0.9337804019451141,
+    "goal_center_xy": [
+      0.05495340935885906,
+      0.1546284630894661
+    ],
+    "goal_radius": 0.12239910891850307,
+    "goal_z_max": 0.9964635062217713,
+    "workspace_lo": [
+      -0.3666061103343964,
+      -0.168714414909482,
+      0.76147381067276
+    ],
+    "workspace_hi": [
+      0.2511932492256165,
+      0.45943220853805544,
+      1.343974733352661
+    ],
+    "n_success_used": 38
+  }
+}

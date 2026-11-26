@@ -1,0 +1,75 @@
+{
+  "run_dir": "outputs/smolvla_batch_nas5_20261126_041436",
+  "n_failures": 7,
+  "n_timeout": 7,
+  "auto_counts": {
+    "Missed Grasp": 5,
+    "Dropped Object": 0,
+    "Wrong Placement": 2,
+    "Other/Unclear": 0
+  },
+  "reviewer_counts": {
+    "Missed Grasp": 5,
+    "Dropped Object": 0,
+    "Wrong Placement": 1,
+    "Other/Unclear": 1
+  },
+  "n_reviewed": 7,
+  "n_agree": 6,
+  "disagreements": [
+    {
+      "episode": 29,
+      "auto_category": "Wrong Placement",
+      "reviewer_category": "Other/Unclear",
+      "auto_reason": "stable hold, gripper opened inside the plate region at t=144",
+      "visual_note": "bowl grasped and carried to the plate's right edge; from the 6 frames I cannot tell whether the gripper opened (the bowl stays large in the wrist view from 112 to 279)",
+      "adjudicated_category": "",
+      "adjudication_note": ""
+    }
+  ],
+  "final_counts": {
+    "Missed Grasp": 5,
+    "Dropped Object": 0,
+    "Wrong Placement": 1,
+    "Other/Unclear": 1
+  },
+  "frame_sheets": {
+    "29": {
+      "file": "failure_types_frames/episode_029.jpg",
+      "steps": [
+        120,
+        135,
+        140,
+        144,
+        150,
+        170,
+        220,
+        279
+      ]
+    }
+  },
+  "subtypes_04": {
+    "grasp_failure/empty_close": 5,
+    "place_failure/released_at_goal": 2
+  },
+  "reference_from_successes": {
+    "success_close_z_median": 0.9353237152099609,
+    "goal_center_xy": [
+      0.05530213192105293,
+      0.15573416650295258
+    ],
+    "goal_radius": 0.09537549538559595,
+    "goal_z_max": 1.0784718084335327,
+    "workspace_lo": [
+      -0.3666061103343964,
+      -0.168714414909482,
+      0.7611081957817077
+    ],
+    "workspace_hi": [
+      0.2503868356347084,
+      0.45078285932540896,
+      1.3451706409454345
+    ],
+    "n_success_used": 43
+  }
+}
