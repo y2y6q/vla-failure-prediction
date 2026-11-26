@@ -1,0 +1,195 @@
+date=2026-11-26T03:59:39-05:00 host=udc-an28-18 MUJOCO_GL=egl TASK_ID=8 SEED=1000 N_EPISODES=50 N_ACTION_STEPS=10
+slurm_job=23489137 repo_commit=dd40408
+lerobot 0.7.1 torch 2.14.1+cu126
+[episode] {"episode": 0, "seed": 1000, "success": true, "n_steps": 91, "wall_s": 17.5, "model_queries": 10, "recording_dir": "episode_000"}
+[episode] {"episode": 1, "seed": 1001, "success": true, "n_steps": 103, "wall_s": 14.1, "model_queries": 11, "recording_dir": "episode_001"}
+[episode] {"episode": 2, "seed": 1002, "success": false, "n_steps": 280, "wall_s": 31.1, "model_queries": 28, "recording_dir": "episode_002"}
+[episode] {"episode": 3, "seed": 1003, "success": true, "n_steps": 94, "wall_s": 13.1, "model_queries": 10, "recording_dir": "episode_003"}
+[episode] {"episode": 4, "seed": 1004, "success": false, "n_steps": 280, "wall_s": 31.2, "model_queries": 28, "recording_dir": "episode_004"}
+[episode] {"episode": 5, "seed": 1005, "success": true, "n_steps": 94, "wall_s": 13.1, "model_queries": 10, "recording_dir": "episode_005"}
+[episode] {"episode": 6, "seed": 1006, "success": true, "n_steps": 87, "wall_s": 12.3, "model_queries": 9, "recording_dir": "episode_006"}
+[episode] {"episode": 7, "seed": 1007, "success": true, "n_steps": 88, "wall_s": 12.2, "model_queries": 9, "recording_dir": "episode_007"}
+[episode] {"episode": 8, "seed": 1008, "success": true, "n_steps": 98, "wall_s": 13.3, "model_queries": 10, "recording_dir": "episode_008"}
+[episode] {"episode": 9, "seed": 1009, "success": true, "n_steps": 90, "wall_s": 12.4, "model_queries": 9, "recording_dir": "episode_009"}
+[episode] {"episode": 10, "seed": 1010, "success": true, "n_steps": 94, "wall_s": 13.0, "model_queries": 10, "recording_dir": "episode_010"}
+[episode] {"episode": 11, "seed": 1011, "success": true, "n_steps": 93, "wall_s": 13.1, "model_queries": 10, "recording_dir": "episode_011"}
+[episode] {"episode": 12, "seed": 1012, "success": false, "n_steps": 280, "wall_s": 32.4, "model_queries": 28, "recording_dir": "episode_012"}
+[episode] {"episode": 13, "seed": 1013, "success": true, "n_steps": 88, "wall_s": 12.2, "model_queries": 9, "recording_dir": "episode_013"}
+[episode] {"episode": 14, "seed": 1014, "success": true, "n_steps": 91, "wall_s": 12.8, "model_queries": 10, "recording_dir": "episode_014"}
+[episode] {"episode": 15, "seed": 1015, "success": true, "n_steps": 96, "wall_s": 13.3, "model_queries": 10, "recording_dir": "episode_015"}
+[episode] {"episode": 16, "seed": 1016, "success": true, "n_steps": 104, "wall_s": 14.3, "model_queries": 11, "recording_dir": "episode_016"}
+[episode] {"episode": 17, "seed": 1017, "success": true, "n_steps": 165, "wall_s": 20.6, "model_queries": 17, "recording_dir": "episode_017"}
+[episode] {"episode": 18, "seed": 1018, "success": true, "n_steps": 93, "wall_s": 12.9, "model_queries": 10, "recording_dir": "episode_018"}
+[episode] {"episode": 19, "seed": 1019, "success": true, "n_steps": 97, "wall_s": 13.6, "model_queries": 10, "recording_dir": "episode_019"}
+[episode] {"episode": 20, "seed": 1020, "success": true, "n_steps": 103, "wall_s": 14.3, "model_queries": 11, "recording_dir": "episode_020"}
+[episode] {"episode": 21, "seed": 1021, "success": true, "n_steps": 101, "wall_s": 14.0, "model_queries": 11, "recording_dir": "episode_021"}
+[episode] {"episode": 22, "seed": 1022, "success": false, "n_steps": 280, "wall_s": 32.0, "model_queries": 28, "recording_dir": "episode_022"}
+[episode] {"episode": 23, "seed": 1023, "success": true, "n_steps": 95, "wall_s": 13.4, "model_queries": 10, "recording_dir": "episode_023"}
+[episode] {"episode": 24, "seed": 1024, "success": true, "n_steps": 91, "wall_s": 12.9, "model_queries": 10, "recording_dir": "episode_024"}
+[episode] {"episode": 25, "seed": 1025, "success": true, "n_steps": 92, "wall_s": 12.9, "model_queries": 10, "recording_dir": "episode_025"}
+[episode] {"episode": 26, "seed": 1026, "success": true, "n_steps": 95, "wall_s": 13.2, "model_queries": 10, "recording_dir": "episode_026"}
+[episode] {"episode": 27, "seed": 1027, "success": true, "n_steps": 95, "wall_s": 13.1, "model_queries": 10, "recording_dir": "episode_027"}
+[episode] {"episode": 28, "seed": 1028, "success": true, "n_steps": 97, "wall_s": 13.5, "model_queries": 10, "recording_dir": "episode_028"}
+[episode] {"episode": 29, "seed": 1029, "success": false, "n_steps": 280, "wall_s": 32.4, "model_queries": 28, "recording_dir": "episode_029"}
+[episode] {"episode": 30, "seed": 1030, "success": true, "n_steps": 97, "wall_s": 13.5, "model_queries": 10, "recording_dir": "episode_030"}
+[episode] {"episode": 31, "seed": 1031, "success": true, "n_steps": 94, "wall_s": 13.2, "model_queries": 10, "recording_dir": "episode_031"}
+[episode] {"episode": 32, "seed": 1032, "success": true, "n_steps": 90, "wall_s": 12.5, "model_queries": 9, "recording_dir": "episode_032"}
+[episode] {"episode": 33, "seed": 1033, "success": false, "n_steps": 280, "wall_s": 31.6, "model_queries": 28, "recording_dir": "episode_033"}
+[episode] {"episode": 34, "seed": 1034, "success": false, "n_steps": 280, "wall_s": 31.9, "model_queries": 28, "recording_dir": "episode_034"}
+[episode] {"episode": 35, "seed": 1035, "success": true, "n_steps": 88, "wall_s": 12.3, "model_queries": 9, "recording_dir": "episode_035"}
+[episode] {"episode": 36, "seed": 1036, "success": true, "n_steps": 88, "wall_s": 12.2, "model_queries": 9, "recording_dir": "episode_036"}
+[episode] {"episode": 37, "seed": 1037, "success": true, "n_steps": 90, "wall_s": 12.3, "model_queries": 9, "recording_dir": "episode_037"}
+[episode] {"episode": 38, "seed": 1038, "success": true, "n_steps": 100, "wall_s": 13.7, "model_queries": 10, "recording_dir": "episode_038"}
+[episode] {"episode": 39, "seed": 1039, "success": true, "n_steps": 88, "wall_s": 12.3, "model_queries": 9, "recording_dir": "episode_039"}
+[episode] {"episode": 40, "seed": 1040, "success": true, "n_steps": 94, "wall_s": 13.1, "model_queries": 10, "recording_dir": "episode_040"}
+[episode] {"episode": 41, "seed": 1041, "success": true, "n_steps": 91, "wall_s": 12.9, "model_queries": 10, "recording_dir": "episode_041"}
+[episode] {"episode": 42, "seed": 1042, "success": true, "n_steps": 94, "wall_s": 13.1, "model_queries": 10, "recording_dir": "episode_042"}
+[episode] {"episode": 43, "seed": 1043, "success": true, "n_steps": 97, "wall_s": 13.5, "model_queries": 10, "recording_dir": "episode_043"}
+[episode] {"episode": 44, "seed": 1044, "success": true, "n_steps": 94, "wall_s": 13.1, "model_queries": 10, "recording_dir": "episode_044"}
+[episode] {"episode": 45, "seed": 1045, "success": true, "n_steps": 91, "wall_s": 12.8, "model_queries": 10, "recording_dir": "episode_045"}
+[episode] {"episode": 46, "seed": 1046, "success": false, "n_steps": 280, "wall_s": 31.4, "model_queries": 28, "recording_dir": "episode_046"}
+[episode] {"episode": 47, "seed": 1047, "success": false, "n_steps": 280, "wall_s": 31.2, "model_queries": 28, "recording_dir": "episode_047"}
+[episode] {"episode": 48, "seed": 1048, "success": true, "n_steps": 89, "wall_s": 12.5, "model_queries": 9, "recording_dir": "episode_048"}
+[episode] {"episode": 49, "seed": 1049, "success": true, "n_steps": 95, "wall_s": 13.2, "model_queries": 10, "recording_dir": "episode_049"}
+[ok]   eval_info.json exists -- /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_20261126_035939/eval_info.json
+[ok]   episodes.jsonl exists -- /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_20261126_035939/recordings/libero_spatial_8/episodes.jsonl
+[ok]   n_action_steps read from lerobot_eval.log -- 10
+[ok]   every episode recorded -- 50 recorded, eval_info says 50
+[ok]   all per-episode cross-checks passed -- see failed rows above if any
+[ok]   episodes numbered 0..n-1 without gaps
+[ok]   number of LIBERO initial states known -- 50 (lerobot.sim.integrations.libero)
+[ok]   seeds are SEED+episode -- first seed 1000
+[ok]   first frames differ between episodes -- 50 distinct first frames out of 50
+[ok]   episode 0 starts like the earlier single run -- mean abs pixel difference 0.000 (0-255 scale)
+[ok]   failure interval = 100 - lerobot's success interval -- failure [9.77, 30.80] vs success [69.20, 90.23]
+[done] /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_20261126_035939
+date=2026-11-26T04:14:36-05:00 host=udc-an28-18 MUJOCO_GL=egl TASK_ID=8 SEED=1000 N_EPISODES=50 N_ACTION_STEPS=5
+slurm_job=23489137 repo_commit=4c41ba5
+lerobot 0.7.1 torch 2.14.1+cu126
+[episode] {"episode": 0, "seed": 1000, "success": true, "n_steps": 89, "wall_s": 19.3, "model_queries": 18, "recording_dir": "episode_000"}
+[episode] {"episode": 1, "seed": 1001, "success": true, "n_steps": 105, "wall_s": 17.0, "model_queries": 21, "recording_dir": "episode_001"}
+[episode] {"episode": 2, "seed": 1002, "success": false, "n_steps": 280, "wall_s": 38.6, "model_queries": 56, "recording_dir": "episode_002"}
+[episode] {"episode": 3, "seed": 1003, "success": true, "n_steps": 95, "wall_s": 15.7, "model_queries": 19, "recording_dir": "episode_003"}
+[episode] {"episode": 4, "seed": 1004, "success": false, "n_steps": 280, "wall_s": 38.8, "model_queries": 56, "recording_dir": "episode_004"}
+[episode] {"episode": 5, "seed": 1005, "success": true, "n_steps": 92, "wall_s": 15.2, "model_queries": 19, "recording_dir": "episode_005"}
+[episode] {"episode": 6, "seed": 1006, "success": true, "n_steps": 86, "wall_s": 14.5, "model_queries": 18, "recording_dir": "episode_006"}
+[episode] {"episode": 7, "seed": 1007, "success": true, "n_steps": 89, "wall_s": 14.8, "model_queries": 18, "recording_dir": "episode_007"}
+[episode] {"episode": 8, "seed": 1008, "success": true, "n_steps": 104, "wall_s": 16.8, "model_queries": 21, "recording_dir": "episode_008"}
+[episode] {"episode": 9, "seed": 1009, "success": true, "n_steps": 89, "wall_s": 14.7, "model_queries": 18, "recording_dir": "episode_009"}
+[episode] {"episode": 10, "seed": 1010, "success": true, "n_steps": 91, "wall_s": 15.2, "model_queries": 19, "recording_dir": "episode_010"}
+[episode] {"episode": 11, "seed": 1011, "success": true, "n_steps": 95, "wall_s": 15.5, "model_queries": 19, "recording_dir": "episode_011"}
+[episode] {"episode": 12, "seed": 1012, "success": false, "n_steps": 280, "wall_s": 39.7, "model_queries": 56, "recording_dir": "episode_012"}
+[episode] {"episode": 13, "seed": 1013, "success": true, "n_steps": 89, "wall_s": 14.7, "model_queries": 18, "recording_dir": "episode_013"}
+[episode] {"episode": 14, "seed": 1014, "success": true, "n_steps": 90, "wall_s": 14.8, "model_queries": 18, "recording_dir": "episode_014"}
+[episode] {"episode": 15, "seed": 1015, "success": true, "n_steps": 95, "wall_s": 15.6, "model_queries": 19, "recording_dir": "episode_015"}
+[episode] {"episode": 16, "seed": 1016, "success": true, "n_steps": 101, "wall_s": 16.6, "model_queries": 21, "recording_dir": "episode_016"}
+[episode] {"episode": 17, "seed": 1017, "success": true, "n_steps": 169, "wall_s": 25.5, "model_queries": 34, "recording_dir": "episode_017"}
+[episode] {"episode": 18, "seed": 1018, "success": true, "n_steps": 92, "wall_s": 15.2, "model_queries": 19, "recording_dir": "episode_018"}
+[episode] {"episode": 19, "seed": 1019, "success": true, "n_steps": 148, "wall_s": 22.9, "model_queries": 30, "recording_dir": "episode_019"}
+[episode] {"episode": 20, "seed": 1020, "success": true, "n_steps": 101, "wall_s": 16.8, "model_queries": 21, "recording_dir": "episode_020"}
+[episode] {"episode": 21, "seed": 1021, "success": true, "n_steps": 99, "wall_s": 16.2, "model_queries": 20, "recording_dir": "episode_021"}
+[episode] {"episode": 22, "seed": 1022, "success": true, "n_steps": 94, "wall_s": 15.5, "model_queries": 19, "recording_dir": "episode_022"}
+[episode] {"episode": 23, "seed": 1023, "success": true, "n_steps": 94, "wall_s": 15.7, "model_queries": 19, "recording_dir": "episode_023"}
+[episode] {"episode": 24, "seed": 1024, "success": true, "n_steps": 87, "wall_s": 14.6, "model_queries": 18, "recording_dir": "episode_024"}
+[episode] {"episode": 25, "seed": 1025, "success": true, "n_steps": 92, "wall_s": 15.3, "model_queries": 19, "recording_dir": "episode_025"}
+[episode] {"episode": 26, "seed": 1026, "success": true, "n_steps": 99, "wall_s": 16.3, "model_queries": 20, "recording_dir": "episode_026"}
+[episode] {"episode": 27, "seed": 1027, "success": true, "n_steps": 96, "wall_s": 16.0, "model_queries": 20, "recording_dir": "episode_027"}
+[episode] {"episode": 28, "seed": 1028, "success": true, "n_steps": 93, "wall_s": 15.6, "model_queries": 19, "recording_dir": "episode_028"}
+[episode] {"episode": 29, "seed": 1029, "success": false, "n_steps": 280, "wall_s": 40.4, "model_queries": 56, "recording_dir": "episode_029"}
+[episode] {"episode": 30, "seed": 1030, "success": true, "n_steps": 93, "wall_s": 15.5, "model_queries": 19, "recording_dir": "episode_030"}
+[episode] {"episode": 31, "seed": 1031, "success": true, "n_steps": 93, "wall_s": 15.5, "model_queries": 19, "recording_dir": "episode_031"}
+[episode] {"episode": 32, "seed": 1032, "success": true, "n_steps": 77, "wall_s": 13.2, "model_queries": 16, "recording_dir": "episode_032"}
+[episode] {"episode": 33, "seed": 1033, "success": false, "n_steps": 280, "wall_s": 38.7, "model_queries": 56, "recording_dir": "episode_033"}
+[episode] {"episode": 34, "seed": 1034, "success": true, "n_steps": 86, "wall_s": 14.4, "model_queries": 18, "recording_dir": "episode_034"}
+[episode] {"episode": 35, "seed": 1035, "success": true, "n_steps": 87, "wall_s": 14.6, "model_queries": 18, "recording_dir": "episode_035"}
+[episode] {"episode": 36, "seed": 1036, "success": true, "n_steps": 91, "wall_s": 15.2, "model_queries": 19, "recording_dir": "episode_036"}
+[episode] {"episode": 37, "seed": 1037, "success": true, "n_steps": 92, "wall_s": 15.3, "model_queries": 19, "recording_dir": "episode_037"}
+[episode] {"episode": 38, "seed": 1038, "success": true, "n_steps": 99, "wall_s": 16.2, "model_queries": 20, "recording_dir": "episode_038"}
+[episode] {"episode": 39, "seed": 1039, "success": true, "n_steps": 100, "wall_s": 16.3, "model_queries": 20, "recording_dir": "episode_039"}
+[episode] {"episode": 40, "seed": 1040, "success": true, "n_steps": 103, "wall_s": 17.0, "model_queries": 21, "recording_dir": "episode_040"}
+[episode] {"episode": 41, "seed": 1041, "success": true, "n_steps": 91, "wall_s": 15.2, "model_queries": 19, "recording_dir": "episode_041"}
+[episode] {"episode": 42, "seed": 1042, "success": true, "n_steps": 95, "wall_s": 15.6, "model_queries": 19, "recording_dir": "episode_042"}
+[episode] {"episode": 43, "seed": 1043, "success": true, "n_steps": 94, "wall_s": 15.4, "model_queries": 19, "recording_dir": "episode_043"}
+[episode] {"episode": 44, "seed": 1044, "success": true, "n_steps": 96, "wall_s": 16.0, "model_queries": 20, "recording_dir": "episode_044"}
+[episode] {"episode": 45, "seed": 1045, "success": true, "n_steps": 91, "wall_s": 15.3, "model_queries": 19, "recording_dir": "episode_045"}
+[episode] {"episode": 46, "seed": 1046, "success": false, "n_steps": 280, "wall_s": 38.7, "model_queries": 56, "recording_dir": "episode_046"}
+[episode] {"episode": 47, "seed": 1047, "success": false, "n_steps": 280, "wall_s": 38.7, "model_queries": 56, "recording_dir": "episode_047"}
+[episode] {"episode": 48, "seed": 1048, "success": true, "n_steps": 90, "wall_s": 14.9, "model_queries": 18, "recording_dir": "episode_048"}
+[episode] {"episode": 49, "seed": 1049, "success": true, "n_steps": 94, "wall_s": 15.4, "model_queries": 19, "recording_dir": "episode_049"}
+[ok]   eval_info.json exists -- /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_20261126_041436/eval_info.json
+[ok]   episodes.jsonl exists -- /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_20261126_041436/recordings/libero_spatial_8/episodes.jsonl
+[ok]   n_action_steps read from lerobot_eval.log -- 5
+[ok]   every episode recorded -- 50 recorded, eval_info says 50
+[ok]   all per-episode cross-checks passed -- see failed rows above if any
+[ok]   episodes numbered 0..n-1 without gaps
+[ok]   number of LIBERO initial states known -- 50 (lerobot.sim.integrations.libero)
+[ok]   seeds are SEED+episode -- first seed 1000
+[ok]   first frames differ between episodes -- 50 distinct first frames out of 50
+[ok]   episode 0 starts like the earlier single run -- mean abs pixel difference 0.000 (0-255 scale)
+[ok]   failure interval = 100 - lerobot's success interval -- failure [6.95, 26.19] vs success [73.81, 93.05]
+[done] /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_20261126_041436
+date=2026-11-26T04:31:38-05:00 host=udc-an28-18 MUJOCO_GL=egl TASK_ID=8 SEED=1000 N_EPISODES=50 N_ACTION_STEPS=20
+slurm_job=23489137 repo_commit=1c45e08
+lerobot 0.7.1 torch 2.14.1+cu126
+[episode] {"episode": 0, "seed": 1000, "success": true, "n_steps": 91, "wall_s": 16.3, "model_queries": 5, "recording_dir": "episode_000"}
+[episode] {"episode": 1, "seed": 1001, "success": true, "n_steps": 93, "wall_s": 11.7, "model_queries": 5, "recording_dir": "episode_001"}
+[episode] {"episode": 2, "seed": 1002, "success": false, "n_steps": 280, "wall_s": 27.5, "model_queries": 14, "recording_dir": "episode_002"}
+[episode] {"episode": 3, "seed": 1003, "success": true, "n_steps": 94, "wall_s": 11.8, "model_queries": 5, "recording_dir": "episode_003"}
+[episode] {"episode": 4, "seed": 1004, "success": false, "n_steps": 280, "wall_s": 27.5, "model_queries": 14, "recording_dir": "episode_004"}
+[episode] {"episode": 5, "seed": 1005, "success": true, "n_steps": 94, "wall_s": 11.8, "model_queries": 5, "recording_dir": "episode_005"}
+[episode] {"episode": 6, "seed": 1006, "success": true, "n_steps": 93, "wall_s": 11.8, "model_queries": 5, "recording_dir": "episode_006"}
+[episode] {"episode": 7, "seed": 1007, "success": true, "n_steps": 90, "wall_s": 11.4, "model_queries": 5, "recording_dir": "episode_007"}
+[episode] {"episode": 8, "seed": 1008, "success": true, "n_steps": 97, "wall_s": 12.0, "model_queries": 5, "recording_dir": "episode_008"}
+[episode] {"episode": 9, "seed": 1009, "success": true, "n_steps": 92, "wall_s": 11.6, "model_queries": 5, "recording_dir": "episode_009"}
+[episode] {"episode": 10, "seed": 1010, "success": true, "n_steps": 94, "wall_s": 11.8, "model_queries": 5, "recording_dir": "episode_010"}
+[episode] {"episode": 11, "seed": 1011, "success": true, "n_steps": 94, "wall_s": 11.8, "model_queries": 5, "recording_dir": "episode_011"}
+[episode] {"episode": 12, "seed": 1012, "success": false, "n_steps": 280, "wall_s": 29.0, "model_queries": 14, "recording_dir": "episode_012"}
+[episode] {"episode": 13, "seed": 1013, "success": true, "n_steps": 87, "wall_s": 11.2, "model_queries": 5, "recording_dir": "episode_013"}
+[episode] {"episode": 14, "seed": 1014, "success": true, "n_steps": 97, "wall_s": 12.1, "model_queries": 5, "recording_dir": "episode_014"}
+[episode] {"episode": 15, "seed": 1015, "success": true, "n_steps": 96, "wall_s": 12.0, "model_queries": 5, "recording_dir": "episode_015"}
+[episode] {"episode": 16, "seed": 1016, "success": true, "n_steps": 98, "wall_s": 12.2, "model_queries": 5, "recording_dir": "episode_016"}
+[episode] {"episode": 17, "seed": 1017, "success": true, "n_steps": 155, "wall_s": 17.5, "model_queries": 8, "recording_dir": "episode_017"}
+[episode] {"episode": 18, "seed": 1018, "success": true, "n_steps": 96, "wall_s": 12.0, "model_queries": 5, "recording_dir": "episode_018"}
+[episode] {"episode": 19, "seed": 1019, "success": true, "n_steps": 97, "wall_s": 12.8, "model_queries": 5, "recording_dir": "episode_019"}
+[episode] {"episode": 20, "seed": 1020, "success": true, "n_steps": 93, "wall_s": 18.9, "model_queries": 5, "recording_dir": "episode_020"}
+[episode] {"episode": 21, "seed": 1021, "success": false, "n_steps": 280, "wall_s": 45.1, "model_queries": 14, "recording_dir": "episode_021"}
+[episode] {"episode": 22, "seed": 1022, "success": true, "n_steps": 93, "wall_s": 18.6, "model_queries": 5, "recording_dir": "episode_022"}
+[episode] {"episode": 23, "seed": 1023, "success": true, "n_steps": 94, "wall_s": 19.7, "model_queries": 5, "recording_dir": "episode_023"}
+[episode] {"episode": 24, "seed": 1024, "success": true, "n_steps": 92, "wall_s": 17.8, "model_queries": 5, "recording_dir": "episode_024"}
+[episode] {"episode": 25, "seed": 1025, "success": true, "n_steps": 93, "wall_s": 12.5, "model_queries": 5, "recording_dir": "episode_025"}
+[episode] {"episode": 26, "seed": 1026, "success": true, "n_steps": 104, "wall_s": 15.7, "model_queries": 6, "recording_dir": "episode_026"}
+[episode] {"episode": 27, "seed": 1027, "success": true, "n_steps": 97, "wall_s": 21.9, "model_queries": 5, "recording_dir": "episode_027"}
+[episode] {"episode": 28, "seed": 1028, "success": false, "n_steps": 280, "wall_s": 39.2, "model_queries": 14, "recording_dir": "episode_028"}
+[episode] {"episode": 29, "seed": 1029, "success": false, "n_steps": 280, "wall_s": 29.5, "model_queries": 14, "recording_dir": "episode_029"}
+[episode] {"episode": 30, "seed": 1030, "success": true, "n_steps": 96, "wall_s": 12.3, "model_queries": 5, "recording_dir": "episode_030"}
+[episode] {"episode": 31, "seed": 1031, "success": true, "n_steps": 94, "wall_s": 12.1, "model_queries": 5, "recording_dir": "episode_031"}
+[episode] {"episode": 32, "seed": 1032, "success": true, "n_steps": 91, "wall_s": 11.8, "model_queries": 5, "recording_dir": "episode_032"}
+[episode] {"episode": 33, "seed": 1033, "success": false, "n_steps": 280, "wall_s": 37.1, "model_queries": 14, "recording_dir": "episode_033"}
+[episode] {"episode": 34, "seed": 1034, "success": true, "n_steps": 93, "wall_s": 24.8, "model_queries": 5, "recording_dir": "episode_034"}
+[episode] {"episode": 35, "seed": 1035, "success": true, "n_steps": 95, "wall_s": 12.0, "model_queries": 5, "recording_dir": "episode_035"}
+[episode] {"episode": 36, "seed": 1036, "success": true, "n_steps": 91, "wall_s": 11.7, "model_queries": 5, "recording_dir": "episode_036"}
+[episode] {"episode": 37, "seed": 1037, "success": true, "n_steps": 97, "wall_s": 12.4, "model_queries": 5, "recording_dir": "episode_037"}
+[episode] {"episode": 38, "seed": 1038, "success": true, "n_steps": 92, "wall_s": 11.7, "model_queries": 5, "recording_dir": "episode_038"}
+[episode] {"episode": 39, "seed": 1039, "success": true, "n_steps": 90, "wall_s": 11.6, "model_queries": 5, "recording_dir": "episode_039"}
+[episode] {"episode": 40, "seed": 1040, "success": true, "n_steps": 93, "wall_s": 11.9, "model_queries": 5, "recording_dir": "episode_040"}
+[episode] {"episode": 41, "seed": 1041, "success": false, "n_steps": 280, "wall_s": 28.7, "model_queries": 14, "recording_dir": "episode_041"}
+[episode] {"episode": 42, "seed": 1042, "success": true, "n_steps": 93, "wall_s": 11.8, "model_queries": 5, "recording_dir": "episode_042"}
+[episode] {"episode": 43, "seed": 1043, "success": false, "n_steps": 280, "wall_s": 28.0, "model_queries": 14, "recording_dir": "episode_043"}
+[episode] {"episode": 44, "seed": 1044, "success": false, "n_steps": 280, "wall_s": 28.6, "model_queries": 14, "recording_dir": "episode_044"}
+[episode] {"episode": 45, "seed": 1045, "success": true, "n_steps": 92, "wall_s": 11.8, "model_queries": 5, "recording_dir": "episode_045"}
+[episode] {"episode": 46, "seed": 1046, "success": false, "n_steps": 280, "wall_s": 27.7, "model_queries": 14, "recording_dir": "episode_046"}
+[episode] {"episode": 47, "seed": 1047, "success": false, "n_steps": 280, "wall_s": 27.5, "model_queries": 14, "recording_dir": "episode_047"}
+[episode] {"episode": 48, "seed": 1048, "success": true, "n_steps": 91, "wall_s": 11.6, "model_queries": 5, "recording_dir": "episode_048"}
+[episode] {"episode": 49, "seed": 1049, "success": true, "n_steps": 106, "wall_s": 13.2, "model_queries": 6, "recording_dir": "episode_049"}
+[ok]   eval_info.json exists -- /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_20261126_043138/eval_info.json
+[ok]   episodes.jsonl exists -- /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_20261126_043138/recordings/libero_spatial_8/episodes.jsonl
+[ok]   n_action_steps read from lerobot_eval.log -- 20
+[ok]   every episode recorded -- 50 recorded, eval_info says 50
+[ok]   all per-episode cross-checks passed -- see failed rows above if any
+[ok]   episodes numbered 0..n-1 without gaps
+[ok]   number of LIBERO initial states known -- 50 (lerobot.sim.integrations.libero)
+[ok]   seeds are SEED+episode -- first seed 1000
+[ok]   first frames differ between episodes -- 50 distinct first frames out of 50
+[ok]   episode 0 starts like the earlier single run -- mean abs pixel difference 0.000 (0-255 scale)
+[ok]   failure interval = 100 - lerobot's success interval -- failure [14.30, 37.41] vs success [62.59, 85.70]
+[done] /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_20261126_043138

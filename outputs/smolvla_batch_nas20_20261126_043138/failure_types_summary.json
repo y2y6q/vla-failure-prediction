@@ -23,8 +23,8 @@
       "reviewer_category": "Other/Unclear",
       "auto_reason": "stable hold, gripper opened inside the plate region at t=103",
       "visual_note": "bowl carried to the plate's right edge from step 112; it stays large in the wrist view up to 279 so from 6 frames I cannot tell whether the gripper ever opened",
-      "adjudicated_category": "",
-      "adjudication_note": ""
+      "adjudicated_category": "Wrong Placement",
+      "adjudication_note": "re-checked on extra frames (08 --frames 29:90-279) after the state rule said Wrong Placement: bowl held by its rim (w 0.5-1.2 cm) and set on the plate's right edge at t=98-103; gripper commanded open at t=103 and the fingers open to 4.9 cm by t=110 and 7.9 cm by t=130; the bowl rests across the plate rim until timeout"
     },
     {
       "episode": 33,
@@ -32,44 +32,17 @@
       "reviewer_category": "Missed Grasp",
       "auto_reason": "first stable hold ended by 'open@194' (fingers closed on nothing / gripper opened), and the gripper was never opened inside the plate region",
       "visual_note": "gripper empty over the plate; at step 167 the plate is tilted under the fingers (rim pinched)",
-      "adjudicated_category": "",
-      "adjudication_note": ""
+      "adjudicated_category": "Missed Grasp",
+      "adjudication_note": "re-checked on extra frames (08 --frames 33:150-240) after the state rule said Dropped Object: from t=160 the fingers close on the PLATE rim (w 1.2-2.3 cm) and lift and tilt the plate (t=167-194); the gripper opens at t=194 and the plate falls back flat; the bowl is never between the fingers. Same pattern as baseline episode 39; the state rule cannot tell which object is held"
     }
   ],
   "final_counts": {
     "Missed Grasp": 6,
     "Dropped Object": 0,
-    "Wrong Placement": 5,
-    "Other/Unclear": 1
+    "Wrong Placement": 6,
+    "Other/Unclear": 0
   },
-  "frame_sheets": {
-    "29": {
-      "file": "failure_types_frames/episode_029.jpg",
-      "steps": [
-        90,
-        98,
-        103,
-        110,
-        130,
-        180,
-        240,
-        279
-      ]
-    },
-    "33": {
-      "file": "failure_types_frames/episode_033.jpg",
-      "steps": [
-        150,
-        160,
-        167,
-        175,
-        185,
-        194,
-        205,
-        240
-      ]
-    }
-  },
+  "frame_sheets": {},
   "subtypes_04": {
     "grasp_failure/empty_close": 5,
     "place_failure/released_at_goal": 6,

@@ -1,0 +1,5 @@
+run,n_action_steps,episodes,successes,success_pc,success_ci95_pc,mean_steps_all,mean_steps_success,mean_wall_s_per_episode,mean_vla_calls,vla_calls_source,timeouts,Missed Grasp,Dropped Object,Wrong Placement,Other/Unclear,vs_ref_b_ref_ok_run_fail,vs_ref_c_ref_fail_run_ok,mcnemar_p,same_success_and_steps_as_ref
+smolvla_batch_nas5_20261126_041436,5,50,43,86.0,73.8-93.0,122.1,96.4,19.2,24.76,counted by 07a,7,5,0,2,0,1,19,4e-05,10
+smolvla_batch_nas10_20261126_035939,10,50,41,82.0,69.2-90.2,128.7,95.5,16.6,13.26,counted by 07a,9,5,0,4,0,2,18,0.0004,9
+smolvla_batch_nas20_20261126_043138,20,50,38,76.0,62.6-85.7,140.0,95.7,17.9,7.26,counted by 07a,12,6,0,6,0,2,15,0.0023,12
+smolvla_batch_20261126_034050,50,50,25,50.0,36.6-63.4,193.6,107.2,19.2,4.18,ceil(steps / n_action_steps),25,12,0,13,0,,,,

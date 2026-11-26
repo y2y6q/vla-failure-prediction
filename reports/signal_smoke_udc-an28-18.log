@@ -1,0 +1,17 @@
+# 07 with SIGNAL_SAMPLES=8, N_EPISODES=2, checkpoint default n_action_steps (50); udc-an28-18 job 23489137; 2026-11-26
+# episodes.jsonl
+{"episode": 0, "seed": 1000, "success": true, "n_steps": 94, "wall_s": 20.3, "model_queries": 2, "recording_dir": "episode_000", "signal_queries": 2, "signal_extra_s": 4.06}
+{"episode": 1, "seed": 1001, "success": false, "n_steps": 280, "wall_s": 39.3, "model_queries": 6, "recording_dir": "episode_001", "signal_queries": 6, "signal_extra_s": 12.09}
+# signals.jsonl
+{"episode": 0, "query": 0, "step": 0, "K": 8, "n_exec": 50, "spread_pos": 0.04961627349257469, "spread_rot": 0.06170589104294777, "spread_grip": 0.008150041103363037, "spread_all": 0.048873793333768845, "extra_s": 2.0372}
+{"episode": 0, "query": 1, "step": 50, "K": 8, "n_exec": 50, "spread_pos": 0.050904516130685806, "spread_rot": 0.06041073054075241, "spread_grip": 0.005694540683180094, "spread_all": 0.0485200397670269, "extra_s": 2.0248}
+{"episode": 1, "query": 0, "step": 0, "K": 8, "n_exec": 50, "spread_pos": 0.05098572373390198, "spread_rot": 0.06940926611423492, "spread_grip": 0.0051598260179162025, "spread_all": 0.05233496427536011, "extra_s": 2.0336}
+{"episode": 1, "query": 1, "step": 50, "K": 8, "n_exec": 50, "spread_pos": 0.045086316764354706, "spread_rot": 0.060041774064302444, "spread_grip": 0.01812506839632988, "spread_all": 0.04764419049024582, "extra_s": 2.0107}
+{"episode": 1, "query": 2, "step": 100, "K": 8, "n_exec": 50, "spread_pos": 0.03274782747030258, "spread_rot": 0.04259369149804115, "spread_grip": 0.018810413777828217, "spread_all": 0.034976426512002945, "extra_s": 2.0225}
+{"episode": 1, "query": 3, "step": 150, "K": 8, "n_exec": 50, "spread_pos": 0.05034386366605759, "spread_rot": 0.054344985634088516, "spread_grip": 0.019533049315214157, "spread_all": 0.047657087445259094, "extra_s": 2.0059}
+{"episode": 1, "query": 4, "step": 200, "K": 8, "n_exec": 50, "spread_pos": 0.07092428207397461, "spread_rot": 0.07090472429990768, "spread_grip": 0.028290875256061554, "spread_all": 0.06482540816068649, "extra_s": 2.0059}
+{"episode": 1, "query": 5, "step": 250, "K": 8, "n_exec": 50, "spread_pos": 0.08725041896104813, "spread_rot": 0.07065366208553314, "spread_grip": 0.06132221221923828, "spread_all": 0.07643349468708038, "extra_s": 2.0098}
+# reference rows from outputs/smolvla_batch_20261126_034050/batch_episodes.csv
+episode,seed,init_state_index,success,n_steps,timeout,wall_s,vla_calls,vla_calls_expected,recorded_frames,recorded_success,eval_info_success,video_frames_front,video_frames_wrist
+0,1000,0,True,94,False,15.4,,2,94,True,True,94,94
+1,1001,1,False,280,True,26.6,,6,280,False,False,280,280

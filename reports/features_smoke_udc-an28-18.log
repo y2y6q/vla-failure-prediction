@@ -1,0 +1,18 @@
+[smolvla] smolvla_batch_nas20_20261126_043138: 50 episodes, 6998 steps
+{
+  "evta0_spatial": {
+    "file": "evta0_spatial.npz",
+    "trajectories": 6,
+    "steps": 622,
+    "successes": 5,
+    "seconds": 26.6,
+    "workers": 2
+  },
+  "smolvla_batch_nas20_20261126_043138": {
+    "file": "smolvla_smolvla_batch_nas20_20261126_043138.npz",
+    "trajectories": 50,
+    "steps": 6998,
+    "successes": 38,
+    "seconds": 86.0
+  }
+}
