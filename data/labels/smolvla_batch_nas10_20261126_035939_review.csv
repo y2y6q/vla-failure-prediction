@@ -1,0 +1,10 @@
+episode,reviewer_category,visual_note,reviewer
+2,Missed Grasp,bowl rim at the bottom of the wrist view at step 56; from step 112 the gripper is empty over the plate,Claude (first pass from failures/episode_002.jpg before running 08; needs a second reviewer)
+4,Missed Grasp,gripper empty over the plate for the whole episode,Claude (first pass from failures/episode_004.jpg before running 08; needs a second reviewer)
+12,Wrong Placement,bowl between the fingers at step 112; from step 167 the bowl lies across the plate rim and the gripper is above it,Claude (first pass from failures/episode_012.jpg before running 08; needs a second reviewer)
+22,Wrong Placement,bowl grasped and carried; from step 167 it sits on the right part of the plate overlapping the rim,Claude (first pass from failures/episode_022.jpg before running 08; needs a second reviewer)
+29,Wrong Placement,bowl grasped and carried; by step 223 it rests on the plate's right edge and the gripper has moved up; at 279 the gripper comes back down to it,Claude (first pass from failures/episode_029.jpg before running 08; needs a second reviewer)
+33,Missed Grasp,gripper empty over the plate for the whole episode,Claude (first pass from failures/episode_033.jpg before running 08; needs a second reviewer)
+34,Wrong Placement,bowl grasped and carried; from step 167 it rests on the plate's right rim,Claude (first pass from failures/episode_034.jpg before running 08; needs a second reviewer)
+46,Missed Grasp,gripper hovers over the plate; from step 167 a bowl rim shows at the bottom-right of the wrist view but is never between the fingers,Claude (first pass from failures/episode_046.jpg before running 08; needs a second reviewer)
+47,Missed Grasp,gripper empty; ends hovering near the bowls at the back left with a bowl edge at the bottom of the wrist view,Claude (first pass from failures/episode_047.jpg before running 08; needs a second reviewer)
