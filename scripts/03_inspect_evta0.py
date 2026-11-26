@@ -138,6 +138,7 @@ def main() -> None:
     ap.add_argument("--suite", default="libero_spatial")
     ap.add_argument("--out", type=Path, default=ROOT / "outputs" / "evta0")
     args = ap.parse_args()
+    args.out = args.out.resolve()     # relative --out paths would break relative_to(ROOT) below
     args.out.mkdir(parents=True, exist_ok=True)
 
     fname = args.hdf5.name

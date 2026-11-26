@@ -1,14 +1,19 @@
 #!/usr/bin/env bash
 # Run frozen lerobot/smolvla_libero once on the target LIBERO-Spatial task with the official
 # lerobot-eval entry point (no training, success condition = LIBERO's own).
-# Run inside WSL after scripts/wsl_setup.sh and scripts/01_list_libero_tasks.py.
+# Run on Linux after scripts/setup_linux.sh and scripts/01_list_libero_tasks.py.
 #
 #   bash scripts/02_run_smolvla_once.sh            # seed defaults to 1000
 #   SEED=7 bash scripts/02_run_smolvla_once.sh
+#   MUJOCO_GL=osmesa bash scripts/02_run_smolvla_once.sh   # if EGL rendering fails
+# CONDA_DIR / ENV_NAME default to the same values as setup_linux.sh (~/miniforge3, lerobot).
 set -euo pipefail
 PROJ="$(cd "$(dirname "$0")/.." && pwd)"
-source "$HOME/miniforge3/etc/profile.d/conda.sh"
-conda activate lerobot
+ENV_NAME="${ENV_NAME:-lerobot}"
+if [ "${CONDA_DEFAULT_ENV:-}" != "$ENV_NAME" ]; then
+  source "${CONDA_DIR:-$HOME/miniforge3}/etc/profile.d/conda.sh"
+  conda activate "$ENV_NAME"
+fi
 
 TASK_ID="$(python -c "import json;print(json.load(open('$PROJ/reports/libero_spatial_tasks.json'))['target_task_id'])")"
 [ "$TASK_ID" != "None" ] || { echo "target task not found; run 01_list_libero_tasks.py"; exit 1; }
@@ -19,7 +24,7 @@ mkdir -p "$RUN"
 
 {
   echo "date=$(date -Is) MUJOCO_GL=$MUJOCO_GL TASK_ID=$TASK_ID SEED=$SEED"
-  nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv
+  nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv || echo "nvidia-smi not available"
 } | tee "$RUN/run_meta.txt"
 
 lerobot-eval \

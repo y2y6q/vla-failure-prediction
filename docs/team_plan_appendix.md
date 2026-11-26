@@ -90,7 +90,7 @@
 ## D. Rivanna 上手清单（还没在 Rivanna 上试过，模块名等以 RC 文档为准）
 
 1. 登录：`ssh <computing_id>@login.hpc.virginia.edu`，或者用 Open OnDemand 网页。
-2. 申请一个 `interactive` 分区的 GPU 会话，在里面装环境，不要在登录节点上装。按 `scripts/wsl_setup.sh` 的步骤建 `lerobot` 环境。
+2. 申请一个 `interactive` 分区的 GPU 会话，在里面装环境，不要在登录节点上装。运行 `scripts/setup_linux.sh` 建 `lerobot` 环境（没有 sudo 时脚本会跳过 apt，见 README"B. 仿真部分"）。
 3. 设置环境变量：
 
 ```bash

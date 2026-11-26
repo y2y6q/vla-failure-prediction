@@ -8,28 +8,105 @@ UVA 机器人课程 Final Project。本阶段只做环境、基线运行和数�
 - 任务：LIBERO-Spatial `pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate`
 - 组内计划（分工、目标、实验、指标）：[`docs/team_plan.md`](docs/team_plan.md)
 
-## 队友快速上手
+## 部署（队友和 AI agent 照这一节做）
 
-仓库里不含 eVTA0 的 HDF5 数据（每个任务 2–3 GB），clone 之后用脚本下载，脚本会自动校验 SHA256：
+分两部分。**A 数据部分**在任何系统上都能做，已实际验证。**B 仿真部分**（LeRobot + LIBERO + SmolVLA）只能在 Linux 上装，脚本写好了但**还没在任何机器上跑过**。项目规则见 [`AGENTS.md`](AGENTS.md)，例如不训练、不修改 VLA，也不改 LIBERO 的成功条件。
+
+已有的结果（统计 CSV、失败分类表、每条轨迹的关键帧图）都在 `outputs/` 里，不重跑也能直接看。
+
+### A. 数据部分（Windows / macOS / Linux，已验证）
+
+前提：git、bash（Windows 上用 Git Bash）、curl、Python 3.10–3.12（已有结果用 3.12.7 生成），磁盘留 3 GB 以上。
 
 ```bash
-git clone <仓库地址> vla_failure_prediction
-cd vla_failure_prediction
-bash scripts/download_evta0.sh        # 只下主任务"盘子旁"，2.3 GB
-bash scripts/download_evta0.sh all    # 加上饼干盒任务，共 5.2 GB
-pip install -r requirements-data.txt  # 数据脚本需要的包（00、03–06）
+git clone https://github.com/y2y6q/vla-failure-prediction.git
+cd vla-failure-prediction
+bash scripts/download_evta0.sh        # 主任务"盘子旁"HDF5，2.3 GB；支持断点续传，并校验 SHA256
+pip install -r requirements-data.txt  # h5py / numpy / matplotlib / Pillow，版本与已有结果一致
 ```
 
-- Windows 上用 Git Bash 运行上面的 `bash` 命令。
-- LeRobot、LIBERO 和 SmolVLA 只能在 Linux 上安装（WSL2、实验室服务器或 Rivanna），步骤见下文"WSL2"一节和 `scripts/wsl_setup.sh`。
-- 已有的结果（统计 CSV、失败分类表、每条轨迹的关键帧图）都在 `outputs/` 里，不用重跑也能直接看。
+- 下载脚本最后应打印 `SHA256 OK`。`bash scripts/download_evta0.sh all` 会再下载饼干盒任务，两个任务共 5.2 GB。
+- 仓库里没有 HDF5，因为每个文件有 2–3 GB。不要下载 eVTA0 的全部数据（135 GB）。
+- 标签和元数据的小文件已经放在 `data/evta0_meta/` 和 `data/labels/`。
+
+验证（约 5 秒，输出写到被 git 忽略的 `outputs/check_evta0/`）：
+
+```bash
+python scripts/03_inspect_evta0.py \
+  --hdf5 data/evta0/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5 \
+  --out outputs/check_evta0
+diff outputs/check_evta0/summary_stats.csv outputs/evta0/summary_stats.csv && echo "same as repo"
+```
+
+期望输出：脚本退出码 0。`SUMMARY:` 下面第一行是 `'n': 33`（成功），第二行是 `'n': 17`（失败，`T_min` 和 `T_max` 都是 250）。最后打印 `same as repo`。
+
+### B. 仿真部分：LeRobot + LIBERO + SmolVLA（只能在 Linux 上装，未验证）
+
+LeRobot 的 `[libero]` 依赖只支持 Linux。可选的机器有三种：实验室 GPU 服务器、Rivanna、Windows 上的 WSL2。用哪一台还没定，见 `docs/team_plan.md` 第 8 节。
+
+前提：
+
+- Linux x86_64
+- NVIDIA GPU 和驱动（先跑 `nvidia-smi` 看驱动版本）
+- 能访问 GitHub、PyPI、conda-forge 和 Hugging Face
+- 磁盘空间没有实测。conda 环境加 PyTorch 预计要几个 GB 到十几 GB。
+
+```bash
+cd vla-failure-prediction
+bash scripts/setup_linux.sh 2>&1 | tee "reports/setup_$(hostname -s).log"
+source ~/miniforge3/etc/profile.d/conda.sh && conda activate lerobot
+python scripts/01_list_libero_tasks.py
+bash scripts/02_run_smolvla_once.sh
+```
+
+`setup_linux.sh` 依次做这些事：
+
+1. 能用 sudo 时，用 apt 装编译工具和 MuJoCo 渲染库。没有 sudo 时（比如 Rivanna）自动跳过。
+2. 没有 conda 时，装 Miniforge 到 `~/miniforge3`。
+3. 建 Python 3.12 的 `lerobot` 环境。
+4. 把 LeRobot 克隆到 `~/vla_work/lerobot`，固定在 commit `d490e47`（lerobot 0.7.1）。
+5. 从 cu126 源装 PyTorch，再装 `lerobot[smolvla,libero]`。
+6. 把版本记录写到 `reports/versions_<机器名>.txt`。
+
+可以用环境变量改默认值，写在命令前面，比如 `SKIP_APT=1 bash scripts/setup_linux.sh`：
+
+| 变量 | 默认值 | 什么时候改 |
+|---|---|---|
+| `WORK` | `~/vla_work` | LeRobot 克隆的位置。WSL 里不要放在 `/mnt/e`，读写很慢 |
+| `CONDA_DIR` | `~/miniforge3` | 机器上已经有 conda，或 home 空间不够 |
+| `ENV_NAME` | `lerobot` | 环境重名时改。`02_run_smolvla_once.sh` 读同一个变量 |
+| `SKIP_APT` | 自动判断 | 设为 `1` 强制跳过 apt |
+| `TORCH_INDEX` | `https://download.pytorch.org/whl/cu126` | 按 `nvidia-smi` 显示的 CUDA 版本选；没有 GPU 用 `.../whl/cpu` |
+| `LEROBOT_REF` | `d490e472a5d1…`（0.7.1） | 要用更新的 LeRobot 时设为 `main` |
+
+每一步的期望结果：
+
+- **`setup_linux.sh`**：最后打印 `[done] setup finished`。如果 `reports/versions_<机器名>.txt` 里 `avail False`，说明 PyTorch 看不到 GPU，要换 `TORCH_INDEX`。
+- **`01_list_libero_tasks.py`**：打印 libero_spatial 的 10 个任务，目标任务那一行标 `<== target`，最后一行是 `target found: True`。按源码静态阅读，目标任务 id 应该是 8（见下文"第 3 步"），以实际输出为准。结果写到 `reports/libero_spatial_tasks.json`，02 脚本从这个文件读任务 id。
+- **`02_run_smolvla_once.sh`**：用官方 `lerobot-eval` 在目标任务上跑 1 个 episode。第一次运行会从 Hugging Face 下载 `lerobot/smolvla_libero`（约 0.9 GB）。
+  - 输出在 `outputs/smolvla_run_<时间>/`，包括 `lerobot_eval.log`、逐步记录 `recordings/`，以及 02b 打印的文件清单和成功与否。
+  - 单个 episode 失败是正常的实验结果，不是安装错误。
+  - 如果报 EGL 渲染错误，试 `MUJOCO_GL=osmesa bash scripts/02_run_smolvla_once.sh`。osmesa 需要系统里有 `libosmesa6`。
+
+各机器的注意事项：
+
+- **Rivanna**
+  - 学生不能自己申请，需要老师把我们加进课程或课题组的 allocation。
+  - 不要在登录节点上装环境。先申请 `interactive` 分区的 GPU 会话，在会话里运行。
+  - Rivanna 不是 Ubuntu，也没有 sudo，脚本会跳过 apt。缺系统库时找 RC 支持。
+  - RC 文档没写计算节点能否联网、是否支持 EGL，这两点要实际试。
+  - home 空间紧张时用 `CONDA_DIR=/scratch/$USER/miniforge3`。scratch 上的文件 90 天不访问会被清掉。
+- **实验室服务器**：先问清 CUDA 驱动版本，以及有没有 sudo。
+- **WSL2**：安装步骤见下文"复现命令 → WSL2"。C 盘空间不够，发行版要装到 E 盘。
+
+出错时：把完整日志放进 `reports/`，告诉组里卡在哪一步、报了什么错。**不要为了跑通换模型、换任务、换数据，也不要改成功条件。**
 
 ## 当前状态
 
 | 步骤 | 状态 | 产物 |
 |---|---|---|
 | 1 环境检查 | ✅ Windows 侧完成；**WSL2 未安装** | `reports/env_check_windows.json`, `reports/env_check_report.md` |
-| 2 安装 LeRobot + LIBERO | ⛔ 受阻：LIBERO 只支持 Linux，需要先装 WSL2 | `scripts/wsl_setup.sh`（已写好，未运行） |
+| 2 安装 LeRobot + LIBERO | ⛔ 受阻：LIBERO 只支持 Linux，需要一台 Linux 机器 | `scripts/setup_linux.sh`（已写好，未运行） |
 | 3 列出任务 ID | ⚠️ 只做了源码静态读取，待 WSL 内用官方包复核 | `scripts/01_list_libero_tasks.py` |
 | 4 运行 SmolVLA 一次 | ⛔ 受阻（依赖第 2 步） | `scripts/02_run_smolvla_once.sh`, `scripts/02b_postprocess_run.py` |
 | 5 只下载目标 HDF5 | ✅ 2,304,643,178 字节，SHA256 与 HF LFS ETag 一致 | `data/evta0/…`, `outputs/evta0_sha256.txt` |
@@ -43,12 +120,13 @@ pip install -r requirements-data.txt  # 数据脚本需要的包（00、03–06�
 ```
 vla_failure_prediction/
 ├── README.md
+├── AGENTS.md                    # 给 AI agent 的项目规则（CLAUDE.md 引用它）
 ├── requirements-data.txt        # 数据脚本需要的包
 ├── docs/                        # 组内计划 team_plan.md 及其附录
 ├── scripts/
 │   ├── download_evta0.sh        # 下载 eVTA0 HDF5 并校验 SHA256
 │   ├── 00_env_check.py          # 环境检查（只用标准库，Windows / WSL 都能跑）
-│   ├── wsl_setup.sh             # WSL 内安装 LeRobot[smolvla,libero]，并记录版本
+│   ├── setup_linux.sh           # Linux（WSL2 / 实验室服务器 / Rivanna）安装 LeRobot[smolvla,libero]，并记录版本
 │   ├── 01_list_libero_tasks.py  # 从已安装的 LIBERO 列出 libero_spatial 的任务
 │   ├── 02_run_smolvla_once.sh   # 官方 lerobot-eval，目标任务 1 个 episode
 │   ├── 02b_postprocess_run.py   # 从 eval 输出中提取视频、截图和成功结果
@@ -66,7 +144,7 @@ vla_failure_prediction/
 
 ## 第 3 步：任务 ID（初步结果）
 
-本地的上游 LIBERO 克隆（`../third_party/libero`，commit `8f1084e`）里，`libero_suite_task_map.py` 按如下顺序列出 `libero_spatial`，默认 `task_order_index=0` 对应的顺序是 `[0..9]`：
+上游 LIBERO 仓库（`Lifelong-Robot-Learning/LIBERO`，commit `8f1084e`）里，`libero_suite_task_map.py` 按如下顺序列出 `libero_spatial`，默认 `task_order_index=0` 对应的顺序是 `[0..9]`：
 
 | id | name |
 |---|---|
@@ -220,13 +298,12 @@ vla_failure_prediction/
 
 ### Windows（数据部分，已实际运行）
 
+在仓库根目录用 Git Bash 运行：
+
 ```bash
-cd /e/vla_failure_prediction
 python scripts/00_env_check.py
-# 只下载目标任务 HDF5（支持断点续传）
-curl -L -C - -o data/evta0/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5 \
-  https://huggingface.co/datasets/notmuch2/eVTA0_datasets/resolve/main/data/libero/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5
-# 标签/元数据（小文件）
+bash scripts/download_evta0.sh all    # 两个任务的 HDF5，校验 SHA256
+# 标签/元数据（小文件，已在仓库里，不用重新下载；下面是当初的下载命令）
 B=https://huggingface.co/datasets/notmuch2/eVTA0_datasets/resolve/main
 for f in README.md data/libero/dataset_metadata.json data/libero/augmentation_report.json \
          eval/libero/demonstrations/progress_trajectory_ids.csv \
@@ -234,7 +311,7 @@ for f in README.md data/libero/dataset_metadata.json data/libero/augmentation_re
          train/libero/libero_trajectory_split.csv; do curl -sL -o data/evta0_meta/$(basename $f) $B/$f; done
 python scripts/03_inspect_evta0.py --hdf5 data/evta0/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5
 python scripts/04_failure_taxonomy.py --hdf5 data/evta0/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_data.hdf5 --manual data/labels/failure_types_manual.csv
-# 饼干盒任务：先用同样的 curl 命令下载 ..._next_to_the_cookie_box_..._data.hdf5，再运行
+# 饼干盒任务
 COOKIE=data/evta0/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_data.hdf5
 python scripts/05_task_frame_compare.py --hdf5 $COOKIE
 python scripts/04_failure_taxonomy.py --hdf5 $COOKIE --out outputs/failure_types_cookie_box
@@ -253,10 +330,10 @@ python scripts/06_failure_categories.py --hdf5 $COOKIE \
    # 重启后
    wsl --install -d Ubuntu-24.04 --location E:\WSL\Ubuntu-24.04
    ```
-2. 进入 Ubuntu 后执行：
+2. 进入 Ubuntu 后，按上文"B. 仿真部分"的命令运行（本机仓库在 `/mnt/e/vla_failure_prediction`）：
    ```bash
    cd /mnt/e/vla_failure_prediction
-   bash scripts/wsl_setup.sh 2>&1 | tee reports/wsl_setup.log
+   bash scripts/setup_linux.sh 2>&1 | tee "reports/setup_$(hostname -s).log"
    source ~/miniforge3/etc/profile.d/conda.sh && conda activate lerobot
    python scripts/01_list_libero_tasks.py
    bash scripts/02_run_smolvla_once.sh
