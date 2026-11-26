@@ -7,10 +7,10 @@ Reads only what the run wrote:
 Writes into <run>:
   batch_episodes.csv           one row per episode
   batch_summary.json           counts, failure rate with a 95% Wilson interval, step statistics, checks
-  sheet_first_frames.png       front camera, first frame of every episode (one LIBERO initial state each)
-  sheet_last_frames.png        front camera, last recorded frame of every episode; red = failure
-  failures/episode_XXX.png     each failure over time: front camera above, wrist camera below
-  failures/success_example_episode_XXX.png   the same strip for the first successful episode, for contrast
+  sheet_first_frames.jpg       front camera, first frame of every episode (one LIBERO initial state each)
+  sheet_last_frames.jpg        front camera, last recorded frame of every episode; red = failure
+  failures/episode_XXX.jpg     each failure over time: front camera above, wrist camera below
+  failures/success_example_episode_XXX.jpg   the same strip for the first successful episode, for contrast
 
 Nothing here decides success: success is LIBERO's check as recorded by lerobot-eval. The script only
 cross-checks the three places that report it (eval_info.json, episodes.jsonl, the recorded next.success).
@@ -78,6 +78,11 @@ def last_index(frames: dict[int, np.ndarray]) -> int:
     return max(frames) if frames else -1
 
 
+def save_jpg(path: Path, img: np.ndarray) -> None:
+    """JPEG at quality 90: about a fifth of the PNG size, so the pictures of every run can go into git."""
+    cv2.imwrite(str(path), img, [cv2.IMWRITE_JPEG_QUALITY, 90])
+
+
 def tile(frame: np.ndarray, size: int, label: str, colour: tuple[int, int, int] | None) -> np.ndarray:
     img = cv2.resize(frame, (size, size), interpolation=cv2.INTER_AREA)
     band = np.full((22, size, 3), 255, np.uint8)
@@ -115,7 +120,7 @@ def strip(episode_dir: Path, n_frames: int, title: str, out: Path, size: int = 2
     head = np.full((30, width, 3), 255, np.uint8)
     cv2.putText(head, title, (6, 21), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 0), 1, cv2.LINE_AA)
     out.parent.mkdir(parents=True, exist_ok=True)
-    cv2.imwrite(str(out), np.vstack([head, *rows]))
+    save_jpg(out, np.vstack([head, *rows]))
 
 
 def n_action_steps_from_log(run: Path) -> int | None:
@@ -273,21 +278,21 @@ def main() -> None:
         def lab(r):
             return f"ep{r['episode']:02d} {'S' if r['success'] else 'F'} {r['n_steps']}"
         tiles = [tile(firsts[r["episode"]], 144, lab(r), None) for r in rows if firsts.get(r["episode"]) is not None]
-        cv2.imwrite(str(run / "sheet_first_frames.png"), grid(tiles, 10))
+        save_jpg(run / "sheet_first_frames.jpg", grid(tiles, 10))
         tiles = [tile(lasts[r["episode"]], 144, lab(r), (0, 160, 0) if r["success"] else (0, 0, 230))
                  for r in rows if lasts.get(r["episode"]) is not None]
-        cv2.imwrite(str(run / "sheet_last_frames.png"), grid(tiles, 10))
+        save_jpg(run / "sheet_last_frames.jpg", grid(tiles, 10))
     for r in rows:
         ep_dir = task_dir / f"episode_{r['episode']:03d}"
         if not r["success"]:
             strip(ep_dir, r["recorded_frames"],
                   f"episode {r['episode']} FAILED after {r['n_steps']} steps (seed {r['seed']})",
-                  run / "failures" / f"episode_{r['episode']:03d}.png")
+                  run / "failures" / f"episode_{r['episode']:03d}.jpg")
     first_ok = next((r for r in rows if r["success"]), None)
     if first_ok is not None:
         strip(task_dir / f"episode_{first_ok['episode']:03d}", first_ok["recorded_frames"],
               f"episode {first_ok['episode']} succeeded after {first_ok['n_steps']} steps (seed {first_ok['seed']})",
-              run / "failures" / f"success_example_episode_{first_ok['episode']:03d}.png")
+              run / "failures" / f"success_example_episode_{first_ok['episode']:03d}.jpg")
 
     # --- table and summary ---
     if rows:
