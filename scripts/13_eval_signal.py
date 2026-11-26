@@ -87,44 +87,12 @@ def load_pair(sig_run: Path, ref_run: Path) -> tuple[list[dict], dict]:
     return eps, {"run": sig_run.name, "ref_run": ref_run.name, "n_episodes": len(eps)}
 
 
-def cv_thresholds(eps: list[dict], sig: str) -> list[float]:
-    """tau for each episode, chosen on the successes of the other parity (2-fold CV)."""
-    taus = {}
-    for parity in (0, 1):
-        other = [e["curves"][sig].max() for e in eps if e["episode"] % 2 != parity and e["success"]]
-        taus[parity] = p12.choose_tau(np.array(other))
-    return [taus[e["episode"] % 2] for e in eps]
-
-
 def score(eps: list[dict], sig: str) -> dict:
+    """12's evaluate() with 12's 2-fold CV thresholds (episode parity) inside the run."""
     curves = [e["curves"][sig] for e in eps]
     labels = np.array([not e["success"] for e in eps])
-    taus = cv_thresholds(eps, sig)
-    # threshold-free part from 12 (tau = +inf there, so its alarm counts are ignored)
-    r = p12.evaluate(curves, labels, float("inf"))
-    for k in ("tau", "tp", "fp", "fn", "tn", "accuracy", "precision", "recall", "fpr", "recall_ci95", "fpr_ci95",
-              "t_warn", "lead_to_end_median"):
-        r.pop(k, None)
-    t_warn = np.array([int(np.argmax(c > t)) if (c > t).any() else -1 for c, t in zip(curves, taus)])
-    alarm = t_warn >= 0
-    tp, fp = int((alarm & labels).sum()), int((alarm & ~labels).sum())
-    fn, tn = int((~alarm & labels).sum()), int((~alarm & ~labels).sum())
-    r.update({"taus_even_odd": sorted(set(taus)), "tp": tp, "fp": fp, "fn": fn, "tn": tn,
-              "accuracy": (tp + tn) / len(labels),
-              "precision": tp / (tp + fp) if tp + fp else float("nan"),
-              "recall": tp / (tp + fn) if tp + fn else float("nan"),
-              "fpr": fp / (fp + tn) if fp + tn else float("nan"),
-              "recall_ci95": p12.wilson(tp, tp + fn), "fpr_ci95": p12.wilson(fp, fp + tn)})
-    det = alarm & labels
-    if det.any():
-        dt = np.array([e["t_fail"] for e in eps])[det] - t_warn[det]
-        T = np.array([e["T"] for e in eps])
-        r.update({"lead_median": float(np.median(dt)), "lead_mean": float(dt.mean()),
-                  "lead_frac_before_fail": float((dt > 0).mean()),
-                  "t_warn_median_failures": float(np.median(t_warn[det])),
-                  "lead_to_end_median": float(np.median(T[det] - t_warn[det]))})
-    r["t_warn"] = t_warn.tolist()
-    return r
+    taus = p12.cv_taus(curves, labels, [e["episode"] for e in eps])
+    return p12.evaluate(curves, labels, taus, np.array([e["t_fail"] for e in eps]))
 
 
 def main() -> None:
