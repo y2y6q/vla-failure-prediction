@@ -286,7 +286,7 @@ python scripts/09_compare_batches.py --ref outputs/smolvla_batch_20261126_034050
 
 - **07**（`07_run_smolvla_batch.sh`）：参数和 02 完全相同，只是 `--eval.n_episodes=50`，并通过 07a 启动 `lerobot-eval`。第 k 条用 LIBERO 的第 k 个初始状态（这个任务一共 50 个）和 seed 1000+k，所以第 0 条和 02 的单次运行是同一个场景，每一组实验也都用同样的 50 个场景。设置 `N_ACTION_STEPS` 时加上 `--policy.n_action_steps=N`，输出目录名里带 `nasN_`。
 - **07a**（`07a_eval_one_recording_per_episode.py`）：绕开 LeRobot 0.7.1 的一个录制问题。`rollout()` 每一批都在同一个文件夹新建 LeRobotDataset（`lerobot_eval.py:240-257`），而建数据集时用的是 `mkdir(exist_ok=False)`（`dataset_metadata.py:842`）。所以开着 `--eval.recording=true` 跑多于一批，第二批就会报 `FileExistsError`。07a 只做一件事：让每条 episode 录进自己的 `episode_XXX/` 文件夹。策略、环境、初始状态、seed、步数上限、成功判定和 `eval_info.json` 都还是 `lerobot-eval` 自己的。它还会每条打印一行 `[episode] {...}`，并数出这一条调用了几次模型（只包一层计数，不改输入输出）。
-- **07b**（`07b_summarize_batch.py`）：汇总并做 11 项检查，结果写在 `batch_summary.json` 的 `checks` 里。检查内容：每条都录到了；逐条核对录制的帧数、成功标记和视频帧数与 `eval_info.json` 一致；seed = 1000 + 编号；50 个初始画面互不相同；第 0 条的第一帧和 02 单次运行的第一帧逐像素相同；失败率区间 = 100 − LeRobot 给的成功率区间；模型调用次数 = ceil(步数 / n_action_steps)。另外出两张总览图（每条的第一帧和最后一帧，失败的加红框），并给每条失败出一张 6 个时刻的图（`failures/`）。
+- **07b**（`07b_summarize_batch.py`）：汇总并做 11 项检查，结果写在 `batch_summary.json` 的 `checks` 里。检查内容：每条都录到了；逐条核对录制的帧数、成功标记和视频帧数与 `eval_info.json` 一致；seed = 1000 + 编号；50 个初始画面互不相同；第 0 条的第一帧和 02 单次运行的第一帧逐像素相同；失败率区间 = 100 − LeRobot 给的成功率区间；有调用计数时，逐条核对模型调用次数 = ceil(步数 / n_action_steps)。另外出两张总览图（每条的第一帧和最后一帧，失败的加红框），并给每条失败出一张 6 个时刻的图（`failures/`）。
 - **08**（`08_smolvla_failure_types.py`）：失败分类，见下文。
 - **09**（`09_compare_batches.py`）：把几组放在一起比，见下文。
 
@@ -316,7 +316,7 @@ python scripts/09_compare_batches.py --ref outputs/smolvla_batch_20261126_034050
 
 - **两条不一致**（`failure_types_frames/` 里有加密的帧图）：
   - 第 39 条：规则判"掉落"。加密帧显示，手指夹住的是**盘子边**（指宽 1.6–1.9 cm），把盘子抬起约 8 cm 后盘子滑落，碗从来没有在两指之间。所以最终是 Missed Grasp。这正是"只看状态分不出夹的是什么"的例子。
-  - 第 44 条：看图初判 Other/Unclear，因为超时时碗被夹在空中。加密帧显示，第 111 步时碗在盘子边上，夹爪已经张开（指令 −1）；之后模型又把碗夹起来。按组里的定义，这算 Wrong Placement。
+  - 第 44 条：看图初判 Other/Unclear，因为超时时碗被夹在空中。加密帧显示，第 111 步时碗在盘子边上，夹爪指令变成 −1，接下来 10 步指宽从 0.8 cm 张到 7.2 cm，碗被放下；之后模型又把碗夹起来。按组里的定义，这算 Wrong Placement。
 - 另外抽查了两条一致的（第 4、11 条）。这两条的 `final_holding` 为真，原因分别是最后手指捏住了盘沿、最后夹爪正在合拢，不影响分类。
 - **放错位置**的 17 条（两组合计），碗都是被搬到盘子上方、在第 94–119 步松开，结果碗搭在盘沿上或落在盘子旁边。**没抓到碗**的 17 条，第一次合拢都在第 47–52 步，手指在第 61–75 步合到底时中间是空的，之后大多在盘子上方徘徊到超时。
 
