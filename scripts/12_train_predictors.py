@@ -1,0 +1,625 @@
+"""team_plan 实验 1: train the small failure predictors on eVTA0 and test them on our SmolVLA runs.
+
+Input: the per-step features of 11_extract_features.py (frozen ResNet-18, main + wrist camera, 8-d robot state).
+Only the small heads below are trained; the CNN and SmolVLA stay frozen.
+
+Methods (each outputs a failure risk p_t in [0, 1] at every step t, using only steps <= t):
+  - time:  p_t = t / 280, no model. A reference point, not a team_plan method: in both datasets failures run until
+           the step limit and successes stop early, so "still running" alone already predicts failure late in an
+           episode. A learned predictor is only useful if it warns earlier than this.
+  - mlp:   CNN features of step t -> MLP (one frame at a time).
+  - gru:   CNN features of steps 0..t -> GRU (uses the history).
+
+Training (eVTA0 LIBERO-Spatial, train split of data/evta0_meta/libero_trajectory_split.csv, 400 trajectories):
+every step of a trajectory gets the trajectory's label (1 = failure); the loss weights each trajectory equally and
+the two classes equally. The epoch with the best trajectory-level AUROC on the eVTA0 eval split (100 trajectories)
+is kept. Each method is trained with several seeds; the tables report mean and standard deviation over seeds.
+
+Alarm rule (team_plan section 5, the same for every method): alarm at the first step with p_t > tau. tau is chosen
+on the eVTA0 eval split so that at most 10% of its successful trajectories raise an alarm. Nothing about the
+SmolVLA runs is used for training, model selection or tau.
+
+Metrics on each SmolVLA run (episodes = trajectories; failure = positive class):
+  - AUROC of the episode score max_t p_t, and AUROC at fixed steps t using max_{s <= t} p_s (an episode that
+    already ended keeps its last value), with a bootstrap 95% interval over episodes for the final AUROC;
+  - at tau: accuracy, precision, recall, false-alarm rate (FPR on successes);
+  - lead time dt = t_fail - t_warn for failures that raised an alarm (positive = warned before the failure).
+    t_fail comes from 08 (failure_types.csv, final category after review): Missed Grasp -> first_empty_close_t
+    (the fingers close on nothing), Wrong Placement -> first_goal_release_t (the gripper opens with the bowl
+    outside the success region), Dropped Object -> the end of the first stable hold, Other/Unclear or a missing
+    value -> T (the step limit). Also dt_end = T - t_warn (how long before the timeout);
+  - per-step inference time on the same GPU, from two uint8 256x256 frames to p_t (preprocessing + ResNet-18 +
+    head), median over repeated runs.
+
+    python scripts/12_train_predictors.py --features /scratch/$USER/vla_features --out outputs/exp1_predictors \
+        --ckpt /scratch/$USER/vla_predictors
+Writes metrics.json, metrics_by_run.csv, summary.md, episodes.csv (per test episode: label, t_fail, t_warn per
+method and seed), step_scores.csv.gz (p_t of every method and seed at every step of every test episode) and, if
+matplotlib is installed, auroc_vs_step.png, lead_time.png and risk_curves.png to --out; model weights to --ckpt.
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import csv
+import gzip
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn as nn
+
+REPO = Path(__file__).resolve().parent.parent
+MAX_STEPS = 280            # LIBERO-Spatial step limit in LeRobot (all SmolVLA failures end here)
+AUROC_STEPS = [20, 40, 60, 80, 100, 120, 150, 200, 280]
+TARGET_FPR = 0.10
+
+
+# ----------------------------------------------------------------------------------------------- data
+def load_npz(path: Path) -> dict:
+    z = np.load(path)
+    d = {k: z[k] for k in z.files}
+    d["n"] = len(d["start"])
+    return d
+
+
+def traj_slices(d: dict) -> list[slice]:
+    return [slice(int(s), int(s) + int(n)) for s, n in zip(d["start"], d["length"])]
+
+
+def make_inputs(d: dict, inputs: list[str]) -> np.ndarray:
+    parts = []
+    if "main" in inputs:
+        parts.append(d["feats"][:, 0].astype(np.float32))
+    if "wrist" in inputs:
+        parts.append(d["feats"][:, 1].astype(np.float32))
+    if "state" in inputs:
+        parts.append(d["state"].astype(np.float32))
+    return np.concatenate(parts, axis=1)
+
+
+class Normalizer:
+    def __init__(self, x: np.ndarray):
+        self.mean = x.mean(0)
+        self.std = x.std(0) + 1e-6
+
+    def __call__(self, x: np.ndarray) -> np.ndarray:
+        return (x - self.mean) / self.std
+
+
+def to_padded(xs: list[np.ndarray], device) -> tuple[torch.Tensor, torch.Tensor]:
+    T = max(len(x) for x in xs)
+    out = torch.zeros(len(xs), T, xs[0].shape[1], device=device)
+    mask = torch.zeros(len(xs), T, dtype=torch.bool, device=device)
+    for i, x in enumerate(xs):
+        out[i, :len(x)] = torch.from_numpy(x).to(device)
+        mask[i, :len(x)] = True
+    return out, mask
+
+
+# ----------------------------------------------------------------------------------------------- models
+class MLP(nn.Module):
+    """One frame at a time: p_t depends only on step t."""
+
+    def __init__(self, d_in: int, hidden: int = 256, p_drop: float = 0.3):
+        super().__init__()
+        self.net = nn.Sequential(nn.Dropout(0.1), nn.Linear(d_in, hidden), nn.ReLU(), nn.Dropout(p_drop),
+                                 nn.Linear(hidden, 64), nn.ReLU(), nn.Linear(64, 1))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:      # (B, T, D) -> (B, T) logits
+        return self.net(x).squeeze(-1)
+
+
+class GRUHead(nn.Module):
+    """Causal: p_t depends on steps 0..t (padding at the end does not change earlier outputs)."""
+
+    def __init__(self, d_in: int, hidden: int = 128, p_drop: float = 0.3):
+        super().__init__()
+        self.proj = nn.Sequential(nn.Dropout(0.1), nn.Linear(d_in, hidden), nn.ReLU(), nn.Dropout(p_drop))
+        self.gru = nn.GRU(hidden, hidden, batch_first=True)
+        self.out = nn.Linear(hidden, 1)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h, _ = self.gru(self.proj(x))
+        return self.out(h).squeeze(-1)
+
+    def step(self, x_t: torch.Tensor, h: torch.Tensor | None) -> tuple[torch.Tensor, torch.Tensor]:
+        """One online step for timing: x_t (B, D)."""
+        o, h = self.gru(self.proj(x_t).unsqueeze(1), h)
+        return self.out(o[:, 0]).squeeze(-1), h
+
+
+MODELS = {"mlp": MLP, "gru": GRUHead}
+
+
+# ----------------------------------------------------------------------------------------------- metrics
+def auroc(scores: np.ndarray, labels: np.ndarray) -> float:
+    """Mann-Whitney AUROC with average ranks for ties; labels 1 = failure (positive)."""
+    scores, labels = np.asarray(scores, float), np.asarray(labels, bool)
+    n_pos, n_neg = labels.sum(), (~labels).sum()
+    if n_pos == 0 or n_neg == 0:
+        return float("nan")
+    order = np.argsort(scores, kind="mergesort")
+    ranks = np.empty(len(scores))
+    s = scores[order]
+    i = 0
+    while i < len(s):
+        j = i
+        while j + 1 < len(s) and s[j + 1] == s[i]:
+            j += 1
+        ranks[order[i:j + 1]] = (i + j) / 2 + 1
+        i = j + 1
+    return float((ranks[labels].sum() - n_pos * (n_pos + 1) / 2) / (n_pos * n_neg))
+
+
+def bootstrap_auroc(scores: np.ndarray, labels: np.ndarray, n: int = 2000, seed: int = 0) -> tuple[float, float]:
+    rng = np.random.default_rng(seed)
+    vals = []
+    for _ in range(n):
+        idx = rng.integers(0, len(scores), len(scores))
+        a = auroc(scores[idx], labels[idx])
+        if not math.isnan(a):
+            vals.append(a)
+    return float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))
+
+
+def wilson(k: int, n: int, z: float = 1.959963984540054) -> tuple[float, float]:
+    if n == 0:
+        return float("nan"), float("nan")
+    p = k / n
+    den = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / den
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return c - h, c + h
+
+
+def choose_tau(succ_max: np.ndarray, target_fpr: float = TARGET_FPR) -> float:
+    """Smallest tau with at most floor(target * n) successes having max p > tau."""
+    m = np.sort(np.asarray(succ_max))[::-1]
+    k = int(math.floor(target_fpr * len(m)))
+    return float(m[k]) if k < len(m) else float("-inf")
+
+
+def evaluate(curves: list[np.ndarray], labels: np.ndarray, tau: float, t_fail: np.ndarray | None = None,
+             boot: bool = True) -> dict:
+    """curves: per-episode risk p_t (length T_i); labels 1 = failure."""
+    labels = np.asarray(labels, bool)
+    final = np.array([c.max() for c in curves])
+    r = {"n": int(len(curves)), "n_fail": int(labels.sum()), "auroc": auroc(final, labels)}
+    if boot:
+        r["auroc_ci95"] = bootstrap_auroc(final, labels)
+    r["auroc_at_step"] = {}
+    for t in AUROC_STEPS:
+        s = np.array([c[:t].max() for c in curves])
+        r["auroc_at_step"][t] = auroc(s, labels)
+    alarm = final > tau
+    t_warn = np.array([int(np.argmax(c > tau)) if (c > tau).any() else -1 for c in curves])
+    tp, fp = int((alarm & labels).sum()), int((alarm & ~labels).sum())
+    fn, tn = int((~alarm & labels).sum()), int((~alarm & ~labels).sum())
+    r.update({"tau": tau, "tp": tp, "fp": fp, "fn": fn, "tn": tn,
+              "accuracy": (tp + tn) / len(labels),
+              "precision": tp / (tp + fp) if tp + fp else float("nan"),
+              "recall": tp / (tp + fn) if tp + fn else float("nan"),
+              "fpr": fp / (fp + tn) if fp + tn else float("nan"),
+              "recall_ci95": wilson(tp, tp + fn), "fpr_ci95": wilson(fp, fp + tn)})
+    det = alarm & labels
+    if t_fail is not None and det.any():
+        dt = np.asarray(t_fail)[det] - t_warn[det]
+        r.update({"lead_median": float(np.median(dt)), "lead_mean": float(dt.mean()),
+                  "lead_frac_before_fail": float((dt > 0).mean()),
+                  "t_warn_median_failures": float(np.median(t_warn[det]))})
+    if det.any():
+        T = np.array([len(c) for c in curves])
+        r["lead_to_end_median"] = float(np.median(T[det] - t_warn[det]))
+    r["t_warn"] = t_warn.tolist()
+    return r
+
+
+# ----------------------------------------------------------------------------------------------- training
+def train_one(kind: str, xs_tr, ys_tr, xs_ev, ys_ev, d_in: int, seed: int, device, epochs: int, bs: int,
+              lr: float) -> tuple[nn.Module, dict]:
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    model = MODELS[kind](d_in).to(device)
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-2)
+    n_pos, n_neg = sum(ys_tr), len(ys_tr) - sum(ys_tr)
+    cls_w = {1: len(ys_tr) / (2 * n_pos), 0: len(ys_tr) / (2 * n_neg)}
+    rng = np.random.default_rng(seed)
+    best = {"auroc": -1.0, "loss": float("inf"), "epoch": -1, "state": None}
+    history = []
+    for ep in range(epochs):
+        model.train()
+        perm = rng.permutation(len(xs_tr))
+        tot = 0.0
+        for i in range(0, len(perm), bs):
+            idx = perm[i:i + bs]
+            x, m = to_padded([xs_tr[j] for j in idx], device)
+            y = torch.tensor([float(ys_tr[j]) for j in idx], device=device)[:, None].expand_as(m)
+            w = torch.tensor([cls_w[int(ys_tr[j])] / len(xs_tr[j]) for j in idx], device=device)[:, None]
+            loss_t = nn.functional.binary_cross_entropy_with_logits(model(x), y, reduction="none")
+            loss = (loss_t * w * m).sum() / len(idx)
+            opt.zero_grad()
+            loss.backward()
+            nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            opt.step()
+            tot += loss.item() * len(idx)
+        curves = predict(model, xs_ev, device)
+        a = auroc(np.array([c.max() for c in curves]), np.array(ys_ev))
+        ev_loss = float(np.mean([np.mean(-(y * np.log(np.clip(c, 1e-6, 1)) + (1 - y) * np.log(np.clip(1 - c, 1e-6, 1))))
+                                 for c, y in zip(curves, ys_ev)]))
+        history.append({"epoch": ep, "train_loss": tot / len(xs_tr), "eval_auroc": a, "eval_loss": ev_loss})
+        if a > best["auroc"] + 1e-9 or (abs(a - best["auroc"]) <= 1e-9 and ev_loss < best["loss"]):
+            best = {"auroc": a, "loss": ev_loss, "epoch": ep, "state": copy.deepcopy(model.state_dict())}
+    model.load_state_dict(best["state"])
+    return model, {"best_epoch": best["epoch"], "best_eval_auroc": best["auroc"], "history": history}
+
+
+@torch.no_grad()
+def predict(model: nn.Module, xs: list[np.ndarray], device, bs: int = 64) -> list[np.ndarray]:
+    model.eval()
+    out = []
+    for i in range(0, len(xs), bs):
+        chunk = xs[i:i + bs]
+        x, _ = to_padded(chunk, device)
+        p = torch.sigmoid(model(x)).cpu().numpy()
+        out += [p[j, :len(c)] for j, c in enumerate(chunk)]
+    return out
+
+
+# ----------------------------------------------------------------------------------------------- timing
+@torch.no_grad()
+def time_per_step(heads: dict, normalizer: Normalizer, inputs: list[str], device, n: int = 300) -> dict:
+    """Online cost of one step: two uint8 256x256 RGB frames + state -> p_t."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("f11", REPO / "scripts" / "11_extract_features.py")
+    f11 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(f11)
+    enc = f11.build_encoder(device)
+    mean = torch.tensor(f11.IMAGENET_MEAN, device=device).view(1, 3, 1, 1)
+    std = torch.tensor(f11.IMAGENET_STD, device=device).view(1, 3, 1, 1)
+    nm = torch.tensor(normalizer.mean, device=device)
+    ns = torch.tensor(normalizer.std, device=device)
+    rng = np.random.default_rng(0)
+    frames = rng.integers(0, 256, (2, 256, 256, 3), dtype=np.uint8)
+    state = rng.standard_normal(8).astype(np.float32)
+
+    def sync():
+        if device.type == "cuda":
+            torch.cuda.synchronize()
+
+    def features():
+        x = torch.from_numpy(frames).to(device).permute(0, 3, 1, 2).float() / 255
+        x = torch.nn.functional.interpolate(x, size=(224, 224), mode="bilinear", antialias=True, align_corners=False)
+        with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
+            f = enc((x - mean) / std).float()
+        parts = ([f[0]] if "main" in inputs else []) + ([f[1]] if "wrist" in inputs else []) + \
+                ([torch.from_numpy(state).to(device)] if "state" in inputs else [])
+        return ((torch.cat(parts) - nm) / ns)[None]
+
+    res = {}
+    for _ in range(30):
+        features()
+    sync()
+    ts = []
+    for _ in range(n):
+        t0 = time.perf_counter()
+        features()
+        sync()
+        ts.append(time.perf_counter() - t0)
+    res["encoder_ms"] = 1000 * float(np.median(ts))
+    x = features()
+    for name, h in heads.items():
+        h.eval()
+        hidden = None
+        ts = []
+        for i in range(n + 30):
+            t0 = time.perf_counter()
+            if isinstance(h, GRUHead):
+                logit, hidden = h.step(x, hidden)
+            else:
+                logit = h(x[:, None])[:, 0]
+            torch.sigmoid(logit).item()
+            sync()
+            if i >= 30:
+                ts.append(time.perf_counter() - t0)
+        res[f"{name}_head_ms"] = 1000 * float(np.median(ts))
+        res[f"{name}_total_ms"] = res["encoder_ms"] + res[f"{name}_head_ms"]
+    res["device"] = torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu"
+    return res
+
+
+# ----------------------------------------------------------------------------------------------- SmolVLA labels
+def t_fail_for(row: dict | None, T: int) -> tuple[int, str]:
+    if row is None:
+        return T, "success"
+    cat = row["final_category"]
+    if cat == "Missed Grasp" and row["first_empty_close_t"]:
+        return int(float(row["first_empty_close_t"])), "first_empty_close_t"
+    if cat == "Wrong Placement":
+        if row["first_goal_release_t"]:
+            return int(float(row["first_goal_release_t"])), "first_goal_release_t"
+        opens = [e for e in (row["hold_endings"] or "").split(";") if e.startswith("open@")]
+        if opens:
+            return int(opens[0].split("@")[1]), "first open in hold_endings"
+    if cat == "Dropped Object" and row["hold_endings"]:
+        return int(row["hold_endings"].split(";")[0].split("@")[1]), "first hold ending"
+    return T, "T (no failure moment)"
+
+
+def load_test_run(path: Path, runs_root: Path) -> tuple[dict, list[dict]]:
+    d = load_npz(path)
+    run = str(d["group"][0])
+    ft = {int(r["episode"]): r for r in csv.DictReader(open(runs_root / run / "failure_types.csv", encoding="utf-8"))}
+    info = []
+    for i in range(d["n"]):
+        ep = int(str(d["name"][i]).split("_")[1])
+        T = int(d["length"][i])
+        success = bool(d["success"][i])
+        row = None if success else ft.get(ep)
+        if not success and row is None:
+            raise SystemExit(f"{run} episode {ep} failed but is not in failure_types.csv; run 08 first")
+        tf, src = t_fail_for(row, T)
+        info.append({"run": run, "episode": ep, "T": T, "success": success,
+                     "category": "" if success else row["final_category"], "t_fail": tf, "t_fail_source": src})
+    return d, info
+
+
+# ----------------------------------------------------------------------------------------------- main
+def mean_std(xs: list[float]) -> tuple[float, float]:
+    xs = [x for x in xs if x is not None and not (isinstance(x, float) and math.isnan(x))]
+    if not xs:
+        return float("nan"), float("nan")
+    return float(np.mean(xs)), float(np.std(xs, ddof=1)) if len(xs) > 1 else 0.0
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--features", type=Path, required=True)
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--ckpt", type=Path, required=True)
+    ap.add_argument("--runs-root", type=Path, default=REPO / "outputs")
+    ap.add_argument("--inputs", default="main,wrist,state")
+    ap.add_argument("--methods", default="mlp,gru")
+    ap.add_argument("--seeds", type=int, default=5)
+    ap.add_argument("--epochs", type=int, default=40)
+    ap.add_argument("--batch", type=int, default=32)
+    ap.add_argument("--lr", type=float, default=1e-3)
+    a = ap.parse_args()
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")   # summary table has Chinese headers
+    inputs = a.inputs.split(",")
+    methods = a.methods.split(",")
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    a.out.mkdir(parents=True, exist_ok=True)
+    a.ckpt.mkdir(parents=True, exist_ok=True)
+
+    ev = load_npz(a.features / "evta0_spatial.npz")
+    X = make_inputs(ev, inputs)
+    sl = traj_slices(ev)
+    split = ev["split"].astype(str)
+    y = (~ev["success"].astype(bool)).astype(int)
+    tr_idx = [i for i in range(ev["n"]) if split[i] == "train"]
+    ev_idx = [i for i in range(ev["n"]) if split[i] == "eval"]
+    norm = Normalizer(np.concatenate([X[sl[i]] for i in tr_idx]))
+    xs_tr, ys_tr = [norm(X[sl[i]]) for i in tr_idx], [int(y[i]) for i in tr_idx]
+    xs_ev, ys_ev = [norm(X[sl[i]]) for i in ev_idx], [int(y[i]) for i in ev_idx]
+    print(f"eVTA0 train {len(tr_idx)} ({sum(ys_tr)} failures), eval {len(ev_idx)} ({sum(ys_ev)} failures); "
+          f"inputs {inputs} -> {X.shape[1]} dims", flush=True)
+
+    tests = []
+    for p in sorted(a.features.glob("smolvla_*.npz")):
+        d, info = load_test_run(p, a.runs_root)
+        Xt = make_inputs(d, inputs)
+        tests.append({"run": info[0]["run"], "xs": [norm(Xt[s]) for s in traj_slices(d)], "info": info})
+        print(f"test {info[0]['run']}: {len(info)} episodes, {sum(not i['success'] for i in info)} failures", flush=True)
+    if len(tests) > 1:   # all runs together (the runs share their 50 initial states, so these are not independent)
+        tests.append({"run": "all_runs", "xs": [x for t in tests for x in t["xs"]],
+                      "info": [i for t in tests for i in t["info"]]})
+
+    results = {"config": {**vars(a), "features": str(a.features), "out": str(a.out), "ckpt": str(a.ckpt),
+                          "runs_root": str(a.runs_root), "inputs": inputs, "device": str(device),
+                          "target_fpr_on_evta0_eval_successes": TARGET_FPR, "auroc_steps": AUROC_STEPS,
+                          "torch": torch.__version__},
+               "evta0": {"train": len(tr_idx), "train_failures": sum(ys_tr), "eval": len(ev_idx),
+                         "eval_failures": sum(ys_ev)},
+               "methods": {}}
+    step_cols = {}      # (run, episode) -> {col: curve}
+    heads_for_timing = {}
+
+    # time reference
+    def time_curves(lengths):
+        return [np.arange(L) / MAX_STEPS for L in lengths]
+    ev_curves = time_curves([len(x) for x in xs_ev])
+    tau = choose_tau(np.array([c.max() for c, l in zip(ev_curves, ys_ev) if l == 0]))
+    m = {"evta0_eval": evaluate(ev_curves, np.array(ys_ev), tau, boot=False), "runs": {}}
+    for t in tests:
+        c = time_curves([len(x) for x in t["xs"]])
+        lab = np.array([not i["success"] for i in t["info"]])
+        m["runs"][t["run"]] = [evaluate(c, lab, tau, np.array([i["t_fail"] for i in t["info"]]))]
+        for i, cc in zip(t["info"], c):
+            step_cols.setdefault((i["run"], i["episode"]), {})["time"] = cc
+    results["methods"]["time"] = m
+
+    for kind in methods:
+        m = {"seeds": [], "evta0_eval": [], "runs": {t["run"]: [] for t in tests}}
+        for seed in range(a.seeds):
+            t0 = time.time()
+            model, hist = train_one(kind, xs_tr, ys_tr, xs_ev, ys_ev, X.shape[1], seed, device, a.epochs, a.batch, a.lr)
+            ev_c = predict(model, xs_ev, device)
+            tau = choose_tau(np.array([c.max() for c, l in zip(ev_c, ys_ev) if l == 0]))
+            m["evta0_eval"].append(evaluate(ev_c, np.array(ys_ev), tau, boot=False))
+            m["seeds"].append({"seed": seed, "tau": tau, "train_s": round(time.time() - t0, 1),
+                               **{k: v for k, v in hist.items() if k != "history"}, "history": hist["history"]})
+            torch.save({"state_dict": model.state_dict(), "kind": kind, "inputs": inputs, "d_in": X.shape[1],
+                        "norm_mean": norm.mean, "norm_std": norm.std, "tau": tau, "seed": seed},
+                       a.ckpt / f"{kind}_seed{seed}.pt")
+            for t in tests:
+                c = predict(model, t["xs"], device)
+                lab = np.array([not i["success"] for i in t["info"]])
+                m["runs"][t["run"]].append(evaluate(c, lab, tau, np.array([i["t_fail"] for i in t["info"]])))
+                for i, cc in zip(t["info"], c):
+                    step_cols[(i["run"], i["episode"])][f"{kind}_s{seed}"] = cc
+            print(f"{kind} seed {seed}: best epoch {hist['best_epoch']}, eVTA0 eval AUROC {hist['best_eval_auroc']:.3f}, "
+                  f"tau {tau:.3f}; " + ", ".join(f"{r}: AUROC {v[-1]['auroc']:.3f} rec {v[-1]['recall']:.2f} "
+                                                  f"fpr {v[-1]['fpr']:.2f}" for r, v in m["runs"].items()), flush=True)
+            if seed == 0:
+                heads_for_timing[kind] = model
+        results["methods"][kind] = m
+
+    results["timing"] = time_per_step(heads_for_timing, norm, inputs, device) if heads_for_timing else {}
+    print("timing", results["timing"], flush=True)
+    write_outputs(a.out, results, tests, step_cols)
+
+
+# ----------------------------------------------------------------------------------------------- outputs
+METRICS = ["auroc", "accuracy", "precision", "recall", "fpr", "lead_median", "lead_frac_before_fail",
+           "t_warn_median_failures", "lead_to_end_median"]
+
+
+def write_outputs(out: Path, results: dict, tests: list[dict], step_cols: dict) -> None:
+    rows = []
+    for meth, m in results["methods"].items():
+        for run, evs in m["runs"].items():
+            row = {"method": meth, "run": run, "seeds": len(evs), "n": evs[0]["n"], "n_fail": evs[0]["n_fail"]}
+            for k in METRICS:
+                mu, sd = mean_std([e.get(k) for e in evs])
+                row[k], row[k + "_sd"] = round(mu, 4), round(sd, 4)
+            for t in AUROC_STEPS:
+                row[f"auroc@{t}"] = round(mean_std([e["auroc_at_step"][t] for e in evs])[0], 4)
+            row["auroc_ci95_seed0"] = "{:.3f}-{:.3f}".format(*evs[0]["auroc_ci95"])
+            rows.append(row)
+    with open(out / "metrics_by_run.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+
+    # per-episode table
+    ep_rows = []
+    for t in tests:
+        if t["run"] == "all_runs":
+            continue
+        for j, i in enumerate(t["info"]):
+            r = dict(i)
+            for meth, m in results["methods"].items():
+                for s, e in enumerate(m["runs"][t["run"]]):
+                    r[f"t_warn_{meth}" + (f"_s{s}" if meth != "time" else "")] = e["t_warn"][j]
+            ep_rows.append(r)
+    with open(out / "episodes.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(ep_rows[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(ep_rows)
+
+    with gzip.open(out / "step_scores.csv.gz", "wt", encoding="utf-8", newline="") as fh:
+        cols = sorted({c for v in step_cols.values() for c in v}, key=lambda c: (c != "time", c))
+        fh.write("run,episode,step," + ",".join(cols) + "\n")
+        for (run, ep), v in step_cols.items():
+            T = len(v["time"])
+            for s in range(T):
+                fh.write(f"{run},{ep},{s}," + ",".join(f"{v[c][s]:.4f}" for c in cols) + "\n")
+
+    slim = copy.deepcopy(results)
+    for m in slim["methods"].values():
+        for evs in m["runs"].values():
+            for e in evs:
+                e.pop("t_warn", None)
+        for e in (m["evta0_eval"] if isinstance(m["evta0_eval"], list) else [m["evta0_eval"]]):
+            e.pop("t_warn", None)
+    (out / "metrics.json").write_text(json.dumps(slim, indent=1, default=float) + "\n")
+
+    # summary.md
+    lines = ["| 方法 | 测试组 | AUROC | 准确率 | 精确率 | 召回率 | 误报率 | Δt 中位数（步） | Δt>0 比例 | 报警时刻中位数 | "
+             + " | ".join(f"AUROC@{t}" for t in AUROC_STEPS) + " |"]
+    lines.append("|" + "---|" * (lines[0].count("|") - 1))
+    f = lambda r, k: (f"{r[k]:.2f}" + (f"±{r[k + '_sd']:.2f}" if r["seeds"] > 1 else "")) if not math.isnan(r[k]) else "–"
+    for r in rows:
+        lines.append(f"| {r['method']} | {r['run']} ({r['n_fail']}/{r['n']} 失败) | {f(r, 'auroc')} | {f(r, 'accuracy')} "
+                     f"| {f(r, 'precision')} | {f(r, 'recall')} | {f(r, 'fpr')} | {f(r, 'lead_median')} "
+                     f"| {f(r, 'lead_frac_before_fail')} | {f(r, 't_warn_median_failures')} | "
+                     + " | ".join(f"{r[f'auroc@{t}']:.2f}" for t in AUROC_STEPS) + " |")
+    tm = results.get("timing", {})
+    lines.append("")
+    lines.append("每步推理时间（" + str(tm.get("device", "")) + "，中位数）：" + "，".join(
+        f"{k} {v:.2f} ms" for k, v in tm.items() if k.endswith("_ms")))
+    ev_lines = []
+    for meth, m in results["methods"].items():
+        e = m["evta0_eval"] if isinstance(m["evta0_eval"], list) else [m["evta0_eval"]]
+        ev_lines.append(f"{meth}: eVTA0 eval AUROC {mean_std([x['auroc'] for x in e])[0]:.3f}, "
+                        f"召回 {mean_std([x['recall'] for x in e])[0]:.2f}, 误报 {mean_std([x['fpr'] for x in e])[0]:.2f}")
+    lines += ["", "验证集（eVTA0 eval split）：" + "；".join(ev_lines)]
+    (out / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+    try:
+        plots(out, results, tests, step_cols)
+    except ImportError as e:
+        print("no plots:", e)
+
+
+def plots(out: Path, results: dict, tests: list[dict], step_cols: dict) -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    meths = list(results["methods"])
+    fig, axes = plt.subplots(1, len(tests), figsize=(4 * len(tests), 3.2), sharey=True, squeeze=False)
+    for ax, t in zip(axes[0], tests):
+        for meth in meths:
+            evs = results["methods"][meth]["runs"][t["run"]]
+            ax.plot(AUROC_STEPS, [np.mean([e["auroc_at_step"][s] for e in evs]) for s in AUROC_STEPS], marker="o",
+                    label=meth)
+        ax.axhline(0.5, color="grey", lw=0.8, ls=":")
+        ax.set_title(t["run"].replace("smolvla_batch_", ""), fontsize=9)
+        ax.set_xlabel("step t")
+    axes[0][0].set_ylabel("AUROC of max p up to t")
+    axes[0][-1].legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(out / "auroc_vs_step.png", dpi=130)
+    plt.close(fig)
+
+    singles = [t for t in tests if t["run"] != "all_runs"]
+    fig, axes = plt.subplots(1, len(singles), figsize=(4 * len(singles), 3.2), sharey=True, squeeze=False)
+    for ax, t in zip(axes[0], singles):
+        for k, meth in enumerate(meths):
+            col = "time" if meth == "time" else f"{meth}_s0"
+            for succ, ls in ((True, "--"), (False, "-")):
+                cs = [step_cols[(t["run"], i["episode"])][col] for i in t["info"] if i["success"] == succ]
+                if not cs:
+                    continue
+                T = max(len(c) for c in cs)
+                mean = [np.mean([c[s] for c in cs if len(c) > s]) for s in range(T)]
+                ax.plot(mean, ls=ls, color=f"C{k}", label=f"{meth} {'success' if succ else 'failure'}")
+        ax.set_title(t["run"].replace("smolvla_batch_", ""), fontsize=9)
+        ax.set_xlabel("step t")
+    axes[0][0].set_ylabel("mean p_t (seed 0)")
+    axes[0][-1].legend(fontsize=7)
+    fig.tight_layout()
+    fig.savefig(out / "risk_curves.png", dpi=130)
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(6, 3.5))
+    pooled = []
+    for meth in meths:
+        dts = []
+        for t in singles:
+            e = results["methods"][meth]["runs"][t["run"]][0]          # seed 0
+            tw = np.array(e["t_warn"])
+            tf = np.array([i["t_fail"] for i in t["info"]])
+            fail = np.array([not i["success"] for i in t["info"]])
+            det = fail & (tw >= 0)
+            dts.append(tf[det] - tw[det])
+        x = np.concatenate(dts)
+        pooled.append(x if len(x) else np.array([np.nan]))
+    ax.boxplot(pooled)
+    ax.set_xticks(range(1, len(meths) + 1), meths)
+    ax.axhline(0, color="grey", lw=0.8)
+    ax.set_ylabel("lead time t_fail - t_warn (steps)")
+    ax.set_title("detected failures, all runs pooled (seed 0)", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(out / "lead_time.png", dpi=130)
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    main()
