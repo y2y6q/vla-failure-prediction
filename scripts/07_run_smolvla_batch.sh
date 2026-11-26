@@ -3,16 +3,16 @@
 # episode, and summarize success / failure (team_plan: "再试跑 50 条看失败率").
 # Same settings as 02_run_smolvla_once.sh (official lerobot-eval, LIBERO's own success check, EGL rendering,
 # the checkpoint's own rename_map). Differences: --eval.n_episodes, and lerobot-eval is started through
-# 03a_eval_one_recording_per_episode.py, which only gives each episode its own recording folder
+# 07a_eval_one_recording_per_episode.py, which only gives each episode its own recording folder
 # (LeRobot 0.7.1 cannot record more than one batch into one folder; see the docstring there).
 #
-#   bash scripts/03_run_smolvla_batch.sh                      # 50 episodes, seed 1000
-#   N_EPISODES=10 SEED=2000 bash scripts/03_run_smolvla_batch.sh
+#   bash scripts/07_run_smolvla_batch.sh                      # 50 episodes, seed 1000
+#   N_EPISODES=10 SEED=2000 bash scripts/07_run_smolvla_batch.sh
 #
 # Episode k uses LIBERO initial state k (the suite has 50 per task) and seed SEED+k. Seed 1000 makes
 # episode 0 the same setup as the single run of 02_run_smolvla_once.sh.
 # On Rivanna, run it inside the GPU job, e.g. from a login node:
-#   setsid nohup srun --jobid=<id> --overlap bash scripts/03_run_smolvla_batch.sh > <log> 2>&1 < /dev/null &
+#   setsid nohup srun --jobid=<id> --overlap bash scripts/07_run_smolvla_batch.sh > <log> 2>&1 < /dev/null &
 set -euo pipefail
 PROJ="$(cd "$(dirname "$0")/.." && pwd)"
 ENV_NAME="${ENV_NAME:-lerobot}"
@@ -36,7 +36,7 @@ mkdir -p "$RUN"
   nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv || echo "nvidia-smi not available"
 } | tee "$RUN/run_meta.txt"
 
-python "$PROJ/scripts/03a_eval_one_recording_per_episode.py" \
+python "$PROJ/scripts/07a_eval_one_recording_per_episode.py" \
   --policy.path=lerobot/smolvla_libero \
   --env.type=libero \
   --env.task=libero_spatial \
@@ -49,8 +49,8 @@ python "$PROJ/scripts/03a_eval_one_recording_per_episode.py" \
   --output_dir="$RUN" \
   2>&1 | tee "$RUN/lerobot_eval.log"
 
-# COMPARE_RUN=outputs/smolvla_run_... (optional): an earlier single run with the same SEED; 03b then checks that
+# COMPARE_RUN=outputs/smolvla_run_... (optional): an earlier single run with the same SEED; 07b then checks that
 # episode 0 starts from the same frame.
-python "$PROJ/scripts/03b_summarize_batch.py" --run-dir "$RUN" ${COMPARE_RUN:+--compare-run "$COMPARE_RUN"} \
+python "$PROJ/scripts/07b_summarize_batch.py" --run-dir "$RUN" ${COMPARE_RUN:+--compare-run "$COMPARE_RUN"} \
   2>&1 | tee "$RUN/summarize.log"
 echo "[done] $RUN"

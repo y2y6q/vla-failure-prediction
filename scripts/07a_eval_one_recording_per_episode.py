@@ -17,7 +17,7 @@ initial state k (LiberoEnv.reset uses init_state_id, which starts at 0 and grows
 src/lerobot/sim/integrations/libero.py:209-211, 380-382; the vector env never auto-resets,
 src/lerobot/sim/local_vector_env.py).
 
-    python scripts/03a_eval_one_recording_per_episode.py <the same arguments as lerobot-eval>
+    python scripts/07a_eval_one_recording_per_episode.py <the same arguments as lerobot-eval>
 """
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ _episode_counter = {"next": 0}
 def _rollout_one_recording_per_episode(*args, **kwargs):
     env = kwargs["env"] if "env" in kwargs else args[0]
     if env.num_envs != 1:
-        raise SystemExit(f"03a supports --eval.batch_size=1 only; got {env.num_envs} envs per batch")
+        raise SystemExit(f"07a supports --eval.batch_size=1 only; got {env.num_envs} envs per batch")
 
     episode = _episode_counter["next"]
     task_dir = kwargs.get("recording_dir")

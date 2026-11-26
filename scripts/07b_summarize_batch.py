@@ -1,8 +1,8 @@
-"""Summarize a 03_run_smolvla_batch.sh run: per-episode table, failure rate, contact sheets, failure strips.
+"""Summarize a 07_run_smolvla_batch.sh run: per-episode table, failure rate, contact sheets, failure strips.
 
 Reads only what the run wrote:
   <run>/eval_info.json                               lerobot-eval's own result (per-episode success and seed)
-  <run>/recordings/<suite>_<id>/episodes.jsonl       one line per episode, written by 03a while running
+  <run>/recordings/<suite>_<id>/episodes.jsonl       one line per episode, written by 07a while running
   <run>/recordings/<suite>_<id>/episode_XXX/         that episode's LeRobotDataset (parquet + one mp4 per camera)
 Writes into <run>:
   batch_episodes.csv           one row per episode
@@ -15,8 +15,8 @@ Writes into <run>:
 Nothing here decides success: success is LIBERO's check as recorded by lerobot-eval. The script only
 cross-checks the three places that report it (eval_info.json, episodes.jsonl, the recorded next.success).
 
-    python scripts/03b_summarize_batch.py --run-dir outputs/smolvla_batch_YYYYmmdd_HHMMSS
-    python scripts/03b_summarize_batch.py --run-dir ... --compare-run outputs/smolvla_run_20261126_004915
+    python scripts/07b_summarize_batch.py --run-dir outputs/smolvla_batch_YYYYmmdd_HHMMSS
+    python scripts/07b_summarize_batch.py --run-dir ... --compare-run outputs/smolvla_run_20261126_004915
 """
 from __future__ import annotations
 
@@ -156,7 +156,7 @@ def main() -> None:
     # in episode order; it does not keep seeds there, so seeds come from episodes.jsonl.
     per_episode_info = {i: {"success": s} for i, s in enumerate(task["metrics"]["successes"])} if task else {}
 
-    # --- 03a's per-episode lines ---
+    # --- 07a's per-episode lines ---
     jsonl = task_dir / "episodes.jsonl"
     live = [json.loads(line) for line in jsonl.read_text().splitlines() if line.strip()] if jsonl.exists() else []
     check("episodes.jsonl exists", bool(live), str(jsonl))
