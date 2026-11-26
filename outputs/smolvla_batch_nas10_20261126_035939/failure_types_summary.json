@@ -1,0 +1,51 @@
+{
+  "run_dir": "outputs/smolvla_batch_nas10_20261126_035939",
+  "n_failures": 9,
+  "n_timeout": 9,
+  "auto_counts": {
+    "Missed Grasp": 5,
+    "Dropped Object": 0,
+    "Wrong Placement": 4,
+    "Other/Unclear": 0
+  },
+  "reviewer_counts": {
+    "Missed Grasp": 5,
+    "Dropped Object": 0,
+    "Wrong Placement": 4,
+    "Other/Unclear": 0
+  },
+  "n_reviewed": 9,
+  "n_agree": 9,
+  "disagreements": [],
+  "final_counts": {
+    "Missed Grasp": 5,
+    "Dropped Object": 0,
+    "Wrong Placement": 4,
+    "Other/Unclear": 0
+  },
+  "frame_sheets": {},
+  "subtypes_04": {
+    "grasp_failure/empty_close": 5,
+    "place_failure/released_at_goal": 4
+  },
+  "reference_from_successes": {
+    "success_close_z_median": 0.9362117052078247,
+    "goal_center_xy": [
+      0.05262419208884239,
+      0.15402193367481232
+    ],
+    "goal_radius": 0.12166167210869272,
+    "goal_z_max": 0.9920581865310669,
+    "workspace_lo": [
+      -0.3666061103343964,
+      -0.168714414909482,
+      0.7607475280761719
+    ],
+    "workspace_hi": [
+      0.24413161873817443,
+      0.4509231686592102,
+      1.343521738052368
+    ],
+    "n_success_used": 41
+  }
+}
