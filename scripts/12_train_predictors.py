@@ -480,13 +480,17 @@ def main() -> None:
     heads_for_timing = {}
 
     def score_tests(m: dict, curves_for, tau_evta0: float) -> None:
+        cv_store = {}
         for t in tests:
             c = curves_for(t)
             lab = np.array([not i["success"] for i in t["info"]])
             tf = np.array([i["t_fail"] for i in t["info"]])
             m["runs"][t["run"]].append(evaluate(c, lab, tau_evta0, tf))
-            m["runs_cv"][t["run"]].append(evaluate(c, lab, cv_taus(c, lab, [i["episode"] for i in t["info"]]), tf,
-                                                   boot=False))
+            if t["run"] == "all_runs":    # pool the alarms of the per-run CV thresholds; no new threshold
+                taus = np.concatenate([cv_store[s["run"]] for s in tests if s["run"] != "all_runs"])
+            else:
+                taus = cv_store[t["run"]] = cv_taus(c, lab, [i["episode"] for i in t["info"]])
+            m["runs_cv"][t["run"]].append(evaluate(c, lab, taus, tf, boot=False))
             if t["run"] != "all_runs":
                 for i, cc in zip(t["info"], c):
                     step_cols.setdefault((i["run"], i["episode"]), {})[m["_col"]] = cc

@@ -87,12 +87,14 @@ def load_pair(sig_run: Path, ref_run: Path) -> tuple[list[dict], dict]:
     return eps, {"run": sig_run.name, "ref_run": ref_run.name, "n_episodes": len(eps)}
 
 
-def score(eps: list[dict], sig: str) -> dict:
-    """12's evaluate() with 12's 2-fold CV thresholds (episode parity) inside the run."""
+def score(eps: list[dict], sig: str, taus: np.ndarray | None = None) -> tuple[dict, np.ndarray]:
+    """12's evaluate() with 12's 2-fold CV thresholds (episode parity) inside the run; for the pooled rows pass the
+    per-run thresholds (concatenated) instead, so pooling does not choose a new threshold."""
     curves = [e["curves"][sig] for e in eps]
     labels = np.array([not e["success"] for e in eps])
-    taus = p12.cv_taus(curves, labels, [e["episode"] for e in eps])
-    return p12.evaluate(curves, labels, taus, np.array([e["t_fail"] for e in eps]))
+    if taus is None:
+        taus = p12.cv_taus(curves, labels, [e["episode"] for e in eps])
+    return p12.evaluate(curves, labels, taus, np.array([e["t_fail"] for e in eps])), taus
 
 
 def main() -> None:
@@ -109,12 +111,15 @@ def main() -> None:
         eps, meta = load_pair(Path(s), Path(r))
         runs.append((meta, eps))
     results, rows, ep_rows = {"runs": []}, [], []
+    tau_store = {}                       # (run, signal) -> per-episode CV thresholds
     for meta, eps in runs + ([({"run": "all_runs"}, [e for _, es in runs for e in es])] if len(runs) > 1 else []):
         res = {"meta": meta, "K": eps[0]["K"], "n_exec": sorted({e["n_exec"] for e in eps}),
                "extra_s_per_query_mean": float(np.mean([e["extra_s"] / e["n_queries"] for e in eps])),
                "queries_per_episode_mean": float(np.mean([e["n_queries"] for e in eps])), "signals": {}}
         for sig in SIGNALS:
-            res["signals"][sig] = score(eps, sig)
+            pooled = (np.concatenate([tau_store[(m["run"], sig)] for m, _ in runs]) if meta["run"] == "all_runs"
+                      else None)
+            res["signals"][sig], tau_store[(meta["run"], sig)] = score(eps, sig, pooled)
             r = res["signals"][sig]
             rows.append({"signal": sig, "run": meta["run"], "n": r["n"], "n_fail": r["n_fail"],
                          **{k: (round(r[k], 4) if isinstance(r.get(k), float) else r.get(k, ""))
