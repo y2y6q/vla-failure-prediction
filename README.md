@@ -118,8 +118,12 @@ bash scripts/02_run_smolvla_once.sh
 | 7 失败类型分类（eVTA0 17 条失败） | ✅ 规则分类 + 逐条看图核对 | `scripts/04_failure_taxonomy.py`, `outputs/failure_types/*`, `data/labels/failure_types_manual.csv` |
 | 7b 饼干盒任务 19 条失败：四类 + Timeout | ✅ 规则判定 + 逐条看图复核，并生成论文表格 | `scripts/06_failure_categories.py`, `outputs/failure_categories_cookie_box/*`, `data/labels/cookie_box_failure_review.csv` |
 | 8 SmolVLA 批量 50 条（检查点默认：每 50 步查询一次模型） | ✅ 25/50 成功（50%，95% CI 36.6–63.4%），失败全部是 280 步超时；07b 的 11 项检查全部通过 | `scripts/07_run_smolvla_batch.sh`, `scripts/07a_eval_one_recording_per_episode.py`, `scripts/07b_summarize_batch.py`, `outputs/smolvla_batch_20261126_034050/`, `reports/batch50_udc-an28-18.log` |
-| 9 SmolVLA 运行的失败分类 | ✅ 状态规则 + 看图（Claude 初看，**待第二人复核**）：基线 25 条 = 没抓到碗 12 / 放错位置 13；B 组 9 条 = 5 / 4；没有掉落 | `scripts/08_smolvla_failure_types.py`, `data/labels/smolvla_batch_*_review.csv`, `outputs/smolvla_batch_*/failure_types*` |
-| 10 实验 2 无扰动：A 每 5 步 / B 每 10 步 / C 每 20 步 | B ✅ 41/50；A、C ⏳ 正在 Rivanna 上跑；D 组和扰动条件未开始 | `scripts/09_compare_batches.py`, `outputs/smolvla_batch_nas10_20261126_035939/` |
+| 9 SmolVLA 运行的失败分类 | ✅ 状态规则 + 看图（Claude 初看，**待第二人复核**）：四组共 53 条失败 = 没抓到碗 28 / 放错位置 25；没有掉落；规则与看图一致 48/53，5 条不一致已用加密帧裁定 | `scripts/08_smolvla_failure_types.py`, `data/labels/smolvla_batch_*_review.csv`, `outputs/smolvla_batch_*/failure_types*` |
+| 10 实验 2 无扰动：A 每 5 步 / B 每 10 步 / C 每 20 步 | ✅ A 43/50、B 41/50、C 38/50，三组都比检查点默认（25/50）好，配对 McNemar p ≤ 0.0023；D 组和扰动条件未开始 | `scripts/09_compare_batches.py`, `outputs/exp2_no_disturbance/`, `outputs/smolvla_batch_nas{5,10,20}_*/`, `reports/batch_nas_10_5_20_udc-an28-18.log` |
+| 11 图像方向核对（实验 1 之前） | ✅ SmolVLA 录像按 RGB、不翻转，与 eVTA0 第一帧最接近（中位差 4.2 / 5.5，次优方案 14.6 / 18.5，满分 255） | `scripts/10_check_image_domain.py`, `outputs/image_domain_check/` |
+| 12 下载 LIBERO-Spatial 全部 10 个任务（实验 1 训练数据） | ✅ Rivanna `/scratch`，23.7 GB，10 个文件 SHA256 全部一致 | `scripts/download_evta0.sh spatial`, `reports/evta0_spatial_download_udc-an28-18.log` |
+| 13 免训练信号（每次查询多采样 8 条动作，看分散程度） | ⏳ 2 条冒烟测试通过（结果和步数与基线逐条相同）；三组 50 条正在 3090 上跑 | `scripts/07a_eval_one_recording_per_episode.py`, `reports/signal_smoke_udc-an28-18.log` |
+| 14 实验 1：CNN 特征 + MLP / GRU 预测器 | ⏳ 特征提取冒烟测试通过，全量正在 3090 上跑；训练脚本只在本地用假数据跑通过，**还没有真实结果**。A40 作业已排队（等待中） | `scripts/11_extract_features.py`, `scripts/12_train_predictors.py`, `reports/features_smoke_udc-an28-18.log` |
 
 ## 目录
 
@@ -144,7 +148,10 @@ vla_failure_prediction/
 │   ├── 07a_eval_one_recording_per_episode.py  # lerobot-eval 包装：每条录进自己的文件夹，数模型调用次数
 │   ├── 07b_summarize_batch.py   # 批量结果汇总、11 项检查、首末帧总览图、每条失败的 6 帧图
 │   ├── 08_smolvla_failure_types.py  # SmolVLA 录像的失败四分类（复用 04 的规则）+ 与看图标注对比 + 加密帧图
-│   └── 09_compare_batches.py    # 几组批量结果配对比较（实验 2 表格）
+│   ├── 09_compare_batches.py    # 几组批量结果配对比较（实验 2 表格）
+│   ├── 10_check_image_domain.py # SmolVLA 录像和 eVTA0 图像的方向、通道顺序核对
+│   ├── 11_extract_features.py   # 实验 1：冻结 ResNet-18 逐步提取特征（eVTA0 + SmolVLA 录像）
+│   └── 12_train_predictors.py   # 实验 1：训练 MLP / GRU 失败预测器并在 SmolVLA 上评估
 ├── data/
 │   ├── evta0_meta/              # README、标签 CSV、augmentation_report.json（共约 2 MB）
 │   ├── labels/                  # 人工/看图标注的失败类型 CSV
@@ -153,7 +160,8 @@ vla_failure_prediction/
 │   ├── evta0/                   # 统计 CSV、inspection.json、成功/失败示例 PNG + GIF
 │   ├── smolvla_run_<时间>/       # 02 的单次运行
 │   ├── smolvla_batch_[nasN_]<时间>/  # 07 的批量运行：汇总、检查、图、08 的失败分类（录像 recordings/ 不进 git）
-│   └── exp2_no_disturbance/     # 09 生成的实验 2 对比表
+│   ├── exp2_no_disturbance/     # 09 生成的实验 2 对比表
+│   └── image_domain_check/      # 10 的结果（check.json、compare.jpg）
 └── reports/                     # 环境报告、版本记录、运行日志
 ```
 
@@ -312,19 +320,67 @@ python scripts/09_compare_batches.py --ref outputs/smolvla_batch_20261126_034050
 | 组 | 失败数 | 没抓到碗 | 掉落 | 放错位置 | 其他 | 状态规则与看图一致 |
 |---|---:|---:|---:|---:|---:|---|
 | 基线（每 50 步） | 25 | 12 | 0 | 13 | 0 | 23/25 |
+| A 组（每 5 步） | 7 | 5 | 0 | 2 | 0 | 6/7 |
 | B 组（每 10 步） | 9 | 5 | 0 | 4 | 0 | 9/9 |
+| C 组（每 20 步） | 12 | 6 | 0 | 6 | 0 | 10/12 |
+| 合计 | 53 | 28 | 0 | 25 | 0 | 48/53 |
 
-- **两条不一致**（`failure_types_frames/` 里有加密的帧图）：
-  - 第 39 条：规则判"掉落"。加密帧显示，手指夹住的是**盘子边**（指宽 1.6–1.9 cm），把盘子抬起约 8 cm 后盘子滑落，碗从来没有在两指之间。所以最终是 Missed Grasp。这正是"只看状态分不出夹的是什么"的例子。
-  - 第 44 条：看图初判 Other/Unclear，因为超时时碗被夹在空中。加密帧显示，第 111 步时碗在盘子边上，夹爪指令变成 −1，接下来 10 步指宽从 0.8 cm 张到 7.2 cm，碗被放下；之后模型又把碗夹起来。按组里的定义，这算 Wrong Placement。
-- 另外抽查了两条一致的（第 4、11 条）。这两条的 `final_holding` 为真，原因分别是最后手指捏住了盘沿、最后夹爪正在合拢，不影响分类。
-- **放错位置**的 17 条（两组合计），碗都是被搬到盘子上方、在第 94–119 步松开，结果碗搭在盘沿上或落在盘子旁边。**没抓到碗**的 17 条，第一次合拢都在第 47–52 步，手指在第 61–75 步合到底时中间是空的，之后大多在盘子上方徘徊到超时。
+- **五条不一致**（`failure_types_frames/` 里有加密的帧图）：
+  - 基线第 39 条：规则判"掉落"。加密帧显示，手指夹住的是**盘子边**（指宽 1.6–1.9 cm），把盘子抬起约 8 cm 后盘子滑落，碗从来没有在两指之间。所以最终是 Missed Grasp。这正是"只看状态分不出夹的是什么"的例子。
+  - 基线第 44 条：看图初判 Other/Unclear，因为超时时碗被夹在空中。加密帧显示，第 111 步时碗在盘子边上，夹爪指令变成 −1，接下来 10 步指宽从 0.8 cm 张到 7.2 cm，碗被放下；之后模型又把碗夹起来。按组里的定义，这算 Wrong Placement。
+  - A 组第 29 条、C 组第 29 条：看图初判 Other/Unclear（6 帧里看不出夹爪开没开）。加密帧显示，碗被捏着边放到盘子右沿上，夹爪分别在第 144 步、第 103 步张开（指宽张到 7.7 cm / 7.9 cm），碗一直搭在盘沿上直到超时。最终都是 Wrong Placement，与规则一致。
+  - C 组第 33 条：规则判"掉落"。加密帧显示，第 160–194 步手指捏住的是**盘子边**，把盘子抬起、倾斜，第 194 步张开后盘子落回原处；碗从没在两指之间。和基线第 39 条同一种情况，最终是 Missed Grasp。
+- 另外抽查了两条一致的（基线第 4、11 条）。这两条的 `final_holding` 为真，原因分别是最后手指捏住了盘沿、最后夹爪正在合拢，不影响分类。
+- **放错位置**的 25 条（四组合计），碗都是被搬到盘子上方后松开：24 条在第 93–119 步松开，A 组第 29 条在第 144 步。结果碗搭在盘沿上或落在盘子旁边。**没抓到碗**的 28 条，第一次合拢都在第 46–53 步，手指在第 60–75 步合到底时中间是空的，之后大多在盘子上方徘徊到超时；其中好几条（如 C 组第 2、33、43、46 条）中途捏起过盘子边。
+- **有 6 个场景四组全都失败**，而且每组的失败类型都一样：第 2、4、33、46、47 个场景都是没抓到碗，第 29 个场景都是放错位置。重新查询得再勤也救不回这几个场景。四组合计有 28 个场景至少失败过一次。
 
 ### 实验 2（无扰动）：每隔几步重新查询一次模型
 
 team_plan 的设计是 A 每 5 步、B 每 10 步、C 每 20 步、D 由风险决定，每组 30 次。这里每组跑了 **50 次**，这样每组都用同样的 50 个初始场景（第 0–49 个），可以逐个场景配对比较。D 组要等实验 1 的预测器，还没做；"碗移动 3 cm"的扰动条件也还没做。
 
-结果见 `outputs/exp2_no_disturbance/comparison.md`（09 生成），A、C 两组跑完后补进下表。
+结果（`outputs/exp2_no_disturbance/comparison.md`，09 生成；日志 `reports/batch_nas_10_5_20_udc-an28-18.log`）：
+
+| 每多少步重新查询 SmolVLA (n_action_steps) | 成功 | 成功率 (95% CI) | 平均步数（全部 / 成功） | 每条平均秒数 | 每条平均 VLA 调用 | 与参考配对 b / c, p | 没抓到碗 | 掉落 | 放错位置 | 其他 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 5（A 组） | 43/50 | 86.0% (73.8-93.0) | 122.1 / 96.4 | 19.2 | 24.76 | 1 / 19, p=4e-05 | 5 | 0 | 2 | 0 |
+| 10（B 组） | 41/50 | 82.0% (69.2-90.2) | 128.7 / 95.5 | 16.6 | 13.26 | 2 / 18, p=0.0004 | 5 | 0 | 4 | 0 |
+| 20（C 组） | 38/50 | 76.0% (62.6-85.7) | 140.0 / 95.7 | 17.9 | 7.26 | 2 / 15, p=0.0023 | 6 | 0 | 6 | 0 |
+| 50（检查点默认，参考） | 25/50 | 50.0% (36.6-63.4) | 193.6 / 107.2 | 19.2 | 4.18* | 参考 | 12 | 0 | 13 | 0 |
+
+b = 参考成功、这一组失败的场景数；c = 参考失败、这一组成功的场景数；p = 精确 McNemar 检验（双侧）。* = 这组跑的时候 07a 还没有计数，按 ceil(步数 / n_action_steps) 算。A、B、C 组的调用次数是 07a 数出来的，并且 07b 逐条核对过等于 ceil(步数 / n_action_steps)。
+
+- **三组都明显好于检查点默认设置**（p 从 4e-05 到 0.0023），而且是单调的：查询越勤，成功率越高（86% → 82% → 76% → 50%），模型调用也越多（24.8 → 13.3 → 7.3 → 4.2 次）。这和 SmolVLA 论文表 13 的趋势一致。
+- **A、B、C 三组之间的差别不显著**（同样的逐场景配对检验，按 batch_episodes.csv 手算）：A 对 C 是 5 / 0，p = 0.062；A 对 B 是 2 / 0，p = 0.5；B 对 C 是 5 / 2，p = 0.45。每组 50 个场景，不足以区分 76% 和 86%。
+- 成功的 episode 在各组里都只要 93–96 步（中位数）。差别几乎全部来自失败的 episode 少了，而失败的仍然全部跑满 280 步超时。
+- "每条平均秒数"不能拿来比速度：A、B、C 三组是在同一块 3090 上**同时**跑的，互相抢 GPU 和 CPU。
+- 失败类型：四组都只有"没抓到碗"和"放错位置"两类。重新查询主要救回的是"放错位置"（13 → 2–6），"没抓到碗"只从 12 降到 5–6。四组都失败的 6 个场景见上一节。
+
+## 第 11–14 步：实验 1（失败预测）——进行中
+
+2026-11-26 起，失败预测器（只训练预测器，SmolVLA 本身仍然冻结）由用户和 Claude 承担全部分工。先用 Rivanna 上已有的 RTX 3090 作业，同时用课程账户排队了一个 A40 作业（`sbatch -A cs6501-cbx8wm-bas -p gpu --gres=gpu:a40:1`，目前在等待）。
+
+### 图像方向核对（`10_check_image_domain.py`，已完成）
+
+预测器用 eVTA0 的图像训练（HDF5，float32，256×256），在我们的 SmolVLA 录像上测试（LeRobot mp4，360×360）。为了不靠猜，10 把 SmolVLA 50 条的第一帧缩到 256×256，按 8 种方式（原样 / 旋转 180° / 左右翻 / 上下翻，各分 RGB 和 BGR）和盘子旁任务 eVTA0 50 条的第一帧逐一比，取每帧最接近的一条。
+
+| 相机 | 最接近的方式 | 中位差（0–255） | 最大差 | 次优方式 | 次优中位差 | 平均颜色 SmolVLA / eVTA0 |
+|---|---|---|---|---|---|---|
+| 主相机 | 原样 RGB | 4.2 | 6.3 | 原样 BGR | 14.6 | (126.6, 118.1, 109.0) / (128.3, 119.9, 111.0) |
+| 腕部相机 | 原样 RGB | 5.5 | 7.9 | 原样 BGR | 18.5 | (137.5, 126.8, 116.6) / (139.5, 129.0, 118.4) |
+
+结论：OpenCV 解出的 SmolVLA 帧转成 RGB 后，不用旋转或翻转，就和 eVTA0 一致。旋转和翻转的方案差 40–80。图见 `outputs/image_domain_check/compare.jpg`。
+
+### 训练数据（已下载）
+
+`bash scripts/download_evta0.sh spatial` 把 LIBERO-Spatial 全部 10 个任务下载到 Rivanna 的 `/scratch/sdr3dd/evta0/libero_spatial/`（23.7 GB，不进 git）。10 个文件的 SHA256 都和 Hugging Face 上的一致，日志见 `reports/evta0_spatial_download_udc-an28-18.log`。按 `libero_trajectory_split.csv`，训练集 400 条（257 成功 / 143 失败），验证集 100 条（65 / 35）。
+
+### 方法（脚本已写好，结果待出）
+
+- **特征**（`11_extract_features.py`）：每一步的主相机和腕部相机图像，各过一遍冻结的 ImageNet ResNet-18（去掉分类层），得到 512 维向量，再加上 8 维机器人状态。eVTA0 和 SmolVLA 录像用完全相同的预处理。特征存在 `/scratch`，不进 git。冒烟测试（6 条 eVTA0 + C 组 50 条录像）通过，见 `reports/features_smoke_udc-an28-18.log`。
+- **预测器**（`12_train_predictors.py`）：MLP（只看当前一帧）和 GRU（看到当前为止的整段），在 eVTA0 训练集上训练，每种 5 个随机种子。按 eVTA0 验证集的 AUROC 选 epoch，报警阈值也在 eVTA0 验证集上选：成功轨迹里报警的不超过 10%。SmolVLA 的录像**完全不参与训练、选模型和选阈值**，只用来测试。
+- **对照**：按已走步数报警（p_t = t / 280）。两个数据集里失败都跑到步数上限，成功的早早结束，所以"还没结束"本身就能在后期预测失败。学出来的预测器只有比它报得早，才有用。
+- **免训练信号**：SmolVLA 每次预测动作时，从同一观测再多采 8 条动作（换新的噪声），记录它们的分散程度。实际执行的仍是原来那条，随机数状态采样前保存、采样后恢复，所以每条 episode 应该和不开信号时完全一样。2 条冒烟测试的成功与否和步数都与基线逐条相同（`reports/signal_smoke_udc-an28-18.log`）。
+- **指标**（team_plan 第 5 节）：AUROC（按整条，以及在第 20–280 步各时刻）、阈值下的准确率 / 精确率 / 召回率 / 误报率、预警提前量 Δt = t_fail − t_warn（t_fail 来自 08：没抓到碗取手指合空的时刻，放错位置取松开的时刻）、每步推理时间（同一块 GPU，含图像预处理）。
 
 ## 附：“饼干盒旁的黑碗”任务的标签核对与对比图
 
