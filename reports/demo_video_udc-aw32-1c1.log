@@ -1,0 +1,28 @@
+srun: job 23539924 queued and waiting for resources
+srun: job 23539924 has been allocated resources
+host=udc-aw32-1c1 date=2026-11-27T07:29:39-05:00 job=23539924 account=cs6501-cbx8wm-bas commit=e0f09e6
+6b238429dacedbfbc0fa3e4feee73282f1765ec98e4596ef192db7471b19201f  scripts/21_demo_video.py
+Python 3.12.16
+selection: {"S": {"run": "smolvla_batch_riskShadow_20261127_032837", "episode": 0, "success": true, "n_steps": 93}} P success 31 P failure 9 X meets 1-3 [15, 17, 27, 37, 40] X meets all [15, 17, 27, 37, 40] -> X 15
+inputs loaded in 4 s
+scenes: [('title', 90, 3.0), ('setup', 240, 8.0), ('idea', 300, 10.0), ('predict', 311, 10.4), ('push', 330, 11.0), ('results', 450, 15.0), ('end', 120, 4.0)] total 1841 frames 61.4 s
+ffmpeg: /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/bin/ffmpeg | ffmpeg version 5.1 Copyright (c) 2000-2022 the FFmpeg developers
+  scene title: 90 frames, 5 s
+  scene setup: 240 frames, 8 s
+  scene idea: 300 frames, 11 s
+  scene predict: 311 frames, 15 s
+  scene push: 330 frames, 19 s
+  scene results: 450 frames, 23 s
+  scene end: 120 frames, 24 s
+wrote outputs/demo_video/demo_video.mp4 (2.9 MB) {"host": "udc-aw32-1c1", "frames": 1841, "seconds": 61.37, "fps": 30, "size": [1280, 720], "ffmpeg": "ffmpeg version 5.1 Copyright (c) 2000-2022 the FFmpeg developers", "scenes": [["title", 90], ["setup", 240], ["idea", 300], ["predict", 311], ["push", 330], ["results", 450], ["end", 120]], "selection": {"S": 0, "P_success": 31, "P_failure": 9, "X": 15}, "elapsed_s": 24}
+codec_name=h264
+profile=High
+width=1280
+height=720
+pix_fmt=yuv420p
+r_frame_rate=30/1
+nb_frames=1841
+duration=61.367000
+size=2904577
+full decode ok
+done 2026-11-27T07:30:05-05:00

@@ -1,0 +1,48 @@
+{
+ "host": "udc-aw32-1c1",
+ "frames": 1841,
+ "seconds": 61.37,
+ "fps": 30,
+ "size": [
+  1280,
+  720
+ ],
+ "ffmpeg": "ffmpeg version 5.1 Copyright (c) 2000-2022 the FFmpeg developers",
+ "scenes": [
+  [
+   "title",
+   90
+  ],
+  [
+   "setup",
+   240
+  ],
+  [
+   "idea",
+   300
+  ],
+  [
+   "predict",
+   311
+  ],
+  [
+   "push",
+   330
+  ],
+  [
+   "results",
+   450
+  ],
+  [
+   "end",
+   120
+  ]
+ ],
+ "selection": {
+  "S": 0,
+  "P_success": 31,
+  "P_failure": 9,
+  "X": 15
+ },
+ "elapsed_s": 24
+}

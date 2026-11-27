@@ -130,6 +130,7 @@ bash scripts/02_run_smolvla_once.sh
 | 18 实验 2 加种子：seed 2000、3000 各五组 | ✅ A40 上十组，07b 检查全部通过。三个种子合计（/150）：默认 67、A 115、B 116、C 111、D 111。A–D 都显著好于默认（+29 到 +33 个百分点），A–D 之间不显著；D 每条调用 17.0 次，B 14.1 次。第 4、33、46、47 个场景 15 次全失败。新种子的失败类型只用 08 自动分类。15 check：实验 1 的预测器在这些运行上整条 AUROC 0.85–0.99，前 80 步平均 0.53–0.87（中位 0.66） | `scripts/16_compare_groups.py`, `outputs/exp2_multiseed/`, `outputs/smolvla_batch_*_s{2000,3000}_*/`, `reports/plan1127_s{2000,3000}_*_udc-ba06-35.log` |
 | 19 实验 2 扰动条件：碗移动 3 cm（11-27 计划第 4 项） | ✅ A40 上五组各 50 条（seed 1000）。成功：默认 20、A 34、B 32、C 31、D 34（无扰动时 24 / 40 / 42 / 38 / 42）。五组合计 186 → 151，b / c = 49 / 14（−14 个百分点，按场景 bootstrap −22 到 −7）；单组只有 B 的下降在 Holm 后显著（10 / 0）。有扰动时 A、D 显著好于默认，A–D 之间不显著。D 挪碗后每条提前查询 11.9 次，但没换来更多成功；风险没有专门对挪碗起反应。18 的检查：每组 47–48 条触发、都是 3.0 cm，不合格的条目在第 2、4、33、43、46、47 个场景，已列出未删。另发现：配对的两条除最前几条外从第 1 步就不同，因为策略噪声整个运行共用一串随机数 | `scripts/07a_eval_one_recording_per_episode.py`, `scripts/18_disturb_check.py`, `scripts/20_disturb_compare.py`, `outputs/exp2_disturb/`, `outputs/smolvla_batch_*disturb*/`, `reports/plan1127_step4_chain_udc-ba06-35.*`, `reports/plan1127_d3_*` |
 | 20 实验 1 的 eVTA0-4B 基线（11-27 计划第 5 项） | ✅ 公开的 eVTA0 奖励模型（Qwen3-VL-4B + LoRA，不训练）在实验 1 同样 200 条上打分（每 4 步一次）。按事先定的指标基本随机：整条 AUROC 0.59（0.49–0.68），召回 0.19、误报 0.10，报警几乎都在开头（MLP 0.98 / 召回 0.90）。原因：它的成功概率开头对所有 episode 都是 0.17，之后随进展上升；只看第 t 步时第 40 步后才有区分度，且每一步都不比 MLP 好。每步 215 ms，MLP 约 3 ms | `scripts/setup_evta0_env.sh`, `scripts/19_evta0_baseline.py`, `outputs/exp1_evta0/`, `reports/setup_evta0_*`, `reports/evta0_*_udc-ba06-35.log`, `reports/pip_freeze_evta0_*.txt` |
+| 21 课程演示视频 | ✅ `21_demo_video.py` 在 Rivanna CPU 节点上生成（课程账户，作业 23539924，24 秒）：61.4 秒，1280×720，H.264，30 fps，1841 帧，无声，只用字幕。画面全是运行时的录像，风险曲线和查询时刻来自同一次运行的 `risk.jsonl.gz`，episode 按 `docs/demo_video_plan.md` 里事先写好的规则挑。画面上的数字逐条和本 README 核对过（`numbers_check.md`）。用户看过第一版，决定不改。已下载到本地，SHA-256 一致，本地也解出全部 1841 帧。mp4 不进 git，由用户在 Canvas 提交 | `scripts/21_demo_video.py`, `docs/demo_video_plan.md`, `outputs/demo_video/`（mp4 不进 git）, `reports/demo_video_udc-aw32-1c1.*` |
 
 ## 目录
 
@@ -166,6 +167,7 @@ vla_failure_prediction/
 │   ├── 18_disturb_check.py      # 实验 2 扰动条件：核对每条的碗移动是否按设计发生
 │   ├── 19_evta0_baseline.py     # 实验 1：eVTA0-4B 奖励模型基线，打分（score，GPU）和评估（eval）
 │   ├── 20_disturb_compare.py    # 实验 2 扰动条件：每组有扰动对同组无扰动的比较
+│   ├── 21_demo_video.py         # 课程演示视频：按事先写好的规则挑 episode，用录像和在线风险记录拼成 mp4，核对画面上的数字
 │   └── setup_evta0_env.sh       # eVTA0 基线的单独 conda 环境（版本按官方固定）
 ├── data/
 │   ├── evta0_meta/              # README、标签 CSV、augmentation_report.json（共约 2 MB）
@@ -184,6 +186,7 @@ vla_failure_prediction/
 │   ├── exp2_multiseed/          # 第 18 步：三个种子合计的 16 结果
 │   ├── exp2_disturb/            # 第 19 步：有扰动五组的 16 结果，20 的有扰动对无扰动
 │   ├── exp1_evta0/              # 第 20 步：eVTA0-4B 的分数（scores/）、19 eval / describe、14 的结果
+│   ├── demo_video/              # 第 21 步：挑选结果、数字核对表、检查帧和总览图（demo_video.mp4 不进 git）
 │   └── label_review/            # 17 的复核网页（img/ 不进 git）和 key.csv
 └── reports/                     # 环境报告、版本记录、运行日志
 ```
@@ -872,6 +875,40 @@ python scripts/19_evta0_baseline.py describe --scores outputs/exp1_evta0/scores 
 - 到第 40 步以后 eVTA0 才有区分度。每一步都不比 MLP 好；和 GRU 比，第 40 步略高（0.65 对 0.63），其余各步更低。第 80 步时成功的 episode 大多已经在搬碗（成功的中位步数 94），这时的区分接近"认出进展"。
 - 最后一个打分步（结果已经发生）AUROC 0.97，成功 0.66、失败 0.26。所以模型本身接得没错，它擅长认出结果，不擅长提前预测。
 - 换一种用法（比如只看第 t 步、或看分数下降）可能更好，但那要看着这批结果再定规则，不算公平的基线，这里不做。
+
+## 第 21 步：课程演示视频（`21_demo_video.py`）
+
+课程要求、分镜、挑 episode 的规则和做完后的检查都在 `docs/demo_video_plan.md`，在生成之前写定。
+
+```bash
+# Rivanna 上，课程账户的 CPU 节点（不用 GPU）。这次实际用的命令在 reports/demo_video_udc-aw32-1c1.sh（路径是这次的工作区）
+srun -A cs6501-cbx8wm-bas -p interactive -n 1 -c 4 --mem=16G -t 01:00:00 bash reports/demo_video_udc-aw32-1c1.sh
+# 只重算挑选结果，不画视频（不需要录像）
+python scripts/21_demo_video.py --select-only
+```
+
+- **素材只用真实记录。**
+  - 机器人画面：LeRobot 运行时录的 mp4，只做缩放、拼接和加字幕。
+  - 风险曲线、每次 VLA 查询和风险规则提前的查询：同一次运行的 `risk.jsonl.gz`（07a 在线算出、记下的）。
+  - 挪碗的时刻：`disturb_check.json`（18）。成败：`batch_episodes.csv`（LIBERO 自己的判定）。
+  - 脚本里断言：录像帧数、风险行数、查询次数、提前查询次数、成败都和记录一致；D 组运行用的阈值和 `risk_config_online.json` 一致。
+- **分段**（30 fps，共 61.4 秒）：标题 3 秒（标题、三人名字、课程）；环境 8 秒；关键想法 10 秒；风险预测 10.4 秒；扰动 11 秒；结果 15 秒；结尾 4 秒。
+- **按规则挑出的 episode**（`outputs/demo_video/selection.json`，列出了每个候选）：
+  - 环境：A40 默认组只记风险的那次（`smolvla_batch_riskShadow_20261127_032837`）第 0 条，成功，93 步。
+  - 风险预测：同一次运行里，和本类第 0–85 步风险中位曲线最接近的成功（第 31 条，96 步）和失败（第 9 条，280 步超时）。第 0 条不参加。
+  - 扰动：五条都满足的场景是第 15、17、27、37、40 个，取第 15 个。两次运行都在第 28 步（从 0 数）挪碗；默认组失败，D 组在第 30、35 步因风险提前查询，成功。
+    画面上写明这是按规则挑的一个例子，并给出 50 个场景上的总数（默认 20、D 34、每 5 步 34），小字注明两次运行的策略采样噪声不同（见第 19 步）。
+- **数字**：都由脚本从已提交的结果文件读出，和本 README 第 14、18、19 步的表一致，每个数和来源列在 `outputs/demo_video/numbers_check.md`。
+  每步耗时写的是这几次在线运行记下的中位数 4 ms（A40），同时写离线测的 3 ms（3090）。
+- **检查**：
+  - ffprobe：H.264 High、yuv420p、1280×720、30 fps、1841 帧、2.9 MB，从头到尾能解码（`reports/demo_video_udc-aw32-1c1.log`）。
+  - 生成时的工作区是 main e0f09e6 加上这个脚本（当时还没提交；SHA-256 `6b238429…` 和这次提交的一致）。
+  - 下载到本地后 mp4 的 SHA-256 一致（`68338b91…`），本地 OpenCV 也解出全部 1841 帧。
+  - 看图检查用的帧在 `check_frames/`（脚本直接画的）、`from_mp4/`（从 mp4 里抽的）和 `storyboard.jpg`。
+  - 用户在浏览器里看过整段，决定不改。没有用 Windows 自带播放器再播一遍。
+- **注意**：
+  - 3 cm 的移动在 320 像素宽的画面里不明显，靠挪碗后定格 1 秒和标签提示。
+  - mp4 不进 git（`.gitignore` 的 `*.mp4`），本地在 `outputs/demo_video/demo_video.mp4`。Canvas 由用户提交，截止 11-29 23:59（美东）。
 
 ## 附：“饼干盒旁的黑碗”任务的标签核对与对比图
 
