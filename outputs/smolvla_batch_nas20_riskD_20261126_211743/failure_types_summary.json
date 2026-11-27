@@ -1,5 +1,5 @@
 {
-  "run_dir": "/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_20261126_211743",
+  "run_dir": "outputs/smolvla_batch_nas20_riskD_20261126_211743",
   "n_failures": 8,
   "n_timeout": 8,
   "auto_counts": {
@@ -8,9 +8,14 @@
     "Wrong Placement": 3,
     "Other/Unclear": 0
   },
-  "reviewer_counts": null,
-  "n_reviewed": 0,
-  "n_agree": 0,
+  "reviewer_counts": {
+    "Missed Grasp": 5,
+    "Dropped Object": 0,
+    "Wrong Placement": 3,
+    "Other/Unclear": 0
+  },
+  "n_reviewed": 8,
+  "n_agree": 8,
   "disagreements": [],
   "final_counts": {
     "Missed Grasp": 5,

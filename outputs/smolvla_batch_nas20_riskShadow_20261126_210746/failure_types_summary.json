@@ -1,5 +1,5 @@
 {
-  "run_dir": "/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_20261126_210746",
+  "run_dir": "outputs/smolvla_batch_nas20_riskShadow_20261126_210746",
   "n_failures": 12,
   "n_timeout": 12,
   "auto_counts": {
@@ -8,17 +8,48 @@
     "Wrong Placement": 7,
     "Other/Unclear": 0
   },
-  "reviewer_counts": null,
-  "n_reviewed": 0,
-  "n_agree": 0,
-  "disagreements": [],
-  "final_counts": {
-    "Missed Grasp": 5,
+  "reviewer_counts": {
+    "Missed Grasp": 6,
     "Dropped Object": 0,
-    "Wrong Placement": 7,
+    "Wrong Placement": 6,
     "Other/Unclear": 0
   },
-  "frame_sheets": {},
+  "n_reviewed": 12,
+  "n_agree": 11,
+  "disagreements": [
+    {
+      "episode": 2,
+      "auto_category": "Wrong Placement",
+      "reviewer_category": "Missed Grasp",
+      "auto_reason": "stable hold, gripper opened inside the plate region at t=188",
+      "visual_note": "gripper empty over the plate from step 56 on",
+      "adjudicated_category": "",
+      "adjudication_note": ""
+    }
+  ],
+  "final_counts": {
+    "Missed Grasp": 6,
+    "Dropped Object": 0,
+    "Wrong Placement": 6,
+    "Other/Unclear": 0
+  },
+  "frame_sheets": {
+    "2": {
+      "file": "failure_types_frames/episode_002.jpg",
+      "steps": [
+        47,
+        61,
+        100,
+        150,
+        160,
+        165,
+        172,
+        180,
+        188,
+        200
+      ]
+    }
+  },
   "subtypes_04": {
     "place_failure/released_at_goal": 7,
     "grasp_failure/empty_close": 5
