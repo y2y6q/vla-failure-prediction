@@ -23,8 +23,8 @@
       "reviewer_category": "Missed Grasp",
       "auto_reason": "stable hold, gripper opened inside the plate region at t=188",
       "visual_note": "gripper empty over the plate from step 56 on",
-      "adjudicated_category": "",
-      "adjudication_note": ""
+      "adjudicated_category": "Missed Grasp",
+      "adjudication_note": "08 --frames: first close ends at 0.3 cm at t=61 (nothing between the fingers); at t=165-180 the fingers close on the PLATE rim (2.5 -> 1.1 cm) and lift and tilt the plate (dz +5.8 cm at t=180); they open at t=188 and the plate drops back; the bowl stays on the left of the plate. The rule's 'stable hold' is the plate rim -> Missed Grasp (same as 3090 group C episode 2 and baseline episode 39)."
     }
   ],
   "final_counts": {
