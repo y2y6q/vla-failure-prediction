@@ -16,11 +16,21 @@ Two parts:
      p_t >= tau_low; otherwise SmolVLA is queried again when the queue runs out after n_action_steps = 20 actions.
      So each chunk is executed for 5, 10 or 20 steps, as team_plan's group D describes, decided by the current risk.
 
-2. `check` (after a group D run, needs 11's features of that run): compare the risk 07a computed online (from the
-   raw frames, before video compression) with the risk recomputed offline from the recorded mp4, step by step.
+   Thresholds from the mp4 risk (`--pred`) do not fit what 07a sees online: 07a scores the raw frames, 12 scored
+   frames decoded from the recorded (lossy) mp4, and the two risks differ (check below). `--online-run` instead takes
+   the thresholds from 07 runs made with RISK_SHADOW=1, where 07a computes and logs the same online risk but never
+   replans because of it (the same quantiles over the successful episodes' steps).
+
+2. `check` (after a run with RISK_CONFIG, needs 11's features of that run): compare the risk 07a computed online
+   (raw frames, before video compression) with the risk recomputed offline from the recorded mp4, step by step,
+   plus the correlation at lags -2..2 (alignment). With RISK_SAVE_FRAMES=1 it also recomputes the risk offline from
+   the saved raw frames (should equal the online risk up to GPU rounding) and reports the pixel difference between
+   raw frames and decoded mp4.
 
     python scripts/15_risk_adaptive.py calibrate --pred outputs/exp1_predictors_v2 \
         --ckpt /scratch/$USER/vla_predictors_v2 --out outputs/exp2_risk_adaptive/risk_config.json
+    python scripts/15_risk_adaptive.py calibrate --online-run outputs/smolvla_batch_nas20_riskShadow_<ts> \
+        --out outputs/exp2_risk_adaptive/risk_config_online.json
     python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config.json \
         --run outputs/smolvla_batch_nas20_riskD_<ts> --features /scratch/$USER/vla_features_riskD
 """
@@ -40,13 +50,22 @@ SEEDS = [0, 1, 2, 3, 4]
 INTERVALS = {"high": 5, "low": 10, "base": 20}
 
 
-def calibrate(a: argparse.Namespace) -> None:
+def task_dir_of(run: Path) -> Path:
+    return next(iter(sorted((run / "recordings").glob("*_*"))))
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    return [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]
+
+
+def risk_from_pred(pred: Path) -> tuple[dict, dict, str]:
+    """Ensemble risk recomputed by 12 from the recorded mp4 (step_scores.csv.gz)."""
     success = {}
-    for r in csv.DictReader(open(a.pred / "episodes.csv", encoding="utf-8")):
+    for r in csv.DictReader(open(pred / "episodes.csv", encoding="utf-8")):
         success[(r["run"], int(r["episode"]))] = r["success"] == "True"
     cols = [f"mlp_s{s}" for s in SEEDS]
     risk = {}                                   # (run, episode) -> list of ensemble p_t
-    with gzip.open(a.pred / "step_scores.csv.gz", "rt", encoding="utf-8") as fh:
+    with gzip.open(pred / "step_scores.csv.gz", "rt", encoding="utf-8") as fh:
         rd = csv.DictReader(fh)
         missing = [c for c in cols if c not in rd.fieldnames]
         if missing:
@@ -55,10 +74,49 @@ def calibrate(a: argparse.Namespace) -> None:
             risk.setdefault((r["run"], int(r["episode"])), []).append(float(np.mean([float(r[c]) for c in cols])))
     if set(risk) != set(success):
         raise SystemExit("episodes.csv and step_scores.csv.gz list different episodes")
+    return success, risk, "mp4-decoded frames, recomputed offline by 12 (step_scores.csv.gz)"
+
+
+def risk_from_shadow_runs(runs: list[Path]) -> tuple[dict, dict, str, list[str]]:
+    """Risk that 07a computed online (raw frames) in RISK_SHADOW=1 runs, which never replan because of it."""
+    success, risk, ckpts = {}, {}, None
+    for run in runs:
+        td = task_dir_of(run)
+        eps = {int(e["episode"]): e for e in read_jsonl(td / "episodes.jsonl")}
+        if not eps or not all(e.get("risk_shadow") is True for e in eps.values()):
+            raise SystemExit(f"{run.name}: not a RISK_SHADOW=1 run (episodes.jsonl risk_shadow)")
+        rc = json.loads((run / "risk_config.json").read_text(encoding="utf-8"))
+        if ckpts is not None and rc["checkpoints"] != ckpts:
+            raise SystemExit(f"{run.name}: other predictor checkpoints than the first run")
+        ckpts = rc["checkpoints"]
+        rows = {}
+        for r in read_jsonl(td / "risk.jsonl"):
+            rows.setdefault(int(r["episode"]), []).append(r)
+        for r in csv.DictReader(open(run / "batch_episodes.csv", encoding="utf-8")):
+            ep, n = int(r["episode"]), int(r["n_steps"])
+            steps = [x["step"] for x in rows.get(ep, [])]
+            if steps != list(range(n)):
+                raise SystemExit(f"{run.name} episode {ep}: risk.jsonl has steps {steps[:3]}... for n_steps {n}")
+            success[(run.name, ep)] = r["success"] == "True"
+            risk[(run.name, ep)] = [float(x["risk"]) for x in rows[ep]]
+    return success, risk, "raw frames, computed online by 07a in RISK_SHADOW=1 runs (risk.jsonl)", ckpts
+
+
+def calibrate(a: argparse.Namespace) -> None:
+    if (a.pred is None) == (not a.online_run):
+        raise SystemExit("give either --pred (mp4 risk from 12) or --online-run (RISK_SHADOW=1 runs)")
+    if a.pred is not None:
+        if not a.ckpt:
+            raise SystemExit("--pred needs --ckpt")
+        success, risk, source = risk_from_pred(a.pred)
+        ckpts = [f"{a.ckpt.rstrip('/')}/mlp_seed{s}.pt" for s in SEEDS]  # paths on the machine that runs 07a
+        source_files = [str(a.pred / "step_scores.csv.gz")]
+    else:
+        success, risk, source, ckpts = risk_from_shadow_runs(a.online_run)
+        source_files = [str(r) for r in a.online_run]
     succ_steps = np.concatenate([np.array(v) for k, v in risk.items() if success[k]])
     fail_steps = np.concatenate([np.array(v) for k, v in risk.items() if not success[k]])
     tau_low, tau_high = (float(np.quantile(succ_steps, q)) for q in (a.q_low, a.q_high))
-    ckpts = [f"{a.ckpt.rstrip('/')}/mlp_seed{s}.pt" for s in SEEDS]      # paths on the machine that runs 07a
 
     # informational: what the rule would do on the reference runs' own risk curves (not a prediction of group D,
     # whose trajectories will differ once the replanning changes)
@@ -81,7 +139,8 @@ def calibrate(a: argparse.Namespace) -> None:
         "intervals": INTERVALS,
         "n_action_steps": INTERVALS["base"],
         "calibration": {
-            "source": str(a.pred / "step_scores.csv.gz"),
+            "risk_input": source,
+            "source": source_files,
             "runs": sorted({k[0] for k in risk}),
             "rule": f"per-step quantiles {a.q_low} / {a.q_high} of the ensemble risk over successful episodes",
             "n_success_episodes": int(sum(success[k] for k in risk)), "n_success_steps": int(len(succ_steps)),
@@ -97,13 +156,32 @@ def calibrate(a: argparse.Namespace) -> None:
     print(json.dumps(cfg, indent=1))
 
 
-def check(a: argparse.Namespace) -> None:
+def load_module(name: str, fn: str):
     import importlib.util
+    spec = importlib.util.spec_from_file_location(name, REPO / "scripts" / fn)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def diff_stats(on: np.ndarray, off: np.ndarray, cfg: dict) -> dict:
+    band = lambda p: 2 if p >= cfg["tau_high"] else 1 if p >= cfg["tau_low"] else 0
+    d = np.abs(on - off)
+    return {"steps": int(len(d)), "mean_abs_diff": float(d.mean()), "p95_abs_diff": float(np.quantile(d, 0.95)),
+            "max_abs_diff": float(d.max()), "corr": float(np.corrcoef(on, off)[0, 1]),
+            "mean_signed_diff": float((on - off).mean()),
+            "steps_in_another_band": int(sum(band(x) != band(y) for x, y in zip(on, off)))}
+
+
+def check(a: argparse.Namespace) -> None:
+    """Online risk (risk.jsonl) vs the risk recomputed offline from the recorded mp4 (11's features), and, if the run
+    was made with RISK_SAVE_FRAMES=1, vs the risk recomputed offline from the saved raw frames."""
     import torch
-    spec = importlib.util.spec_from_file_location("p12", REPO / "scripts" / "12_train_predictors.py")
-    p12 = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(p12)
+    p12, f11 = load_module("p12", "12_train_predictors.py"), load_module("f11", "11_extract_features.py")
     cfg = json.loads(a.config.read_text(encoding="utf-8"))
+    run_cfg = a.run / "risk_config.json"
+    if run_cfg.exists() and json.loads(run_cfg.read_text(encoding="utf-8"))["checkpoints"] != cfg["checkpoints"]:
+        raise SystemExit(f"{run_cfg} uses other checkpoints than {a.config}")
     npz = next(a.features.glob(f"smolvla_{a.run.name}.npz"), None)
     if npz is None:
         raise SystemExit(f"no smolvla_{a.run.name}.npz in {a.features}; run 11 on the run first")
@@ -114,28 +192,70 @@ def check(a: argparse.Namespace) -> None:
         m = p12.MLP(ck["d_in"])
         m.load_state_dict(ck["state_dict"])
         heads.append((m.eval(), ck["norm_mean"], ck["norm_std"]))
+
+    def ensemble(x: np.ndarray) -> np.ndarray:
+        with torch.no_grad():
+            return np.mean([torch.sigmoid(m(torch.from_numpy((x - mu) / sd).float()[None]))[0].numpy()
+                            for m, mu, sd in heads], axis=0)
+
     X = p12.make_inputs(d, cfg["inputs"])
+    task_dir = task_dir_of(a.run)
     online = {}
-    task_dir = next(iter(sorted((a.run / "recordings").glob("*_*"))))
-    for line in open(task_dir / "risk.jsonl", encoding="utf-8"):
-        r = json.loads(line)
-        online[(int(r["episode"]), int(r["step"]))] = r
-    diffs, rows, flips = [], [], 0
+    for r in read_jsonl(task_dir / "risk.jsonl"):
+        online.setdefault(int(r["episode"]), []).append(float(r["risk"]))
+    frames_dir = task_dir / "risk_frames"
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    encoder = f11.build_encoder(device) if frames_dir.is_dir() else None
+    on_all, mp4_all, raw_all, rows, lag = [], [], [], [], {k: ([], []) for k in (-2, -1, 0, 1, 2)}
+    pix = {"front": [], "wrist": []}
+    state_max_diff = 0.0
     for i, sl in enumerate(p12.traj_slices(d)):
         ep = int(str(d["name"][i]).split("_")[1])
-        with torch.no_grad():
-            off = np.mean([torch.sigmoid(m(torch.from_numpy((X[sl] - mu) / sd).float()[None]))[0].numpy()
-                           for m, mu, sd in heads], axis=0)
-        on = np.array([online[(ep, t)]["risk"] for t in range(len(off))])
-        diffs.append(np.abs(on - off))
-        band = lambda p: 2 if p >= cfg["tau_high"] else 1 if p >= cfg["tau_low"] else 0
-        flips += sum(band(x) != band(y) for x, y in zip(on, off))
-        rows.append({"episode": ep, "steps": len(off), "mean_abs_diff": float(np.abs(on - off).mean()),
-                     "max_abs_diff": float(np.abs(on - off).max()), "corr": float(np.corrcoef(on, off)[0, 1])})
-    alld = np.concatenate(diffs)
-    res = {"run": a.run.name, "steps": int(len(alld)), "mean_abs_diff": float(alld.mean()),
-           "p95_abs_diff": float(np.quantile(alld, 0.95)), "max_abs_diff": float(alld.max()),
-           "steps_in_another_band": int(flips), "per_episode": rows}
+        off = ensemble(X[sl])
+        on = np.array(online[ep])
+        if len(on) != len(off):
+            raise SystemExit(f"episode {ep}: {len(on)} online steps but {len(off)} recorded steps")
+        on_all.append(on)
+        mp4_all.append(off)
+        for k, (xs, ys) in lag.items():          # online p_t vs mp4 p_{t+k}: 0 should fit best if aligned
+            lo, hi = max(0, -k), min(len(on), len(on) - k)
+            xs.append(on[lo:hi])
+            ys.append(off[lo + k:hi + k])
+        row = {"episode": ep, "online_vs_mp4": diff_stats(on, off, cfg)}
+        fz = frames_dir / f"episode_{ep:03d}.npz"
+        if encoder is not None and fz.exists():
+            z = np.load(fz)
+            if list(z["step"]) != list(range(len(on))):
+                raise SystemExit(f"{fz}: steps do not match the episode")
+            feats = np.concatenate([f11.encode(encoder, z["front"], device).astype(np.float32),
+                                    f11.encode(encoder, z["wrist"], device).astype(np.float32),
+                                    z["state"].astype(np.float32)], axis=1)
+            raw = ensemble(feats)
+            raw_all.append(raw)
+            row["online_vs_raw_offline"] = diff_stats(on, raw, cfg)
+            row["raw_offline_vs_mp4"] = diff_stats(raw, off, cfg)
+            ep_dir = task_dir / f"episode_{ep:03d}"
+            for cam, key in (("front", f11.FRONT), ("wrist", f11.WRIST)):
+                vid = sorted(ep_dir.glob(f"videos/{key}/chunk-*/file-*.mp4"))[0]
+                dec = f11.read_video_rgb256(vid)
+                pix[cam].append(np.abs(dec.astype(np.int16) - z[cam].astype(np.int16)).mean(axis=(1, 2, 3)))
+            state_max_diff = max(state_max_diff, float(np.abs(z["state"] - d["state"][sl]).max()))
+        rows.append(row)
+    on_c, mp4_c = np.concatenate(on_all), np.concatenate(mp4_all)
+    res = {"run": a.run.name, "online_vs_mp4": diff_stats(on_c, mp4_c, cfg),
+           "lag_corr_online_t_vs_mp4_t_plus_k": {str(k): float(np.corrcoef(np.concatenate(xs), np.concatenate(ys))[0, 1])
+                                                 for k, (xs, ys) in lag.items()}}
+    if raw_all:
+        if len(raw_all) != len(on_all):
+            raise SystemExit(f"risk_frames for {len(raw_all)} of {len(on_all)} episodes")
+        raw_c = np.concatenate(raw_all)
+        res["online_vs_raw_offline"] = diff_stats(on_c, raw_c, cfg)
+        res["raw_offline_vs_mp4"] = diff_stats(raw_c, mp4_c, cfg)
+        res["pixel_mean_abs_diff_raw_vs_mp4_0_255"] = {c: {"mean": float(np.concatenate(v).mean()),
+                                                           "max_frame": float(np.concatenate(v).max())}
+                                                       for c, v in pix.items()}
+        res["state_max_abs_diff_saved_vs_parquet"] = state_max_diff
+    res["per_episode"] = rows
     (a.run / "risk_online_vs_offline.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in res.items() if k != "per_episode"}, indent=1))
 
@@ -144,8 +264,12 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("calibrate")
-    c.add_argument("--pred", type=Path, required=True, help="output folder of 12 (episodes.csv, step_scores.csv.gz)")
-    c.add_argument("--ckpt", required=True, help="checkpoint folder of the same 12 run (as seen by 07a)")
+    c.add_argument("--pred", type=Path, default=None,
+                   help="output folder of 12 (episodes.csv, step_scores.csv.gz): thresholds from the mp4 risk")
+    c.add_argument("--ckpt", default=None, help="with --pred: checkpoint folder of the same 12 run (as seen by 07a)")
+    c.add_argument("--online-run", type=Path, nargs="+", default=[],
+                   help="RISK_SHADOW=1 runs of 07: thresholds from the risk 07a computed online (raw frames); "
+                        "the checkpoints are taken from their risk_config.json")
     c.add_argument("--out", type=Path, required=True)
     c.add_argument("--q-low", type=float, default=0.5)
     c.add_argument("--q-high", type=float, default=0.9)

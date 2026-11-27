@@ -39,6 +39,12 @@ With s = actions executed since the last SmolVLA query, the queue is cleared (so
 s >= intervals.high and risk >= tau_high, or s >= intervals.low and risk >= tau_low; otherwise SmolVLA is queried
 when the queue runs out (n_action_steps, must equal the config's). Nothing else changes: same model and weights,
 same success check. Every step's risk goes to <task dir>/risk.jsonl.
+  VLA_RISK_SHADOW=1: compute and log the risk the same way but never clear the queue (SmolVLA runs exactly as
+    without the config). Used to calibrate the thresholds on the risk 07a really computes online, from raw frames;
+    the risk recomputed from the recorded mp4 differs (15_risk_adaptive.py check).
+  VLA_RISK_SAVE_FRAMES=1: also save the 256x256 frames and the state the risk was computed from, one
+    <task dir>/risk_frames/episode_XXX.npz per episode (uint8, 0.4 MB per step before zip compression; meant for
+    a few episodes), so 15 check can recompute the online risk offline and compare raw frames with the decoded mp4.
 
     python scripts/07a_eval_one_recording_per_episode.py <the same arguments as lerobot-eval>
 """
@@ -60,7 +66,11 @@ _steps = {"n": 0}              # select_action calls in the current episode = en
 _signal = {"K": int(os.environ.get("VLA_SIGNAL_SAMPLES", "0") or 0), "rows": []}
 if _signal["K"] == 1:
     raise SystemExit("VLA_SIGNAL_SAMPLES must be 0 (off) or >= 2")
-_risk = {"cfg_path": os.environ.get("VLA_RISK_CONFIG") or None, "cfg": None, "rows": [], "since": 0, "obs": None}
+_risk = {"cfg_path": os.environ.get("VLA_RISK_CONFIG") or None, "cfg": None, "rows": [], "since": 0, "obs": None,
+         "shadow": os.environ.get("VLA_RISK_SHADOW", "0") == "1",
+         "save_frames": os.environ.get("VLA_RISK_SAVE_FRAMES", "0") == "1", "frames": []}
+if (_risk["shadow"] or _risk["save_frames"]) and not _risk["cfg_path"]:
+    raise SystemExit("VLA_RISK_SHADOW / VLA_RISK_SAVE_FRAMES need VLA_RISK_CONFIG")
 
 
 def _risk_init(policy, env_features) -> None:
@@ -116,6 +126,8 @@ def _risk_now() -> float:
         imgs.append(cv2.resize(img, (256, 256), interpolation=cv2.INTER_AREA))
     f = _risk["f11"].encode(_risk["encoder"], np.stack(imgs), _risk["device"]).astype(np.float32)   # (2, 512)
     state = np.asarray(frame[_risk["keys"][2]], dtype=np.float32).reshape(-1)
+    if _risk["save_frames"]:
+        _risk["frames"].append((imgs[0], imgs[1], state.copy()))
     x = torch.from_numpy(np.concatenate([f[0], f[1], state])).to(_risk["device"])
     with torch.no_grad():
         ps = [torch.sigmoid(m(((x - mu) / sd)[None, None]))[0, 0].item() for m, mu, sd in _risk["heads"]]
@@ -180,7 +192,7 @@ def _count_model_queries(policy) -> bool:
                     cfg["intervals"]["low"] if p >= cfg["tau_low"] else cfg["n_action_steps"])
             queue = policy._queues[lerobot_eval.ACTION]
             n_queued = len(queue)
-            cleared = n_queued > 0 and s >= need
+            cleared = not _risk["shadow"] and n_queued > 0 and s >= need
             if cleared:
                 queue.clear()
             _risk["rows"].append({"step": _steps["n"], "risk": round(p, 5), "since_query": s, "interval": need,
@@ -203,7 +215,7 @@ def _rollout_one_recording_per_episode(*args, **kwargs):
     _chunk_calls["n"] = 0
     _steps["n"] = 0
     _signal["rows"] = []
-    _risk["rows"], _risk["since"], _risk["obs"] = [], 0, None
+    _risk["rows"], _risk["since"], _risk["obs"], _risk["frames"] = [], 0, None, []
     if _risk["cfg_path"]:
         if not counting:
             raise SystemExit("VLA_RISK_CONFIG needs a policy with _get_action_chunk (SmolVLA)")
@@ -258,6 +270,7 @@ def _rollout_one_recording_per_episode(*args, **kwargs):
         row["risk_forced_queries"] = sum(r["cleared"] for r in rr)
         row["risk_steps"] = len(rr)
         row["risk_ms_median"] = sorted(r["risk_ms"] for r in rr)[len(rr) // 2] if rr else None
+        row["risk_shadow"] = _risk["shadow"]
     print("[episode] " + json.dumps(row), flush=True)
     if task_dir is not None:
         with open(Path(task_dir) / "episodes.jsonl", "a", encoding="utf-8") as f:
@@ -270,6 +283,16 @@ def _rollout_one_recording_per_episode(*args, **kwargs):
             with open(Path(task_dir) / "risk.jsonl", "a", encoding="utf-8") as f:
                 for r in _risk["rows"]:
                     f.write(json.dumps({"episode": episode, **r}) + "\n")
+            if _risk["save_frames"]:
+                import numpy as np
+                fr = _risk["frames"]
+                if len(fr) != len(_risk["rows"]):
+                    raise SystemExit(f"episode {episode}: {len(fr)} saved frames but {len(_risk['rows'])} risk rows")
+                out_dir = Path(task_dir) / "risk_frames"
+                out_dir.mkdir(exist_ok=True)
+                np.savez_compressed(out_dir / f"episode_{episode:03d}.npz", front=np.stack([x[0] for x in fr]),
+                         wrist=np.stack([x[1] for x in fr]), state=np.stack([x[2] for x in fr]),
+                         step=np.array([r["step"] for r in _risk["rows"]]))
 
     _episode_counter["next"] = episode + 1
     return data
