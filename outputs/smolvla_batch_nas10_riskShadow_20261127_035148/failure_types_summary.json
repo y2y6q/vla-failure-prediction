@@ -1,0 +1,53 @@
+{
+  "run_dir": "outputs/smolvla_batch_nas10_riskShadow_20261127_035148",
+  "n_failures": 8,
+  "n_timeout": 8,
+  "auto_counts": {
+    "Missed Grasp": 3,
+    "Dropped Object": 0,
+    "Wrong Placement": 2,
+    "Other/Unclear": 3
+  },
+  "reviewer_counts": {
+    "Missed Grasp": 3,
+    "Dropped Object": 0,
+    "Wrong Placement": 2,
+    "Other/Unclear": 3
+  },
+  "n_reviewed": 8,
+  "n_agree": 8,
+  "disagreements": [],
+  "final_counts": {
+    "Missed Grasp": 3,
+    "Dropped Object": 0,
+    "Wrong Placement": 2,
+    "Other/Unclear": 3
+  },
+  "frame_sheets": {},
+  "subtypes_04": {
+    "grasp_failure/empty_close": 3,
+    "place_failure/released_at_goal": 2,
+    "place_failure/left_goal": 2,
+    "place_failure/held_at_goal": 1
+  },
+  "reference_from_successes": {
+    "success_close_z_median": 0.9347611963748932,
+    "goal_center_xy": [
+      0.05363845266401768,
+      0.1552988588809967
+    ],
+    "goal_radius": 0.11913516950095242,
+    "goal_z_max": 0.9925645279884339,
+    "workspace_lo": [
+      -0.3666061103343964,
+      -0.168714414909482,
+      0.7606914401054382
+    ],
+    "workspace_hi": [
+      0.24664110094308853,
+      0.4494671761989594,
+      1.3447001218795775
+    ],
+    "n_success_used": 42
+  }
+}
