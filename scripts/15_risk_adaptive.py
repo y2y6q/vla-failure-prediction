@@ -25,7 +25,8 @@ Two parts:
    (raw frames, before video compression) with the risk recomputed offline from the recorded mp4, step by step,
    plus the correlation at lags -2..2 (alignment). With RISK_SAVE_FRAMES=1 it also recomputes the risk offline from
    the saved raw frames (should equal the online risk up to GPU rounding) and reports the pixel difference between
-   raw frames and decoded mp4.
+   raw frames and decoded mp4. It also scores the predictor on the run's own success labels with 实验 1's metrics
+   (early AUROC, 2-fold CV thresholds), from the online risk and from the mp4 risk.
 
     python scripts/15_risk_adaptive.py calibrate --pred outputs/exp1_predictors_v2 \
         --ckpt /scratch/$USER/vla_predictors_v2 --out outputs/exp2_risk_adaptive/risk_config.json
@@ -255,6 +256,20 @@ def check(a: argparse.Namespace) -> None:
                                                            "max_frame": float(np.concatenate(v).max())}
                                                        for c, v in pix.items()}
         res["state_max_abs_diff_saved_vs_parquet"] = state_max_diff
+    # the predictor scored on this run's own labels with 实验 1's metrics (12.evaluate, 2-fold CV thresholds), once on
+    # the online raw-frame risk and once on the mp4 risk. In a group D run the risk also changed the trajectories.
+    shadow = all(e.get("risk_shadow") is True for e in read_jsonl(task_dir / "episodes.jsonl"))
+    labels = ~np.asarray(d["success"], bool)
+    epi = [int(str(n).split("_")[1]) for n in d["name"]]
+    res["predictor_on_this_run"] = {"run_kind": "shadow (risk logged, no replanning)" if shadow else
+                                    "group D (risk changed the replanning)"}
+    for name, curves in (("online_raw", on_all), ("mp4", mp4_all)):
+        r = p12.evaluate(curves, labels, p12.cv_taus(curves, labels, epi), boot=False)
+        res["predictor_on_this_run"][name] = {
+            "n": r["n"], "n_fail": r["n_fail"], "auroc_final": r["auroc"],
+            "auroc_early": float(np.mean([r["auroc_at_step"][t] for t in p12.EARLY_STEPS])),
+            **{f"auroc@{t}": r["auroc_at_step"][t] for t in p12.EARLY_STEPS},
+            "cv_accuracy": r["accuracy"], "cv_recall": r["recall"], "cv_fpr": r["fpr"]}
     res["per_episode"] = rows
     (a.run / "risk_online_vs_offline.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in res.items() if k != "per_episode"}, indent=1))
