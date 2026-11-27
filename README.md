@@ -118,13 +118,16 @@ bash scripts/02_run_smolvla_once.sh
 | 7 失败类型分类（eVTA0 17 条失败） | ✅ 规则分类 + 逐条看图核对 | `scripts/04_failure_taxonomy.py`, `outputs/failure_types/*`, `data/labels/failure_types_manual.csv` |
 | 7b 饼干盒任务 19 条失败：四类 + Timeout | ✅ 规则判定 + 逐条看图复核，并生成论文表格 | `scripts/06_failure_categories.py`, `outputs/failure_categories_cookie_box/*`, `data/labels/cookie_box_failure_review.csv` |
 | 8 SmolVLA 批量 50 条（检查点默认：每 50 步查询一次模型） | ✅ 25/50 成功（50%，95% CI 36.6–63.4%），失败全部是 280 步超时；07b 的 11 项检查全部通过 | `scripts/07_run_smolvla_batch.sh`, `scripts/07a_eval_one_recording_per_episode.py`, `scripts/07b_summarize_batch.py`, `outputs/smolvla_batch_20261126_034050/`, `reports/batch50_udc-an28-18.log` |
-| 9 SmolVLA 运行的失败分类 | ✅ 状态规则 + 看图（Claude 初看，**待第二人复核**）：四组共 53 条失败 = 没抓到碗 28 / 放错位置 25；没有掉落；规则与看图一致 48/53，5 条不一致已用加密帧裁定 | `scripts/08_smolvla_failure_types.py`, `data/labels/smolvla_batch_*_review.csv`, `outputs/smolvla_batch_*/failure_types*` |
-| 10 实验 2 无扰动：A 每 5 步 / B 每 10 步 / C 每 20 步 | ✅ A 43/50、B 41/50、C 38/50，三组都比检查点默认（25/50）好，配对 McNemar p ≤ 0.0023；D 组见第 15 行；扰动条件未开始 | `scripts/09_compare_batches.py`, `outputs/exp2_no_disturbance/`, `outputs/smolvla_batch_nas{5,10,20}_*/`, `reports/batch_nas_10_5_20_udc-an28-18.log` |
+| 9 SmolVLA 运行的失败分类 | ✅ 状态规则 + 看图（Claude 初看，**待第二人复核**）：3090 四组共 53 条失败 = 没抓到碗 28 / 放错位置 25；没有掉落；规则与看图一致 48/53，5 条不一致已用加密帧裁定。A40 五组的 64 条见第 16 行 | `scripts/08_smolvla_failure_types.py`, `data/labels/smolvla_batch_*_review.csv`, `outputs/smolvla_batch_*/failure_types*` |
+| 10 实验 2 无扰动：A 每 5 步 / B 每 10 步 / C 每 20 步 | ✅ 3090 上（A、B、C 三组同时跑）：A 43/50、B 41/50、C 38/50，三组都比检查点默认（25/50）好，配对 McNemar p ≤ 0.0023。主表已换成同一块 A40 上的五组（第 16 行），这一行作为补充；扰动条件未开始 | `scripts/09_compare_batches.py`, `outputs/exp2_no_disturbance/`, `outputs/smolvla_batch_nas{5,10,20}_*/`, `reports/batch_nas_10_5_20_udc-an28-18.log` |
 | 11 图像方向核对（实验 1 之前） | ✅ SmolVLA 录像按 RGB、不翻转，与 eVTA0 第一帧最接近（中位差 4.2 / 5.5，次优方案 14.6 / 18.5，满分 255） | `scripts/10_check_image_domain.py`, `outputs/image_domain_check/` |
 | 12 下载 LIBERO-Spatial 全部 10 个任务（实验 1 训练数据） | ✅ Rivanna `/scratch`，23.7 GB，10 个文件 SHA256 全部一致 | `scripts/download_evta0.sh spatial`, `reports/evta0_spatial_download_udc-an28-18.log` |
 | 13 免训练信号（每次查询多采样 8 条动作，看分散程度） | ✅ 4 组各 50 条（参考组 / C / B 在 3090，A 组在 A40 重跑）。逐条复现不成立（相同的只有 50 / 20 / 28 / 13 条），所以用各组自己的成败和失败类型。前 80 步 AUROC 参考组、C、B 组 0.48–0.57，A 组 0.71；整条 AUROC 高但大多是事后报警；每次查询多花 1.2–2.1 s | `scripts/07a_eval_one_recording_per_episode.py`, `scripts/13_eval_signal.py`, `outputs/exp1_signal/`, `outputs/smolvla_batch_*sig8_*/`, `reports/signal_*` |
 | 14 实验 1：CNN 特征 + MLP / GRU 预测器 | ✅ 3090 上训练 5 个种子 × 3 个版本。前 80 步 AUROC：MLP / GRU 0.70（按步数 0.50）；阈值从 eVTA0 直接搬来误报 51% / 90%，在 SmolVLA 一半成功 episode 上校准后 MLP 误报 14%、召回 90%；"没抓到碗"中位提前 33 步报警，"放错位置"基本是事后才报。同一配方在 A40 上重训一遍、在信号运行上评估：前 80 步 0.71，召回 0.86、误报 0.13 | `scripts/11_extract_features.py`, `scripts/12_train_predictors.py`, `scripts/14_exp1_by_failure_type.py`, `outputs/exp1_predictors*/`, `reports/exp1_train_*` |
 | 15 实验 2 D 组：风险高时提前重新查询（无扰动） | ✅ A40 上 50 条：42/50（84%），每条 VLA 调用 14.2 次（成功的 8.4 次），和 A 组（43/50，24.8 次）、B 组（41/50，13.3 次）成功率相当（配对 p = 1）；同卡对照 C 组 38/50。在线风险（原始帧）比录像 mp4 上算的低约 0.1，阈值改用"只记风险"的运行重新校准 | `scripts/15_risk_adaptive.py`, `scripts/07a_eval_one_recording_per_episode.py`, `outputs/exp2_risk_adaptive/`, `outputs/smolvla_batch_nas20_risk*/`, `reports/risk*_udc-ba06-35.log` |
+| 16 实验 2 无扰动：五组在同一块 A40 上（seed 1000，11-27 计划第 1、2 项） | ✅ 默认 24、A 40、B 42、C 38、D 42（/50），五组都开风险计算（只有 D 用它）。A、B、C、D 都显著好于默认（+28 到 +36 个百分点；按场景 bootstrap 区间不含 0，且 Holm p < 0.05）；A–D 之间事先定好的比较都不显著（D 对 B 是 42 对 42，每条调用 14.2 对 12.9 次）。同一组在 A40 和 3090 上成功数差 0–3，逐场景一致 44–47/50。失败 64 条 = 没抓到碗 32 / 放错位置 29 / 其他 3（超时仍抓着）；默认、A、B 三组先盲看图再跑 08，规则与看图一致 40/44；C、D 两组看图时已见过 08 的结果（一致 19/20） | `outputs/exp2_a40/`, `scripts/16_compare_groups.py`, `outputs/smolvla_batch_*riskShadow_20261127_*/`, `data/labels/smolvla_batch_*riskShadow*_review.csv`, `reports/plan1127_chain_udc-ba06-35.sh` |
+| 17 失败类型第二人复核 | ⏳ 网页已生成：3090 四组 53 条 + A40 五组 64 条，打乱顺序，只显示 6 帧图和四类定义。等第二人标注，再用 `17 agree` 算一致率和 kappa | `scripts/17_label_review.py`, `outputs/label_review/` |
+| 18 实验 2 加种子：seed 2000、3000 各五组 | ⏳ 正在 A40 上跑（两路同时，各固定 4 个 CPU 核） | `reports/plan1127_chain_udc-ba06-35.sh`, `docs/plan_2026-11-27.md` 第 3 项 |
 
 ## 目录
 
@@ -343,6 +346,8 @@ python scripts/09_compare_batches.py --ref outputs/smolvla_batch_20261126_034050
 
 ### 实验 2（无扰动）：每隔几步重新查询一次模型
 
+> 11-27 起，实验 2 的主表是"第 16–17 步"里同一块 A40 上的五组。这一节的 3090 结果作为补充：A、B、C 三组是在 3090 上同时跑的。
+
 team_plan 的设计是 A 每 5 步、B 每 10 步、C 每 20 步、D 由风险决定，每组 30 次。这里每组跑了 **50 次**，这样每组都用同样的 50 个初始场景（第 0–49 个），可以逐个场景配对比较。D 组用到实验 1 的预测器，放在后面的"第 15 步"；"碗移动 3 cm"的扰动条件还没做。
 
 结果（`outputs/exp2_no_disturbance/comparison.md`，09 生成；日志 `reports/batch_nas_10_5_20_udc-an28-18.log`）：
@@ -490,7 +495,7 @@ b = 参考成功、这一组失败的场景数；c = 参考失败、这一组成
 
 ## 第 15 步：实验 2 D 组——风险高时提前重新查询（`15_risk_adaptive.py`）
 
-全部在 A40（`udc-ba06-35`，课程账户 `cs6501-cbx8wm-bas`）上跑。SmolVLA 仍然冻结，成功判定不变。
+全部在 A40（`udc-ba06-35`，课程账户 `cs6501-cbx8wm-bas`）上跑。SmolVLA 仍然冻结，成功判定不变。D 组和同一块 A40 上其他四组的比较，见"第 16–17 步"。
 
 ```bash
 # 1. 只记风险、不提前查询的 nas20，用来定阈值（同时就是同卡的 C 组对照）
@@ -557,6 +562,101 @@ python scripts/15_risk_adaptive.py summarize --runs <只记风险的运行> <D �
   - 每组只有 50 个场景（同一组 50 个），配对检验对 ±5 条以内的差别都不显著。
   - 每条平均秒数：D 11.5 s，同一块卡上的 C 组 10.8 s。每步风险计算中位 4.2 ms，每条约 0.5 s。3090 上几组同时跑，秒数不能和 A40 比。
   - 预测器在 D 组自己的 50 条上（8 条失败，`15 check`）：前 80 步 AUROC 0.68，CV 阈值下召回 0.875、误报 0.07。D 组的风险也影响了轨迹本身，所以这只作参考。
+
+## 第 16–17 步：实验 2 五组在同一块 A40 上，失败类型复核（11-27 计划第 1、2 项）
+
+计划写在 `docs/plan_2026-11-27.md`，开始前定下，分析方法也事先定好。为什么要补：之前 A、B、C 三组在 3090 上同时跑，C、D 两组在 A40 上，而换卡、重跑本身就会让成功数差 0–3 条。
+
+```bash
+# 五组都开风险计算；默认、A、B、C 只记风险（RISK_SHADOW=1），D 按风险提前查询
+CFG=outputs/exp2_risk_adaptive/risk_config_online.json
+SEED=1000 RISK_CONFIG=$CFG RISK_SHADOW=1 bash scripts/07_run_smolvla_batch.sh                     # 默认组（每 50 步）
+SEED=1000 RISK_CONFIG=$CFG RISK_SHADOW=1 N_ACTION_STEPS=5 bash scripts/07_run_smolvla_batch.sh    # A；B 用 10，C 用 20
+SEED=1000 RISK_CONFIG=$CFG N_ACTION_STEPS=20 bash scripts/07_run_smolvla_batch.sh                 # D
+python scripts/16_compare_groups.py --runs <五组的运行目录> --out outputs/exp2_a40/groups_seed1000
+```
+
+完整的执行顺序见 `reports/plan1127_chain_udc-ba06-35.sh`，分析命令见 `outputs/exp2_a40/summary.md`。
+
+- 默认、A、B 三组在 A40 作业 23494678（`udc-ba06-35`）上一组接一组地跑，跑的时候 GPU 上没有别的运行。用的 `srun -n 1 -c 4`（CPU 24–27）和 11-26 的 C、D 两组一样，所以五组的秒数大致可以比。
+- 五组每一步都算风险（中位 4.1–4.2 ms），只有 D 组用它提前查询。所以每组每一步的额外开销相同。
+- 16（`16_compare_groups.py`）做事先定好的比较：A、B、C、D 各自对默认组，D 对 A、D 对 B、D 对 C，A 对 C。每个比较给出逐场景配对的 b / c、精确 McNemar、Holm 校正，以及按场景重抽样的 bootstrap 95% 区间（10000 次）。只有区间不含 0、且 Holm p < 0.05 才算显著。
+
+### 结果（`outputs/exp2_a40/summary.md`）
+
+| 组 | 成功 | 成功率（Wilson 95%） | 平均步数（全部 / 成功） | 每条秒数 | 每条 VLA 调用（全部 / 成功 / 失败） | 对默认组 b / c |
+|---|---|---|---|---|---|---|
+| 默认（每 50 步） | 24/50 | 48.0%（34.8–61.5） | 193.7 / 100.3 | 12.4 | 4.22 / 2.29 / 6.00 | 参考 |
+| A（每 5 步） | 40/50 | 80.0%（67.0–88.8） | 135.4 / 99.3 | 13.4 | 27.42 / 20.27 / 56.00 | 2 / 18 |
+| B（每 10 步） | 42/50 | 84.0%（71.5–91.7） | 125.0 / 95.5 | 10.7 | 12.86 / 9.98 / 28.00 | 0 / 18 |
+| C（每 20 步） | 38/50 | 76.0%（62.6–85.7） | 145.9 / 103.5 | 10.8 | 7.52 / 5.47 / 14.00 | 3 / 17 |
+| D（每 20 步，风险高时 5 / 10） | 42/50 | 84.0%（71.5–91.7） | 126.3 / 97.0 | 11.5 | 14.24 / 8.36 / 45.12 | 0 / 18 |
+
+| 事先定好的比较 | X / Y 成功 | b（Y 成 X 败） | c（Y 败 X 成） | Holm p | 差（百分点） | 按场景 bootstrap 95% | 显著 |
+|---|---|---|---|---|---|---|---|
+| A 对默认 | 40 / 24 | 2 | 18 | 0.0024 | +32 | +16 到 +48 | 是 |
+| B 对默认 | 42 / 24 | 0 | 18 | 6.1e-05 | +36 | +22 到 +50 | 是 |
+| C 对默认 | 38 / 24 | 3 | 17 | 0.013 | +28 | +12 到 +44 | 是 |
+| D 对默认 | 42 / 24 | 0 | 18 | 6.1e-05 | +36 | +24 到 +50 | 是 |
+| D 对 A | 42 / 40 | 2 | 4 | 1 | +4 | −6 到 +14 | 否 |
+| D 对 B | 42 / 42 | 3 | 3 | 1 | 0 | −10 到 +10 | 否 |
+| D 对 C | 42 / 38 | 1 | 5 | 0.88 | +8 | 0 到 +18 | 否 |
+| A 对 C | 40 / 38 | 1 | 3 | 1 | +4 | −4 到 +12 | 否 |
+
+同一组在两块卡上（09，以 3090 那次为参考，`outputs/exp2_a40/a40_vs_3090_*/`）：
+
+| 组 | 3090 | A40 | b（3090 成 A40 败） | c（3090 败 A40 成） | 逐场景成败一致 |
+|---|---|---|---|---|---|
+| 默认 | 25/50 | 24/50 | 3 | 2 | 45/50 |
+| A | 43/50 | 40/50 | 3 | 0 | 47/50 |
+| B | 41/50 | 42/50 | 1 | 2 | 47/50 |
+| C | 38/50 | 38/50 | 3 | 3 | 44/50 |
+
+**怎么读：**
+
+- **比默认组查询得勤，就显著更好。** A、B、C、D 四组都比默认组多成功 28–36 个百分点。
+- **A、B、C、D 之间分不出高下。** 3090 上 A > B > C 的单调趋势，在 A40 上没有重现（A 40、B 42、C 38）。同一组换卡重跑，成功数就差 0–3 条，有 3–6 个场景结果不同。所以这几组之间 1–4 条的差别都在重跑噪声以内。
+- **D 组（按风险提前查询）在这个种子上没有比固定每 10 步更省。** D 和 B 都是 42/50，D 每条 14.24 次调用，B 12.86 次。成功的 episode 上 D 少用（8.36 对 9.98），失败的 episode 上 D 多用（45.12 对 28.00），因为风险一直高。D 比同为每 20 步的 C 多成功 4 条（赢 5 输 1），区间下限正好是 0，不显著。
+- 有 5 个场景（第 4、29、33、46、47 个）在五组里都没成功过。
+- 风险分带（同一套在线阈值）：每组失败的 episode 里有 60–67% 的步在高风险档，成功的只有 5–10%，各组差不多。
+- 第 3 项（seed 2000、3000）会把每组扩到 150 条，再按同样的比较算一次。结果出来前，这里只是一个种子的结论。
+
+### 失败类型（08 + 看图）
+
+| 组 | 失败 | 没抓到碗 | 放错位置 | 其他（超时仍抓着） | 规则与看图一致 | 看图时是否已见过 08 的结果 |
+|---|---:|---:|---:|---:|---|---|
+| 默认 | 26 | 12 | 14 | 0 | 23/26 | 否（盲看） |
+| A | 10 | 6 | 4 | 0 | 9/10 | 否（盲看） |
+| B | 8 | 3 | 2 | 3 | 8/8 | 否（盲看） |
+| C | 12 | 6 | 6 | 0 | 11/12 | 是 |
+| D | 8 | 5 | 3 | 0 | 8/8 | 是 |
+| 合计 | 64 | 32 | 29 | 3 | 59/64 | |
+
+没有掉落。盲看的三组，Claude 先看 07b 的 6 帧失败图写 `data/labels/<运行>_review.csv`，再跑 `08 --review`；不过 Claude 之前看过 3090 上同样场景的标注，CSV 里注明了。五条不一致都用 `08 --frames` 的加密帧裁定：
+
+- 默认第 39 条、C 组第 2 条：规则判"放错位置"，实际手指捏住的是**盘子边**，把盘子抬起又放下，碗从没在两指之间 → 没抓到碗。
+- 默认第 9 条：规则判"没抓到碗"，实际手指捏住了**碗沿**（指宽 0.3 cm，和空合拢一样，规则看不出有持握），把碗搬到盘子左边缘松开 → 放错位置。
+- A 组第 12 条：规则判"没抓到碗"，加密帧显示碗被夹起 8 cm、放到盘子上、第 112 步张开，之后一直留在盘子上但不算成功 → 放错位置。
+- 默认第 44 条：看图初判"其他"（超时时碗被夹在空中），加密帧显示第 111 步在盘子上方张开过 → 放错位置。
+
+B 组的 3 条"其他"：超时时碗还夹在手里，之前没在盘子区域张开过（规则："stable hold, neither opened at the plate nor lost before it"），看图也是这样。
+
+### 第二人复核（第 17 步，等人来标）
+
+```bash
+O=outputs
+python scripts/17_label_review.py page --out $O/label_review --runs \
+  $O/smolvla_batch_20261126_034050 $O/smolvla_batch_nas5_20261126_041436 $O/smolvla_batch_nas10_20261126_035939 \
+  $O/smolvla_batch_nas20_20261126_043138 $O/smolvla_batch_riskShadow_20261127_032837 \
+  $O/smolvla_batch_nas5_riskShadow_20261127_033951 $O/smolvla_batch_nas10_riskShadow_20261127_035148 \
+  $O/smolvla_batch_nas20_riskShadow_20261126_210746 $O/smolvla_batch_nas20_riskD_20261126_211743
+# 在浏览器里打开 outputs/label_review/index.html，逐条选类别，点"导出 CSV"
+python scripts/17_label_review.py agree --key $O/label_review/key.csv --second <导出的 CSV> --out $O/label_review/agreement
+```
+
+- 117 条（3090 四组 53 条 + A40 五组 64 条），用固定种子打乱，改名成 item_001…item_117。网页上只有 6 帧图和四类的中文定义，没有组名、规则结果和 Claude 的标注。选择存在浏览器里，关掉再开不会丢。
+- `img/` 不进 git。用上面的 `page` 命令（`--runs` 顺序不变）重新生成，图和编号都和 `key.csv` 一致。复核的人不要打开 `key.csv`。
+- `agree` 把第二人的结果和 Claude 的看图初判、08 的最终类别逐条比，给出一致率、Cohen's kappa、混淆表和不一致的条目，最后由你裁定。
 
 ## 附：“饼干盒旁的黑碗”任务的标签核对与对比图
 
