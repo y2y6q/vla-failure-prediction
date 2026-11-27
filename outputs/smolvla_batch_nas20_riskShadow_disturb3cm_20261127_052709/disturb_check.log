@@ -1,0 +1,91 @@
+{
+ "run": "smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709",
+ "disturb_cm": 3.0,
+ "disturb_radius_m": 0.1,
+ "episodes": 50,
+ "successes": 31,
+ "triggered": 48,
+ "successes_by_side": {
+  "1": [
+   16,
+   24
+  ],
+  "-1": [
+   15,
+   24
+  ]
+ },
+ "trigger_step": {
+  "min": 24,
+  "median": 31.0,
+  "max": 50,
+  "n": 48
+ },
+ "trigger_dist_m": {
+  "min": 0.0927,
+  "median": 0.0978,
+  "max": 0.0999,
+  "n": 48
+ },
+ "first_close_step": {
+  "min": 43,
+  "median": 48.0,
+  "max": 53,
+  "n": 50
+ },
+ "steps_before_first_close": {
+  "min": -2,
+  "median": 17.0,
+  "max": 23,
+  "n": 48
+ },
+ "moved_cm": {
+  "min": 3.0,
+  "median": 3.0,
+  "max": 3.0,
+  "n": 48
+ },
+ "drift10_cm": {
+  "min": 0.0,
+  "median": 0.0,
+  "max": 1.895,
+  "n": 48
+ },
+ "trace_eef_vs_state_mm": null,
+ "problems": {
+  "not_triggered": [
+   4,
+   33
+  ],
+  "triggered_at_or_after_first_close": [
+   46,
+   47
+  ],
+  "trace_eef_vs_state_over_1mm": [],
+  "moved_not_disturb_cm": [],
+  "touching_more_than_the_table_after": [
+   [
+    46,
+    [
+     "robot0_base",
+     "table"
+    ]
+   ],
+   [
+    47,
+    [
+     "robot0_base",
+     "table"
+    ]
+   ]
+  ],
+  "not_at_rest_10_steps_later": [
+   47
+  ],
+  "ended_within_10_steps_of_the_move": []
+ },
+ "all_ok": false,
+ "recordings_read": true
+}
+episode 0: /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709/disturb_frames/episode_000.jpg
+episode 1: /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709/disturb_frames/episode_001.jpg

@@ -1,0 +1,47 @@
+{
+  "run_dir": "/home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskD_disturb3cm_20261127_053843",
+  "n_failures": 16,
+  "n_timeout": 16,
+  "auto_counts": {
+    "Missed Grasp": 5,
+    "Dropped Object": 0,
+    "Wrong Placement": 10,
+    "Other/Unclear": 1
+  },
+  "reviewer_counts": null,
+  "n_reviewed": 0,
+  "n_agree": 0,
+  "disagreements": [],
+  "final_counts": {
+    "Missed Grasp": 5,
+    "Dropped Object": 0,
+    "Wrong Placement": 10,
+    "Other/Unclear": 1
+  },
+  "frame_sheets": {},
+  "subtypes_04": {
+    "place_failure/released_at_goal": 10,
+    "grasp_failure/empty_close": 5,
+    "place_failure/held_at_goal": 1
+  },
+  "reference_from_successes": {
+    "success_close_z_median": 0.9359650611877441,
+    "goal_center_xy": [
+      0.04851829074323177,
+      0.15675659477710724
+    ],
+    "goal_radius": 0.10275506301787092,
+    "goal_z_max": 1.075915722846985,
+    "workspace_lo": [
+      -0.36784190833568575,
+      -0.16937477104365825,
+      0.7616011261940002
+    ],
+    "workspace_hi": [
+      0.24743152558803558,
+      0.4795133113861084,
+      1.3435774087905883
+    ],
+    "n_success_used": 34
+  }
+}

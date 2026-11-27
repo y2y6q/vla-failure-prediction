@@ -1,0 +1,48 @@
+{
+  "run_dir": "/home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009",
+  "n_failures": 18,
+  "n_timeout": 18,
+  "auto_counts": {
+    "Missed Grasp": 8,
+    "Dropped Object": 0,
+    "Wrong Placement": 8,
+    "Other/Unclear": 2
+  },
+  "reviewer_counts": null,
+  "n_reviewed": 0,
+  "n_agree": 0,
+  "disagreements": [],
+  "final_counts": {
+    "Missed Grasp": 8,
+    "Dropped Object": 0,
+    "Wrong Placement": 8,
+    "Other/Unclear": 2
+  },
+  "frame_sheets": {},
+  "subtypes_04": {
+    "place_failure/released_at_goal": 8,
+    "grasp_failure/empty_close": 8,
+    "transport_failure/carried_away": 1,
+    "place_failure/left_goal": 1
+  },
+  "reference_from_successes": {
+    "success_close_z_median": 0.9354827105998993,
+    "goal_center_xy": [
+      0.05458824150264263,
+      0.1547606959939003
+    ],
+    "goal_radius": 0.09566587176997081,
+    "goal_z_max": 1.080542950630188,
+    "workspace_lo": [
+      -0.3666061103343964,
+      -0.168714414909482,
+      0.762036120891571
+    ],
+    "workspace_hi": [
+      0.24709487855434417,
+      0.4522962212562561,
+      1.3456034898757934
+    ],
+    "n_success_used": 32
+  }
+}

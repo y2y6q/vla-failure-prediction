@@ -1,0 +1,227 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING 2026-11-27 04:23:37 s/_http.py:1023 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING 2026-11-27 04:23:37 figs/eval.py:73 No job name provided, using 'libero_smolvla' as job name.
+INFO 2026-11-27 04:23:37 bot_eval.py:813 {'env': {'camera_name': 'agentview_image,robot0_eye_in_hand_image',
+         'camera_name_mapping': None,
+         'control_mode': 'relative',
+         'disable_env_checker': True,
+         'episode_length': None,
+         'features': {},
+         'features_map': {},
+         'fps': 20,
+         'hard_reset': True,
+         'init_states': True,
+         'is_libero_plus': False,
+         'max_parallel_tasks': 1,
+         'obs_type': 'pixels_agent_pos',
+         'observation_height': 360,
+         'observation_width': 360,
+         'render_mode': 'rgb_array',
+         'server': None,
+         'task': 'libero_spatial',
+         'task_ids': [8]},
+ 'eval': {'batch_size': 1,
+          'max_episode_steps': None,
+          'n_episodes': 2,
+          'recording': True,
+          'recording_private': False,
+          'recording_repo_id': None,
+          'use_async_envs': False},
+ 'job_name': 'libero_smolvla',
+ 'output_dir': PosixPath('/home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas10_riskShadow_disturb3cm_20261127_042316'),
+ 'policy': {'adapt_to_pi_aloha': False,
+            'add_image_special_tokens': False,
+            'attention_mode': 'cross_attn',
+            'chunk_size': 50,
+            'compile_mode': 'max-autotune',
+            'compile_model': False,
+            'device': 'cuda',
+            'dtype': None,
+            'empty_cameras': 0,
+            'expert_width_multiplier': 0.75,
+            'freeze_vision_encoder': False,
+            'input_features': {'observation.images.camera1': {'shape': (3,
+                                                                        256,
+                                                                        256),
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.camera2': {'shape': (3,
+                                                                        256,
+                                                                        256),
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.state': {'shape': (8,),
+                                                     'type': <FeatureType.STATE: 'STATE'>}},
+            'license': None,
+            'load_vlm_weights': True,
+            'max_action_dim': 32,
+            'max_period': 4.0,
+            'max_state_dim': 32,
+            'min_period': 0.004,
+            'n_action_steps': 10,
+            'n_obs_steps': 1,
+            'normalization_mapping': {'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'STATE': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>},
+            'num_expert_layers': 0,
+            'num_steps': 10,
+            'num_vlm_layers': 16,
+            'optimizer_betas': (0.9, 0.95),
+            'optimizer_eps': 1e-08,
+            'optimizer_fused': None,
+            'optimizer_grad_clip_norm': 10.0,
+            'optimizer_lr': 0.0001,
+            'optimizer_weight_decay': 1e-10,
+            'output_features': {'action': {'shape': (7,),
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'pad_language_to': 'max_length',
+            'prefix_length': 0,
+            'pretrained_path': PosixPath('lerobot/smolvla_libero'),
+            'pretrained_revision': None,
+            'private': None,
+            'push_to_hub': True,
+            'repo_id': 'pepijn223/smolvla_libero',
+            'resize_imgs_with_padding': (512, 512),
+            'rtc_config': None,
+            'scheduler_decay_lr': 2.5e-06,
+            'scheduler_decay_steps': 25000,
+            'scheduler_warmup_steps': 1000,
+            'self_attn_every_n_layers': 2,
+            'tags': None,
+            'tokenizer_max_length': 48,
+            'train_expert_only': False,
+            'train_state_proj': True,
+            'use_amp': False,
+            'use_cache': True,
+            'use_delta_joint_actions_aloha': False,
+            'use_peft': False,
+            'vlm_model_name': 'HuggingFaceTB/SmolVLM2-500M-Video-Instruct'},
+ 'rename_map': {'observation.images.image': 'observation.images.camera1',
+                'observation.images.image2': 'observation.images.camera2'},
+ 'seed': 1000,
+ 'tf32': True,
+ 'trust_remote_code': False}
+INFO 2026-11-27 04:23:37 bot_eval.py:835 Output dir: /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas10_riskShadow_disturb3cm_20261127_042316
+INFO 2026-11-27 04:23:37 bot_eval.py:837 Making environment (batch_size=1, async=False).
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING 2026-11-27 04:23:37 e/__init__.py:7 No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING 2026-11-27 04:23:37 e/__init__.py:8 It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING 2026-11-27 04:23:37 e/__init__.py:9 To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+INFO 2026-11-27 04:23:37 tesupport.py:24 No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+INFO 2026-11-27 04:23:38 s/libero.py:510 Creating LIBERO envs | suites=['libero_spatial'] | n_envs(per task)=1 | init_states=True
+INFO 2026-11-27 04:23:38 s/libero.py:517 Restricting to task_ids=[8]
+INFO 2026-11-27 04:23:38 bot_eval.py:862 Making policy.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:   0%|          | 1/489 [00:00<00:56,  8.61it/s]Loading weights:  10%|█         | 51/489 [00:00<00:01, 251.30it/s]Loading weights:  17%|█▋        | 84/489 [00:00<00:01, 277.35it/s]Loading weights:  24%|██▍       | 118/489 [00:00<00:01, 298.52it/s]Loading weights:  32%|███▏      | 155/489 [00:00<00:01, 319.17it/s]Loading weights:  39%|███▉      | 191/489 [00:00<00:00, 328.52it/s]Loading weights:  47%|████▋     | 231/489 [00:00<00:00, 347.08it/s]Loading weights:  54%|█████▍    | 266/489 [00:00<00:00, 339.60it/s]Loading weights:  68%|██████▊   | 333/489 [00:00<00:00, 438.22it/s]Loading weights:  78%|███████▊  | 381/489 [00:01<00:00, 446.59it/s]Loading weights:  94%|█████████▍| 461/489 [00:01<00:00, 539.76it/s]Loading weights: 100%|██████████| 489/489 [00:01<00:00, 413.21it/s]
+INFO 2026-11-27 04:23:47 gs/video.py:193 Using video codec: libsvtav1
+INFO 2026-11-27 04:23:47 gs/video.py:193 Using video codec: hevc
+Reducing the number of VLM layers to 16 ...
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at /home/sdr3dd/.cache/libero/assets
+Map:   0%|          | 0/92 [00:00<?, ? examples/s]Map: 100%|██████████| 92/92 [00:00<00:00, 3487.96 examples/s]
+/sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=477291) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 360 / 360 / 20 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 360 / 360 / 20 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[episode] {"episode": 0, "seed": 1000, "success": true, "n_steps": 92, "wall_s": 21.9, "model_queries": 10, "recording_dir": "episode_000", "model_queries_expected": 10, "risk_forced_queries": 0, "risk_steps": 92, "risk_ms_median": 4.79, "risk_shadow": true, "disturb_cm": 3.0, "disturb_radius_m": 0.1, "disturb_step": 32, "disturb_dist_m": 0.0979, "disturb_side": 1, "disturb_bowl_before": [0.0071, 0.2982, 0.8984], "disturb_contacts_before": ["table"], "disturb_bowl_after": [0.0346, 0.3103, 0.8984], "disturb_moved_cm": 3.0, "disturb_plate_dist_change_cm": 0.371, "disturb_contacts_after": ["table"], "disturb_drift10_cm": 0.0, "disturb_dz10_cm": 0.0}
+INFO 2026-11-27 04:24:06 gs/video.py:193 Using video codec: libsvtav1
+INFO 2026-11-27 04:24:06 gs/video.py:193 Using video codec: hevc
+Map:   0%|          | 0/280 [00:00<?, ? examples/s]Map: 100%|██████████| 280/280 [00:00<00:00, 3775.12 examples/s]
+/sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=477291) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 360 / 360 / 20 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 360 / 360 / 20 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x55ecee916640] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x55ecee916640] Starting second pass: moving the moov atom to the beginning of the file
+[episode] {"episode": 1, "seed": 1001, "success": false, "n_steps": 280, "wall_s": 43.3, "model_queries": 28, "recording_dir": "episode_001", "model_queries_expected": 28, "risk_forced_queries": 0, "risk_steps": 280, "risk_ms_median": 5.82, "risk_shadow": true, "disturb_cm": 3.0, "disturb_radius_m": 0.1, "disturb_step": 35, "disturb_dist_m": 0.0987, "disturb_side": -1, "disturb_bowl_before": [0.0167, 0.3207, 0.8984], "disturb_contacts_before": ["table"], "disturb_bowl_after": [-0.0123, 0.3131, 0.8984], "disturb_moved_cm": 3.0, "disturb_plate_dist_change_cm": 0.369, "disturb_contacts_after": ["table"], "disturb_drift10_cm": 0.0, "disturb_dz10_cm": 0.0}
+INFO 2026-11-27 04:24:49 bot_eval.py:908 Overall Aggregated Metrics:
+INFO 2026-11-27 04:24:49 bot_eval.py:909 {'avg_sum_reward': 0.5, 'avg_max_reward': 0.5, 'pc_success': 50.0, 'n_episodes': 2, 'n_success': 1, 'pc_success_ci95': [9.453120573423075, 90.54687942657694], 'eval_s': 66.03717184066772, 'eval_ep_s': 33.01858639717102, 'video_paths': [], 'predicted_video_paths': []}
+INFO 2026-11-27 04:24:49 bot_eval.py:911 Success rate 50.0% (1/2 episodes, 95% Wilson interval 9.5% to 90.5%)
+INFO 2026-11-27 04:24:49 bot_eval.py:922 
+Aggregated Metrics for per_task:
+INFO 2026-11-27 04:24:49 bot_eval.py:923 [{'task_group': 'libero_spatial', 'task_id': 8, 'metrics': {'sum_rewards': [1.0, 0.0], 'max_rewards': [1.0, 0.0], 'successes': [True, False], 'video_paths': [], 'predicted_video_paths': []}, 'n_episodes': 2, 'n_success': 1, 'pc_success': 50.0, 'pc_success_ci95': [9.453120573423075, 90.54687942657694]}]
+INFO 2026-11-27 04:24:49 bot_eval.py:922 
+Aggregated Metrics for per_group:
+INFO 2026-11-27 04:24:49 bot_eval.py:923 {'libero_spatial': {'avg_sum_reward': 0.5, 'avg_max_reward': 0.5, 'pc_success': 50.0, 'n_episodes': 2, 'n_success': 1, 'pc_success_ci95': [9.453120573423075, 90.54687942657694], 'video_paths': [], 'predicted_video_paths': []}}
+INFO 2026-11-27 04:24:49 bot_eval.py:922 
+Aggregated Metrics for overall:
+INFO 2026-11-27 04:24:49 bot_eval.py:923 {'avg_sum_reward': 0.5, 'avg_max_reward': 0.5, 'pc_success': 50.0, 'n_episodes': 2, 'n_success': 1, 'pc_success_ci95': [9.453120573423075, 90.54687942657694], 'eval_s': 66.03717184066772, 'eval_ep_s': 33.01858639717102, 'video_paths': [], 'predicted_video_paths': []}
+INFO 2026-11-27 04:24:49 bot_eval.py:941 End of eval

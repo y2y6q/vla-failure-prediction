@@ -1,0 +1,93 @@
+{
+ "summary": {
+  "run": "smolvla_batch_nas10_riskShadow_disturb0cm_20261127_042200",
+  "disturb_cm": 0.0,
+  "disturb_radius_m": 0.1,
+  "episodes": 2,
+  "successes": 2,
+  "triggered": 2,
+  "successes_by_side": {
+   "1": [
+    1,
+    1
+   ],
+   "-1": [
+    1,
+    1
+   ]
+  },
+  "trigger_step": {
+   "min": 32,
+   "median": 33.5,
+   "max": 35,
+   "n": 2
+  },
+  "trigger_dist_m": {
+   "min": 0.0979,
+   "median": 0.0983,
+   "max": 0.0987,
+   "n": 2
+  },
+  "first_close_step": {
+   "min": 47,
+   "median": 47.5,
+   "max": 48,
+   "n": 2
+  },
+  "steps_before_first_close": {
+   "min": 13,
+   "median": 14.0,
+   "max": 15,
+   "n": 2
+  },
+  "moved_cm": null,
+  "drift10_cm": null,
+  "trace_eef_vs_state_mm": {
+   "min": 0.419,
+   "median": 0.4245,
+   "max": 0.43,
+   "n": 2
+  },
+  "problems": {
+   "not_triggered": [],
+   "triggered_at_or_after_first_close": [],
+   "trace_eef_vs_state_over_1mm": []
+  },
+  "all_ok": true,
+  "recordings_read": true
+ },
+ "episodes": [
+  {
+   "episode": 0,
+   "success": true,
+   "n_steps": 91,
+   "model_queries": 10,
+   "risk_forced_queries": 0,
+   "disturb_step": 32,
+   "disturb_dist_m": 0.0979,
+   "disturb_side": 1,
+   "disturb_contacts_before": [
+    "table"
+   ],
+   "first_close_step": 47,
+   "trace_eef_vs_state_mm": 0.43,
+   "steps_before_first_close": 15
+  },
+  {
+   "episode": 1,
+   "success": true,
+   "n_steps": 102,
+   "model_queries": 11,
+   "risk_forced_queries": 0,
+   "disturb_step": 35,
+   "disturb_dist_m": 0.0987,
+   "disturb_side": -1,
+   "disturb_contacts_before": [
+    "table"
+   ],
+   "first_close_step": 48,
+   "trace_eef_vs_state_mm": 0.419,
+   "steps_before_first_close": 13
+  }
+ ]
+}

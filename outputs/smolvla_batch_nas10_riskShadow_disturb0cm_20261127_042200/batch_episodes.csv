@@ -1,0 +1,3 @@
+episode,seed,init_state_index,success,n_steps,timeout,wall_s,vla_calls,vla_calls_expected,recorded_frames,recorded_success,eval_info_success,video_frames_front,video_frames_wrist
+0,1000,0,True,91,False,21.9,10,10,91,True,True,91,91
+1,1001,1,True,102,False,18.0,11,11,102,True,True,102,102

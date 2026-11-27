@@ -1,0 +1,121 @@
+{
+ "summary": {
+  "run": "smolvla_batch_nas10_riskShadow_disturb3cm_20261127_042316",
+  "disturb_cm": 3.0,
+  "disturb_radius_m": 0.1,
+  "episodes": 2,
+  "successes": 1,
+  "triggered": 2,
+  "successes_by_side": {
+   "1": [
+    1,
+    1
+   ],
+   "-1": [
+    0,
+    1
+   ]
+  },
+  "trigger_step": {
+   "min": 32,
+   "median": 33.5,
+   "max": 35,
+   "n": 2
+  },
+  "trigger_dist_m": {
+   "min": 0.0979,
+   "median": 0.0983,
+   "max": 0.0987,
+   "n": 2
+  },
+  "first_close_step": {
+   "min": 48,
+   "median": 48.5,
+   "max": 49,
+   "n": 2
+  },
+  "steps_before_first_close": {
+   "min": 13,
+   "median": 15.0,
+   "max": 17,
+   "n": 2
+  },
+  "moved_cm": {
+   "min": 3.0,
+   "median": 3.0,
+   "max": 3.0,
+   "n": 2
+  },
+  "drift10_cm": {
+   "min": 0.0,
+   "median": 0.0,
+   "max": 0.0,
+   "n": 2
+  },
+  "trace_eef_vs_state_mm": {
+   "min": 0.419,
+   "median": 0.4245,
+   "max": 0.43,
+   "n": 2
+  },
+  "problems": {
+   "not_triggered": [],
+   "triggered_at_or_after_first_close": [],
+   "trace_eef_vs_state_over_1mm": [],
+   "moved_not_disturb_cm": [],
+   "touching_more_than_the_table_after": [],
+   "not_at_rest_10_steps_later": [],
+   "ended_within_10_steps_of_the_move": []
+  },
+  "all_ok": true,
+  "recordings_read": true
+ },
+ "episodes": [
+  {
+   "episode": 0,
+   "success": true,
+   "n_steps": 92,
+   "model_queries": 10,
+   "risk_forced_queries": 0,
+   "disturb_step": 32,
+   "disturb_dist_m": 0.0979,
+   "disturb_side": 1,
+   "disturb_moved_cm": 3.0,
+   "disturb_plate_dist_change_cm": 0.371,
+   "disturb_contacts_before": [
+    "table"
+   ],
+   "disturb_contacts_after": [
+    "table"
+   ],
+   "disturb_drift10_cm": 0.0,
+   "disturb_dz10_cm": 0.0,
+   "first_close_step": 49,
+   "trace_eef_vs_state_mm": 0.43,
+   "steps_before_first_close": 17
+  },
+  {
+   "episode": 1,
+   "success": false,
+   "n_steps": 280,
+   "model_queries": 28,
+   "risk_forced_queries": 0,
+   "disturb_step": 35,
+   "disturb_dist_m": 0.0987,
+   "disturb_side": -1,
+   "disturb_moved_cm": 3.0,
+   "disturb_plate_dist_change_cm": 0.369,
+   "disturb_contacts_before": [
+    "table"
+   ],
+   "disturb_contacts_after": [
+    "table"
+   ],
+   "disturb_drift10_cm": 0.0,
+   "disturb_dz10_cm": 0.0,
+   "first_close_step": 48,
+   "trace_eef_vs_state_mm": 0.419,
+   "steps_before_first_close": 13
+  }
+ ]
+}
