@@ -6,6 +6,7 @@
     "D seed 1000": "outputs/smolvla_batch_nas20_riskD_20261126_211743",
     "default seed 1000": "outputs/smolvla_batch_riskShadow_20261127_032837"
   },
+  "condition": "\u65e0\u6270\u52a8",
   "seeds": [
     1000
   ],

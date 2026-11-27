@@ -66,16 +66,27 @@ def load_run(run: Path) -> dict:
             "failure_types": json.loads(ft.read_text())["final_counts"] if ft.exists() else None}
 
 
+def condition_of(run: Path) -> str:
+    """Exp 2 condition from the folder tag 07 adds with DISTURB_CM (disturbXcm_); "" = no disturbance."""
+    import re
+    m = re.search(r"_disturb([0-9.]+)cm_", run.name)
+    if not m:
+        return ""
+    return f"碗移动 {m.group(1)} cm" if float(m.group(1)) > 0 else "扰动只记录、不移动"
+
+
 def label_of(d: dict) -> str:
-    """Group label from the run folder's tags (07 adds sigK_ / riskD_ / riskShadow_ to the name)."""
+    """Group label from the run folder's tags (07 adds sigK_ / riskD_ / riskShadow_ / disturbXcm_ to the name)."""
     name, nas = d["run"].name, d["summary"]["policy_n_action_steps"]
+    cond = condition_of(d["run"])
+    cond = f"；{cond}" if cond else ""
     if "_riskD_" in name:
-        return f"{nas}，风险高时提前（D 组）"
+        return f"{nas}，风险高时提前（D 组{cond}）"
     if "_riskShadow_" in name:
-        return f"{nas}（只记风险）"
+        return f"{nas}（只记风险{cond}）"
     if "_sig" in name:
-        return f"{nas}（带信号）"
-    return str(nas)
+        return f"{nas}（带信号{cond}）"
+    return f"{nas}（{cond[1:]}）" if cond else str(nas)
 
 
 def gpu_of(run: Path) -> str:

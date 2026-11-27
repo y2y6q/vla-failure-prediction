@@ -123,8 +123,14 @@ def main() -> None:
         if (g, seed) in runs:
             raise SystemExit(f"group {g} seed {seed} given twice: {runs[(g, seed)]['run']} and {path}")
         d["group"], d["seed"], d["gpu"] = g, seed, c09.gpu_of(path)
+        d["condition"] = c09.condition_of(path)
+        other = next(iter(runs.values()), None)
+        if other is not None and other["condition"] != d["condition"]:
+            raise SystemExit(f"{path}: condition '{d['condition'] or '无扰动'}', but {other['run']} has "
+                             f"'{other['condition'] or '无扰动'}'; compare one Exp 2 condition at a time")
         runs[(g, seed)] = d
     seeds = sorted({s for _, s in runs})
+    condition = next(iter(runs.values()))["condition"] or "无扰动"
     groups = [g for g in GROUPS if any(k[0] == g for k in runs)]
     gpus = sorted({d["gpu"] for d in runs.values()})
     scenes = list(range(n_eps))
@@ -241,12 +247,13 @@ def main() -> None:
         w.writerows(scene_rows)
     (a.out / "summary.json").write_text(json.dumps({
         "runs": {f"{g} seed {s}": d["run"].as_posix() for (g, s), d in sorted(runs.items())},
-        "seeds": seeds, "groups": groups, "gpus": gpus, "episodes_per_run": n_eps,
+        "condition": condition, "seeds": seeds, "groups": groups, "gpus": gpus, "episodes_per_run": n_eps,
         "bootstrap": {"replicates": N_BOOT, "rng_seed": BOOT_SEED, "unit": "initial scene (all its seeds together)"},
         "per_run": run_rows, "per_group": group_rows, "comparisons": comp_rows, "scenes": scene_rows,
     }, indent=2) + "\n", encoding="utf-8")
 
-    L = [f"种子：{', '.join(map(str, seeds))}；每组每个种子 {n_eps} 条（初始场景 0–{n_eps - 1}）；GPU：{', '.join(gpus)}。", ""]
+    L = [f"条件：{condition}。种子：{', '.join(map(str, seeds))}；每组每个种子 {n_eps} 条（初始场景 0–{n_eps - 1}）；"
+         f"GPU：{', '.join(gpus)}。", ""]
     L += ["| 组 | " + " | ".join(f"seed {s}" for s in seeds) + " | 合计 | 成功率（Wilson 95%，未考虑场景成簇） "
           "| 平均步数（全部 / 成功） | 每条 VLA 调用（全部 / 成功 / 失败） | 没抓到碗 | 掉落 | 放错位置 | 其他 |"]
     L.append("|" + "---|" * (L[-1].count("|") - 1))
