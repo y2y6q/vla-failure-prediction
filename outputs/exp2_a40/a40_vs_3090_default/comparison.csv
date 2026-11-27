@@ -1,0 +1,3 @@
+run,group,gpu,n_action_steps,episodes,successes,success_pc,success_ci95_pc,mean_steps_all,mean_steps_success,mean_wall_s_per_episode,mean_vla_calls,vla_calls_source,timeouts,Missed Grasp,Dropped Object,Wrong Placement,Other/Unclear,vs_ref_b_ref_ok_run_fail,vs_ref_c_ref_fail_run_ok,mcnemar_p,same_success_and_steps_as_ref
+smolvla_batch_20261126_034050,50,RTX 3090,50,50,25,50.0,36.6-63.4,193.6,107.2,19.2,4.18,ceil(steps / n_action_steps),25,12,0,13,0,,,,
+smolvla_batch_riskShadow_20261127_032837,50（只记风险）,A40,50,50,24,48.0,34.8-61.5,193.7,100.3,12.4,4.22,counted by 07a,26,12,0,14,0,3,2,1,39

@@ -1,0 +1,56 @@
+{
+  "reference": "outputs/smolvla_batch_20261126_034050",
+  "runs": [
+    "outputs/smolvla_batch_riskShadow_20261127_032837"
+  ],
+  "rows": [
+    {
+      "run": "smolvla_batch_20261126_034050",
+      "group": "50",
+      "gpu": "RTX 3090",
+      "n_action_steps": 50,
+      "episodes": 50,
+      "successes": 25,
+      "success_pc": 50.0,
+      "success_ci95_pc": "36.6-63.4",
+      "mean_steps_all": 193.6,
+      "mean_steps_success": 107.2,
+      "mean_wall_s_per_episode": 19.2,
+      "mean_vla_calls": 4.18,
+      "vla_calls_source": "ceil(steps / n_action_steps)",
+      "timeouts": 25,
+      "Missed Grasp": 12,
+      "Dropped Object": 0,
+      "Wrong Placement": 13,
+      "Other/Unclear": 0,
+      "vs_ref_b_ref_ok_run_fail": "",
+      "vs_ref_c_ref_fail_run_ok": "",
+      "mcnemar_p": "",
+      "same_success_and_steps_as_ref": ""
+    },
+    {
+      "run": "smolvla_batch_riskShadow_20261127_032837",
+      "group": "50\uff08\u53ea\u8bb0\u98ce\u9669\uff09",
+      "gpu": "A40",
+      "n_action_steps": 50,
+      "episodes": 50,
+      "successes": 24,
+      "success_pc": 48.0,
+      "success_ci95_pc": "34.8-61.5",
+      "mean_steps_all": 193.7,
+      "mean_steps_success": 100.3,
+      "mean_wall_s_per_episode": 12.4,
+      "mean_vla_calls": 4.22,
+      "vla_calls_source": "counted by 07a",
+      "timeouts": 26,
+      "Missed Grasp": 12,
+      "Dropped Object": 0,
+      "Wrong Placement": 14,
+      "Other/Unclear": 0,
+      "vs_ref_b_ref_ok_run_fail": 3,
+      "vs_ref_c_ref_fail_run_ok": 2,
+      "mcnemar_p": "1",
+      "same_success_and_steps_as_ref": 39
+    }
+  ]
+}

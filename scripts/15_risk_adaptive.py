@@ -61,7 +61,19 @@ def task_dir_of(run: Path) -> Path:
 
 
 def read_jsonl(path: Path) -> list[dict]:
-    return [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]
+    with (gzip.open if path.suffix == ".gz" else open)(path, "rt", encoding="utf-8") as fh:
+        return [json.loads(line) for line in fh if line.strip()]
+
+
+def run_log(run: Path, name: str) -> Path:
+    """recordings/<task>/<name> of a run (Rivanna), or the copy committed at the top of the run folder when
+    recordings/ is not there (git checkout): episodes.jsonl as is, risk.jsonl as risk.jsonl.gz."""
+    if (run / "recordings").is_dir():
+        return task_dir_of(run) / name
+    for p in (run / name, run / f"{name}.gz"):
+        if p.exists():
+            return p
+    raise SystemExit(f"{run.name}: no recordings/ and no {name}(.gz) at the top of the run folder")
 
 
 def risk_from_pred(pred: Path) -> tuple[dict, dict, str]:
@@ -87,8 +99,7 @@ def risk_from_shadow_runs(runs: list[Path]) -> tuple[dict, dict, str, list[str]]
     """Risk that 07a computed online (raw frames) in RISK_SHADOW=1 runs, which never replan because of it."""
     success, risk, ckpts = {}, {}, None
     for run in runs:
-        td = task_dir_of(run)
-        eps = {int(e["episode"]): e for e in read_jsonl(td / "episodes.jsonl")}
+        eps = {int(e["episode"]): e for e in read_jsonl(run_log(run, "episodes.jsonl"))}
         if not eps or not all(e.get("risk_shadow") is True for e in eps.values()):
             raise SystemExit(f"{run.name}: not a RISK_SHADOW=1 run (episodes.jsonl risk_shadow)")
         rc = json.loads((run / "risk_config.json").read_text(encoding="utf-8"))
@@ -96,7 +107,7 @@ def risk_from_shadow_runs(runs: list[Path]) -> tuple[dict, dict, str, list[str]]
             raise SystemExit(f"{run.name}: other predictor checkpoints than the first run")
         ckpts = rc["checkpoints"]
         rows = {}
-        for r in read_jsonl(td / "risk.jsonl"):
+        for r in read_jsonl(run_log(run, "risk.jsonl")):
             rows.setdefault(int(r["episode"]), []).append(r)
         for r in csv.DictReader(open(run / "batch_episodes.csv", encoding="utf-8")):
             ep, n = int(r["episode"]), int(r["n_steps"])
@@ -287,11 +298,10 @@ def summarize(a: argparse.Namespace) -> None:
     lines = ["| 运行 | 成功 | 每条 VLA 调用 | 其中风险提前触发（全部 / 成功 / 失败） | 高 / 中 / 低风险步的比例 | 风险计算中位耗时 ms |",
              "|---|---|---|---|---|---|"]
     for run in a.runs:
-        td = task_dir_of(run)
         cfg = json.loads((a.config or run / "risk_config.json").read_text(encoding="utf-8"))
-        eps = {int(e["episode"]): e for e in read_jsonl(td / "episodes.jsonl")}
+        eps = {int(e["episode"]): e for e in read_jsonl(run_log(run, "episodes.jsonl"))}
         rows = {}
-        for r in read_jsonl(td / "risk.jsonl"):
+        for r in read_jsonl(run_log(run, "risk.jsonl")):
             rows.setdefault(int(r["episode"]), []).append(r)
         shadow = all(e.get("risk_shadow") is True for e in eps.values())
 

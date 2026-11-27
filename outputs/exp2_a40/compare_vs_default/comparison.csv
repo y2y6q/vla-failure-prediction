@@ -1,0 +1,6 @@
+run,group,gpu,n_action_steps,episodes,successes,success_pc,success_ci95_pc,mean_steps_all,mean_steps_success,mean_wall_s_per_episode,mean_vla_calls,vla_calls_source,timeouts,Missed Grasp,Dropped Object,Wrong Placement,Other/Unclear,vs_ref_b_ref_ok_run_fail,vs_ref_c_ref_fail_run_ok,mcnemar_p,same_success_and_steps_as_ref
+smolvla_batch_nas5_riskShadow_20261127_033951,5（只记风险）,A40,5,50,40,80.0,67.0-88.8,135.4,99.3,13.4,27.42,counted by 07a,10,6,0,4,0,2,18,0.0004,10
+smolvla_batch_nas10_riskShadow_20261127_035148,10（只记风险）,A40,10,50,42,84.0,71.5-91.7,125.0,95.5,10.7,12.86,counted by 07a,8,3,0,2,3,0,18,7.6e-06,9
+smolvla_batch_nas20_riskShadow_20261126_210746,20（只记风险）,A40,20,50,38,76.0,62.6-85.7,145.9,103.5,10.8,7.52,counted by 07a,12,6,0,6,0,3,17,0.0026,10
+smolvla_batch_nas20_riskD_20261126_211743,20，风险高时提前（D 组）,A40,20,50,42,84.0,71.5-91.7,126.3,97.0,11.5,14.24,counted by 07a,8,5,0,3,0,0,18,7.6e-06,9
+smolvla_batch_riskShadow_20261127_032837,50（只记风险）,A40,50,50,24,48.0,34.8-61.5,193.7,100.3,12.4,4.22,counted by 07a,26,12,0,14,0,,,,
