@@ -66,6 +66,26 @@ def load_run(run: Path) -> dict:
             "failure_types": json.loads(ft.read_text())["final_counts"] if ft.exists() else None}
 
 
+def label_of(d: dict) -> str:
+    """Group label from the run folder's tags (07 adds sigK_ / riskD_ / riskShadow_ to the name)."""
+    name, nas = d["run"].name, d["summary"]["policy_n_action_steps"]
+    if "_riskD_" in name:
+        return f"{nas}，风险高时提前（D 组）"
+    if "_riskShadow_" in name:
+        return f"{nas}（只记风险）"
+    if "_sig" in name:
+        return f"{nas}（带信号）"
+    return str(nas)
+
+
+def gpu_of(run: Path) -> str:
+    meta = run / "run_meta.txt"
+    if not meta.exists():
+        return ""
+    names = [ln.split(",")[0].strip() for ln in meta.read_text(encoding="utf-8").splitlines() if ln.startswith("NVIDIA")]
+    return names[0].replace("NVIDIA ", "").replace("GeForce ", "") if names else ""
+
+
 def mean(xs: list[float]) -> float:
     return sum(xs) / len(xs) if xs else float("nan")
 
@@ -77,6 +97,8 @@ def describe(d: dict) -> dict:
     counted = all(e["calls"] is not None for e in eps)
     row = {
         "run": d["run"].name,
+        "group": label_of(d),
+        "gpu": gpu_of(d["run"]),
         "n_action_steps": d["summary"]["policy_n_action_steps"],
         "episodes": n,
         "successes": k,
@@ -117,7 +139,7 @@ def main() -> None:
                    for k, e in d["eps"].items())
         rows.append({**describe(d), "vs_ref_b_ref_ok_run_fail": b, "vs_ref_c_ref_fail_run_ok": c,
                      "mcnemar_p": f"{mcnemar_exact(b, c):.2g}", "same_success_and_steps_as_ref": same})
-    rows.sort(key=lambda r: r["n_action_steps"])
+    rows.sort(key=lambda r: (r["n_action_steps"], r["group"]))
 
     a.out.mkdir(parents=True, exist_ok=True)
     with open(a.out / "comparison.csv", "w", newline="", encoding="utf-8") as fh:
@@ -126,13 +148,13 @@ def main() -> None:
         w.writerows(rows)
     (a.out / "comparison.json").write_text(json.dumps(
         {"reference": a.ref.as_posix(), "runs": [r.as_posix() for r in a.runs], "rows": rows}, indent=2) + "\n")
-    head = ("| 每多少步重新查询 SmolVLA (n_action_steps) | 成功 | 成功率 (95% CI) | 平均步数（全部 / 成功） "
+    head = ("| 每多少步重新查询 SmolVLA (n_action_steps) | GPU | 成功 | 成功率 (95% CI) | 平均步数（全部 / 成功） "
             "| 每条平均秒数 | 每条平均 VLA 调用 | 与参考配对 b / c, p | 没抓到碗 | 掉落 | 放错位置 | 其他 |")
     lines = [head, "|" + "---|" * (head.count("|") - 1)]
     for r in rows:
         pair = ("参考" if r["run"] == a.ref.name else
                 f"{r['vs_ref_b_ref_ok_run_fail']} / {r['vs_ref_c_ref_fail_run_ok']}, p={r['mcnemar_p']}")
-        lines.append(f"| {r['n_action_steps']} | {r['successes']}/{r['episodes']} | {r['success_pc']}% "
+        lines.append(f"| {r['group']} | {r['gpu']} | {r['successes']}/{r['episodes']} | {r['success_pc']}% "
                      f"({r['success_ci95_pc']}) | {r['mean_steps_all']} / {r['mean_steps_success']} "
                      f"| {r['mean_wall_s_per_episode']} | {r['mean_vla_calls']}"
                      f"{'' if r['vla_calls_source'] == 'counted by 07a' else '*'} | {pair} "
