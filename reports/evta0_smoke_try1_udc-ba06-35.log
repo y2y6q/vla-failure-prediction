@@ -1,0 +1,59 @@
+2026-11-27T04:44:03-05:00
+a334e5d 19_evta0_baseline.py: the eVTA0 reward-model baseline for Exp 1 (plan item 5)
+Traceback (most recent call last):
+  File "/scratch/sdr3dd/envs/evta0/lib/python3.11/site-packages/sympy/__init__.py", line 22, in <module>
+    import mpmath
+ModuleNotFoundError: No module named 'mpmath'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/sfs/gpfs/tardis/home/sdr3dd/vla_wt_evta0/scripts/19_evta0_baseline.py", line 464, in <module>
+    main()
+  File "/sfs/gpfs/tardis/home/sdr3dd/vla_wt_evta0/scripts/19_evta0_baseline.py", line 458, in main
+    cmd_score(a)
+  File "/sfs/gpfs/tardis/home/sdr3dd/vla_wt_evta0/scripts/19_evta0_baseline.py", line 211, in cmd_score
+    m11 = load_module("m11", "11_extract_features.py")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sfs/gpfs/tardis/home/sdr3dd/vla_wt_evta0/scripts/19_evta0_baseline.py", line 64, in load_module
+    spec.loader.exec_module(mod)
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/sfs/gpfs/tardis/home/sdr3dd/vla_wt_evta0/scripts/11_extract_features.py", line 39, in <module>
+    import torchvision
+  File "/scratch/sdr3dd/envs/evta0/lib/python3.11/site-packages/torchvision/__init__.py", line 10, in <module>
+    from torchvision import _meta_registrations, datasets, io, models, ops, transforms, utils  # usort:skip
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sdr3dd/envs/evta0/lib/python3.11/site-packages/torchvision/models/__init__.py", line 2, in <module>
+    from .convnext import *
+  File "/scratch/sdr3dd/envs/evta0/lib/python3.11/site-packages/torchvision/models/convnext.py", line 8, in <module>
+    from ..ops.misc import Conv2dNormActivation, Permute
+  File "/scratch/sdr3dd/envs/evta0/lib/python3.11/site-packages/torchvision/ops/__init__.py", line 23, in <module>
+    from .poolers import MultiScaleRoIAlign
+  File "/scratch/sdr3dd/envs/evta0/lib/python3.11/site-packages/torchvision/ops/poolers.py", line 10, in <module>
+    from .roi_align import roi_align
+  File "/scratch/sdr3dd/envs/evta0/lib/python3.11/site-packages/torchvision/ops/roi_align.py", line 7, in <module>
+    from torch._dynamo.utils import is_compile_supported
+  File "/scratch/sdr3dd/envs/evta0/lib/python3.11/site-packages/torch/_dynamo/__init__.py", line 3, in <module>
+    from . import convert_frame, eval_frame, resume_execution
+  File "/scratch/sdr3dd/envs/evta0/lib/python3.11/site-packages/torch/_dynamo/convert_frame.py", line 33, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "/scratch/sdr3dd/envs/evta0/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 27, in <module>
+    from torch._dynamo.exc import TensorifyScalarRestartAnalysis
+  File "/scratch/sdr3dd/envs/evta0/lib/python3.11/site-packages/torch/_dynamo/exc.py", line 11, in <module>
+    from .utils import counters
+  File "/scratch/sdr3dd/envs/evta0/lib/python3.11/site-packages/torch/_dynamo/utils.py", line 66, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "/scratch/sdr3dd/envs/evta0/lib/python3.11/site-packages/torch/fx/experimental/symbolic_shapes.py", line 74, in <module>
+    from torch.utils._sympy.functions import (
+  File "/scratch/sdr3dd/envs/evta0/lib/python3.11/site-packages/torch/utils/_sympy/functions.py", line 18, in <module>
+    import sympy
+  File "/scratch/sdr3dd/envs/evta0/lib/python3.11/site-packages/sympy/__init__.py", line 24, in <module>
+    raise ImportError("SymPy now depends on mpmath as an external library. "
+ImportError: SymPy now depends on mpmath as an external library. See https://docs.sympy.org/latest/install.html#mpmath for more information.
+srun: error: udc-ba06-35: task 0: Exited with exit code 1
+srun: Terminating StepId=23494678.60
+EXIT 1
+2026-11-27T04:44:07-05:00
+memory.used [MiB], memory.total [MiB]
+4254 MiB, 46068 MiB

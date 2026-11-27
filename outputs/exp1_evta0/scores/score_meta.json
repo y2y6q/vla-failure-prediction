@@ -1,0 +1,91 @@
+{
+ "checkpoint": "/sfs/weka/scratch/sdr3dd/hf/hub/models--notmuch2--eVTA0_models/snapshots/5d72be91fd115a10cb19ccec04e9957f0615d54d/reward_model/libero/checkpoint_adapter.pth",
+ "checkpoint_sha256": "417f0572fe1c21c3099108a5d9c40d34aa72c7f2bdb861592e61204c684f65dd",
+ "checkpoint_outer_keys": [
+  "checkpoint_schema_version",
+  "model_state"
+ ],
+ "checkpoint_metadata": {
+  "checkpoint_schema_version": 1
+ },
+ "checkpoint_protocol": {
+  "protocol_version": "eVTA0",
+  "prompt_version": "eVTA0",
+  "context_window": 5,
+  "frame_interval": 2,
+  "target_horizon": 2,
+  "padding_policy": "zero_left",
+  "goal_prompt_sha256": "8f25ea8d427a97013b28d68085635e0341825f21f8bb271ac91f736fe2bb64dc",
+  "pretrained_path": null
+ },
+ "base_model": "Qwen/Qwen3-VL-4B-Instruct",
+ "base_model_snapshot": "/sfs/weka/scratch/sdr3dd/hf/hub/models--Qwen--Qwen3-VL-4B-Instruct/snapshots/ebb281ec70b05090aa6165b016eac8ec08e71b17",
+ "evta0_code_commit": "8017928d59bc1d3d9051eba43011bd140bf76f54",
+ "load_s": 2.7,
+ "versions": {
+  "python": "3.11.18",
+  "torch": "2.6.0+cu124",
+  "transformers": "5.8.0",
+  "peft": "0.19.1",
+  "accelerate": "1.13.0",
+  "cv2": "5.1.0"
+ },
+ "gpu": "NVIDIA A40",
+ "host": "udc-ba06-35",
+ "task_prompt": "pick up the black bowl next to the plate and place it on the plate",
+ "task_prompts_in_file": [
+  "pick up the black bowl next to the plate and place it on the plate"
+ ],
+ "stride": 4,
+ "batch": 8,
+ "episodes_limit": 0,
+ "frames": "11.read_video_rgb256: OpenCV, BGR->RGB, INTER_AREA 360->256",
+ "started": "2026-11-27T04:49:23",
+ "runs": {
+  "smolvla_batch_20261126_034050": {
+   "episodes": 50,
+   "states": 2473,
+   "s": 629.9,
+   "states_per_s": 3.93,
+   "finished": "2026-11-27T05:00:36"
+  },
+  "smolvla_batch_nas5_20261126_041436": {
+   "episodes": 50,
+   "states": 1581,
+   "s": 378.9,
+   "states_per_s": 4.17,
+   "finished": "2026-11-27T05:06:55"
+  },
+  "smolvla_batch_nas10_20261126_035939": {
+   "episodes": 50,
+   "states": 1665,
+   "s": 398.8,
+   "states_per_s": 4.18,
+   "finished": "2026-11-27T05:13:34"
+  },
+  "smolvla_batch_nas20_20261126_043138": {
+   "episodes": 50,
+   "states": 1803,
+   "s": 468.8,
+   "states_per_s": 3.85,
+   "finished": "2026-11-27T05:21:23"
+  }
+ },
+ "sanity": {
+  "n": 10,
+  "n_success": 7,
+  "n_fail": 3,
+  "stride": 10,
+  "p_last_success_mean": 0.730098158121109,
+  "p_last_fail_mean": 0.214633638660113,
+  "auc_p_last_success_above_fail": 1.0,
+  "all_scores_equal": false
+ },
+ "time_per_state": {
+  "n": 30,
+  "ms_median": 215.3,
+  "ms_min": 207.9,
+  "ms_max": 321.6,
+  "batch": 1
+ }
+}
