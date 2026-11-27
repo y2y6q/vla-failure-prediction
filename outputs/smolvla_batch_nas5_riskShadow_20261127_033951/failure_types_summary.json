@@ -23,8 +23,8 @@
       "reviewer_category": "Wrong Placement",
       "auto_reason": "no stable lifted hold (state only)",
       "visual_note": "bowl grasped at step 56 and on the plate from step 167 on, but not counted as success (off-centre or tilted); gripper above it",
-      "adjudicated_category": "",
-      "adjudication_note": ""
+      "adjudicated_category": "Wrong Placement",
+      "adjudication_note": "08 --frames: fingers close on the bowl at t=56-66 (4.7 -> 2.9 cm), lift it 8.3 cm at t=80 (2.5 cm), set it down on the plate at t=95 (dz -0.4) and open by t=112 (7.8 cm); the bowl then stays on the plate with the gripper open above it until the timeout, and LIBERO never counts it as on the plate. The short lift (about 15 steps) at a wider finger width than in successful grasps is why the state rule finds no stable hold -> Wrong Placement."
     }
   ],
   "final_counts": {
