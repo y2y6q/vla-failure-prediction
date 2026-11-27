@@ -11,6 +11,10 @@
 # Run on a login node (no GPU needed), logging to reports/:
 #   bash scripts/setup_evta0_env.sh 2>&1 | tee reports/setup_evta0_$(hostname -s).log
 set -euo pipefail
+# Keep ~/.local out: on Rivanna it holds packages of other projects (CUDA 13 wheels, torch-geometric, mpmath, ...).
+# Without this, pip counts them as installed and leaves them out of the env, and python puts them ahead of the env.
+# Run the env with PYTHONNOUSERSITE=1 as well.
+export PYTHONNOUSERSITE=1
 PROJ="$(cd "$(dirname "$0")/.." && pwd)"
 ENV_PREFIX="${ENV_PREFIX:-/scratch/$USER/envs/evta0}"
 export HF_HOME="${HF_HOME:-/scratch/$USER/hf}"
@@ -43,6 +47,7 @@ print("python", sys.version.split()[0], "torch", torch.__version__, "cuda build"
 from evta0.model import EVTA0  # imports only; the model is built on a GPU node
 print("evta0.model import ok")
 EOF
+pip check
 pip freeze > "$PROJ/reports/pip_freeze_evta0_$(hostname -s).txt"
 du -sh "$ENV_PREFIX" "$HF_HOME" 2>/dev/null || true
 echo "[done] eVTA0 env $ENV_PREFIX"
