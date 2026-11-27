@@ -34,6 +34,11 @@ Two parts:
         --out outputs/exp2_risk_adaptive/risk_config_online.json
     python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config.json \
         --run outputs/smolvla_batch_nas20_riskD_<ts> --features /scratch/$USER/vla_features_riskD
+    python scripts/15_risk_adaptive.py summarize --runs outputs/smolvla_batch_nas20_risk*_<ts> \
+        --out outputs/exp2_risk_adaptive
+
+3. `summarize`: per run, VLA queries, the queries the risk rule forced (team_plan's 额外干预次数) and the share of
+   steps in each risk band, for successes and failures.
 """
 from __future__ import annotations
 
@@ -275,6 +280,54 @@ def check(a: argparse.Namespace) -> None:
     print(json.dumps({k: v for k, v in res.items() if k != "per_episode"}, indent=1))
 
 
+def summarize(a: argparse.Namespace) -> None:
+    """Per run with RISK_CONFIG (group D or shadow): VLA queries, queries forced by the risk rule (team_plan's
+    额外干预次数), share of steps in each risk band, split by success / failure."""
+    out = {}
+    lines = ["| 运行 | 成功 | 每条 VLA 调用 | 其中风险提前触发（全部 / 成功 / 失败） | 高 / 中 / 低风险步的比例 | 风险计算中位耗时 ms |",
+             "|---|---|---|---|---|---|"]
+    for run in a.runs:
+        td = task_dir_of(run)
+        cfg = json.loads((a.config or run / "risk_config.json").read_text(encoding="utf-8"))
+        eps = {int(e["episode"]): e for e in read_jsonl(td / "episodes.jsonl")}
+        rows = {}
+        for r in read_jsonl(td / "risk.jsonl"):
+            rows.setdefault(int(r["episode"]), []).append(r)
+        shadow = all(e.get("risk_shadow") is True for e in eps.values())
+
+        def band_share(ep_ids: list[int]) -> dict:
+            rr = [r for k in ep_ids for r in rows[k]]
+            n = max(1, len(rr))
+            return {"high": sum(r["risk"] >= cfg["tau_high"] for r in rr) / n,
+                    "mid": sum(cfg["tau_low"] <= r["risk"] < cfg["tau_high"] for r in rr) / n,
+                    "low": sum(r["risk"] < cfg["tau_low"] for r in rr) / n}
+
+        groups = {"all": sorted(eps), "success": [k for k in eps if eps[k]["success"]],
+                  "failure": [k for k in eps if not eps[k]["success"]]}
+        res = {"shadow": shadow, "tau_low": cfg["tau_low"], "tau_high": cfg["tau_high"],
+               "episodes": len(eps), "successes": len(groups["success"]),
+               "risk_ms_median": float(np.median([r["risk_ms"] for v in rows.values() for r in v]))}
+        for g, ks in groups.items():
+            res[g] = {"n": len(ks),
+                      "mean_vla_calls": float(np.mean([eps[k]["model_queries"] for k in ks])) if ks else None,
+                      "mean_forced_queries": float(np.mean([eps[k]["risk_forced_queries"] for k in ks])) if ks else None,
+                      "mean_steps": float(np.mean([eps[k]["n_steps"] for k in ks])) if ks else None,
+                      "band_share": band_share(ks)}
+        out[run.name] = res
+        f = lambda g: "–" if res[g]["mean_forced_queries"] is None else f"{res[g]['mean_forced_queries']:.2f}"
+        b = res["all"]["band_share"]
+        lines.append(f"| {run.name}{'（只记风险）' if shadow else ''} | {res['successes']}/{res['episodes']} "
+                     f"| {res['all']['mean_vla_calls']:.2f} | {f('all')} / {f('success')} / {f('failure')} "
+                     f"| {b['high']:.2f} / {b['mid']:.2f} / {b['low']:.2f} | {res['risk_ms_median']:.1f} |")
+    a.out.mkdir(parents=True, exist_ok=True)
+    (a.out / "risk_summary.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    src = f" {a.config.name} 的阈值（所有运行相同）" if a.config else "各运行自己 risk_config.json 的阈值"
+    md = "\n".join(lines) + (f"\n\n高 / 中 / 低风险 = 风险 ≥ tau_high / 在两个阈值之间 / < tau_low，用{src}。"
+                             "只记风险的运行不会提前触发，所以那一列是 0。\n")
+    (a.out / "risk_summary.md").write_text(md, encoding="utf-8")
+    print(md)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -292,10 +345,15 @@ def main() -> None:
     k.add_argument("--config", type=Path, required=True)
     k.add_argument("--run", type=Path, required=True)
     k.add_argument("--features", type=Path, required=True)
+    s = sub.add_parser("summarize")
+    s.add_argument("--runs", type=Path, nargs="+", required=True, help="07 runs made with RISK_CONFIG")
+    s.add_argument("--out", type=Path, required=True)
+    s.add_argument("--config", type=Path, default=None,
+                   help="thresholds for the risk bands of every run (default: each run's own risk_config.json)")
     a = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    calibrate(a) if a.cmd == "calibrate" else check(a)
+    {"calibrate": calibrate, "check": check, "summarize": summarize}[a.cmd](a)
 
 
 if __name__ == "__main__":
