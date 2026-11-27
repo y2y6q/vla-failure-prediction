@@ -204,7 +204,9 @@ def main() -> None:
             "timeout": (not e["success"]) and e["n_steps"] >= a.max_steps,
             "wall_s": e["wall_s"],
             "vla_calls": e.get("model_queries"),
-            "vla_calls_expected": math.ceil(e["n_steps"] / nas) if nas else None,
+            # group D (07a with VLA_RISK_CONFIG) also queries when its risk rule clears the queue; 07a then logs
+            # how many queries the rule asked for, which must equal the counted model queries
+            "vla_calls_expected": e.get("model_queries_expected", math.ceil(e["n_steps"] / nas) if nas else None),
             "recorded_frames": rec_frames,
             "recorded_success": rec_success,
             "eval_info_success": ev_success,
@@ -220,7 +222,8 @@ def main() -> None:
         if info is not None and ev_success is not None and bool(ev_success) != e["success"]:
             problems.append(f"eval_info success {ev_success} != {e['success']}")
         if row["vla_calls"] is not None and row["vla_calls"] != row["vla_calls_expected"]:
-            problems.append(f"counted {row['vla_calls']} model queries, expected ceil(steps/n_action_steps)="
+            problems.append(f"counted {row['vla_calls']} model queries, expected "
+                            f"{'by the risk rule' if 'model_queries_expected' in e else 'ceil(steps/n_action_steps)'}="
                             f"{row['vla_calls_expected']}")
         if rec_last_done is not True:
             problems.append(f"last next.done is {rec_last_done}")

@@ -10,6 +10,8 @@
 #   N_EPISODES=10 SEED=2000 bash scripts/07_run_smolvla_batch.sh
 #   N_ACTION_STEPS=10 bash scripts/07_run_smolvla_batch.sh    # replan every 10 steps (team_plan Exp 2, groups A/B/C)
 #   N_ACTION_STEPS=10 SIGNAL_SAMPLES=8 bash scripts/07_run_smolvla_batch.sh   # same, plus the training-free signal
+#   N_ACTION_STEPS=20 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config.json bash scripts/07_run_smolvla_batch.sh
+#                                                             # group D: every 5/10/20 steps depending on the risk
 #
 # N_ACTION_STEPS: how many actions of each predicted chunk are executed before SmolVLA looks again
 # (--policy.n_action_steps, as in LeRobot's own LIBERO docs for pi05). Unset = the checkpoint's own value,
@@ -45,11 +47,19 @@ if [ -n "${SIGNAL_SAMPLES:-}" ] && [ "$SIGNAL_SAMPLES" != "0" ]; then
   export VLA_SIGNAL_SAMPLES="$SIGNAL_SAMPLES"
   TAG="${TAG}sig${SIGNAL_SAMPLES}_"
 fi
+# RISK_CONFIG=<json from 15_risk_adaptive.py calibrate>: team_plan Exp 2 group D, replan sooner when the failure
+# predictor's risk is high (see 07a's docstring). Needs N_ACTION_STEPS equal to the config's n_action_steps (20).
+if [ -n "${RISK_CONFIG:-}" ]; then
+  [ -f "$RISK_CONFIG" ] || { echo "RISK_CONFIG $RISK_CONFIG not found"; exit 1; }
+  export VLA_RISK_CONFIG="$(cd "$(dirname "$RISK_CONFIG")" && pwd)/$(basename "$RISK_CONFIG")"
+  TAG="${TAG}riskD_"
+fi
 RUN="$PROJ/outputs/smolvla_batch_${TAG}$(date +%Y%m%d_%H%M%S)"
 mkdir -p "$RUN"
+[ -z "${RISK_CONFIG:-}" ] || cp "$VLA_RISK_CONFIG" "$RUN/risk_config.json"
 
 {
-  echo "date=$(date -Is) host=$(hostname -s) MUJOCO_GL=$MUJOCO_GL TASK_ID=$TASK_ID SEED=$SEED N_EPISODES=$N_EPISODES N_ACTION_STEPS=${N_ACTION_STEPS:-checkpoint default} SIGNAL_SAMPLES=${SIGNAL_SAMPLES:-0}"
+  echo "date=$(date -Is) host=$(hostname -s) MUJOCO_GL=$MUJOCO_GL TASK_ID=$TASK_ID SEED=$SEED N_EPISODES=$N_EPISODES N_ACTION_STEPS=${N_ACTION_STEPS:-checkpoint default} SIGNAL_SAMPLES=${SIGNAL_SAMPLES:-0} RISK_CONFIG=${RISK_CONFIG:-none}"
   echo "slurm_job=${SLURM_JOB_ID:-none} repo_commit=$(git -C "$PROJ" rev-parse --short HEAD 2>/dev/null || echo unknown)"
   python -c "import lerobot,torch;print('lerobot',getattr(lerobot,'__version__','?'),'torch',torch.__version__)"
   nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv || echo "nvidia-smi not available"

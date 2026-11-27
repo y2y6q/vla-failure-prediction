@@ -30,6 +30,16 @@ Spread = standard deviation over the K extra samples plus the executed one, per 
 averaged over the steps that will be executed (the first n_action_steps) and over dims 0-2 (position), 3-5
 (rotation), 6 (gripper), and all 7. Units are the policy's normalized action space.
 
+Optional risk-adaptive replanning (team_plan 实验 2, group D): with VLA_RISK_CONFIG=<json from
+15_risk_adaptive.py calibrate>, the failure predictor of 实验 1 (frozen ResNet-18 features of the front and wrist
+camera + 8-d state -> mean of 5 MLP heads) scores every step before SmolVLA's action queue is read. The frames and
+state are taken from the raw environment observation with lerobot_eval._build_raw_frame, i.e. exactly what the
+recording stores (before video compression), resized 360 -> 256 with INTER_AREA like 11 does for the recordings.
+With s = actions executed since the last SmolVLA query, the queue is cleared (so SmolVLA is queried now) when
+s >= intervals.high and risk >= tau_high, or s >= intervals.low and risk >= tau_low; otherwise SmolVLA is queried
+when the queue runs out (n_action_steps, must equal the config's). Nothing else changes: same model and weights,
+same success check. Every step's risk goes to <task dir>/risk.jsonl.
+
     python scripts/07a_eval_one_recording_per_episode.py <the same arguments as lerobot-eval>
 """
 from __future__ import annotations
@@ -50,6 +60,66 @@ _steps = {"n": 0}              # select_action calls in the current episode = en
 _signal = {"K": int(os.environ.get("VLA_SIGNAL_SAMPLES", "0") or 0), "rows": []}
 if _signal["K"] == 1:
     raise SystemExit("VLA_SIGNAL_SAMPLES must be 0 (off) or >= 2")
+_risk = {"cfg_path": os.environ.get("VLA_RISK_CONFIG") or None, "cfg": None, "rows": [], "since": 0, "obs": None}
+
+
+def _risk_init(policy, env_features) -> None:
+    """Load the encoder and MLP heads once (on the policy's device)."""
+    import importlib.util
+
+    if _risk["cfg"] is not None:
+        return
+    repo = Path(__file__).resolve().parent.parent
+    mods = {}
+    for name, fn in (("f11", "11_extract_features.py"), ("p12", "12_train_predictors.py")):
+        spec = importlib.util.spec_from_file_location(name, repo / "scripts" / fn)
+        mods[name] = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mods[name])
+    cfg = json.loads(Path(_risk["cfg_path"]).read_text(encoding="utf-8"))
+    if int(policy.config.n_action_steps) != int(cfg["n_action_steps"]):
+        raise SystemExit(f"VLA_RISK_CONFIG needs --policy.n_action_steps={cfg['n_action_steps']}, "
+                         f"got {policy.config.n_action_steps}")
+    if cfg["inputs"] != ["main", "wrist", "state"]:
+        raise SystemExit(f"07a's risk hook expects inputs main,wrist,state, got {cfg['inputs']}")
+    if env_features is None:
+        raise SystemExit("VLA_RISK_CONFIG needs --eval.recording=true (the raw frame is built like the recording's)")
+    device = next(policy.parameters()).device
+    heads = []
+    for path in cfg["checkpoints"]:
+        ck = torch.load(path, map_location="cpu", weights_only=False)
+        if ck["kind"] != "mlp" or list(ck["inputs"]) != cfg["inputs"]:
+            raise SystemExit(f"{path}: not an MLP on {cfg['inputs']}")
+        m = mods["p12"].MLP(ck["d_in"])
+        m.load_state_dict(ck["state_dict"])
+        heads.append((m.eval().to(device), torch.tensor(ck["norm_mean"], dtype=torch.float32, device=device),
+                      torch.tensor(ck["norm_std"], dtype=torch.float32, device=device)))
+    features = lerobot_eval._env_features_to_dataset_features(env_features)
+    keys = ("observation.images.image", "observation.images.image2", "observation.state")
+    if any(k not in features for k in keys):
+        raise SystemExit(f"recording features {sorted(features)} lack one of {keys}")
+    _risk.update(cfg=cfg, f11=mods["f11"], encoder=mods["f11"].build_encoder(device), heads=heads, device=device,
+                 features=features, keys=keys)
+
+
+def _risk_now() -> float:
+    """Failure risk of the current raw observation (mean of the MLP heads)."""
+    import cv2
+    import numpy as np
+
+    frame = lerobot_eval._build_raw_frame(_risk["obs"], 0, np.zeros(1, dtype=np.float32), 0.0, False, False, "",
+                                          _risk["features"])
+    imgs = []
+    for k in _risk["keys"][:2]:
+        img = np.asarray(frame[k])
+        if img.ndim != 3 or img.shape[-1] != 3 or img.dtype != np.uint8:
+            raise SystemExit(f"{k}: expected HWC uint8 RGB, got {img.shape} {img.dtype}")
+        imgs.append(cv2.resize(img, (256, 256), interpolation=cv2.INTER_AREA))
+    f = _risk["f11"].encode(_risk["encoder"], np.stack(imgs), _risk["device"]).astype(np.float32)   # (2, 512)
+    state = np.asarray(frame[_risk["keys"][2]], dtype=np.float32).reshape(-1)
+    x = torch.from_numpy(np.concatenate([f[0], f[1], state])).to(_risk["device"])
+    with torch.no_grad():
+        ps = [torch.sigmoid(m(((x - mu) / sd)[None, None]))[0, 0].item() for m, mu, sd in _risk["heads"]]
+    return float(np.mean(ps))
 
 
 def _spread(chunks: torch.Tensor, n_exec: int) -> dict:
@@ -74,6 +144,7 @@ def _count_model_queries(policy) -> bool:
 
     def counted(*a, **k):
         _chunk_calls["n"] += 1
+        _risk["since"] = 0
         out = inner(*a, **k)
         if _signal["K"] >= 2:
             if out.shape[0] != 1:
@@ -101,8 +172,23 @@ def _count_model_queries(policy) -> bool:
     inner_select = policy.select_action
 
     def stepped(*a, **k):
+        if _risk["cfg"] is not None:
+            t0 = time.perf_counter()
+            p = _risk_now()
+            cfg, s = _risk["cfg"], _risk["since"]
+            need = (cfg["intervals"]["high"] if p >= cfg["tau_high"] else
+                    cfg["intervals"]["low"] if p >= cfg["tau_low"] else cfg["n_action_steps"])
+            queue = policy._queues[lerobot_eval.ACTION]
+            n_queued = len(queue)
+            cleared = n_queued > 0 and s >= need
+            if cleared:
+                queue.clear()
+            _risk["rows"].append({"step": _steps["n"], "risk": round(p, 5), "since_query": s, "interval": need,
+                                  "queued": n_queued, "cleared": cleared, "query": cleared or n_queued == 0,
+                                  "risk_ms": round(1000 * (time.perf_counter() - t0), 2)})
         out = inner_select(*a, **k)
         _steps["n"] += 1
+        _risk["since"] += 1
         return out
 
     policy.select_action = stepped
@@ -117,6 +203,27 @@ def _rollout_one_recording_per_episode(*args, **kwargs):
     _chunk_calls["n"] = 0
     _steps["n"] = 0
     _signal["rows"] = []
+    _risk["rows"], _risk["since"], _risk["obs"] = [], 0, None
+    if _risk["cfg_path"]:
+        if not counting:
+            raise SystemExit("VLA_RISK_CONFIG needs a policy with _get_action_chunk (SmolVLA)")
+        _risk_init(kwargs["policy"], kwargs.get("env_features"))
+        if not getattr(env, "_07a_obs_hook", False):     # keep the latest raw observation for _risk_now
+            import copy
+            orig_reset, orig_step = env.reset, env.step
+
+            def reset(*a, **k):
+                out = orig_reset(*a, **k)
+                _risk["obs"] = copy.deepcopy(out[0])
+                return out
+
+            def step(*a, **k):
+                out = orig_step(*a, **k)
+                _risk["obs"] = copy.deepcopy(out[0])
+                return out
+
+            env.reset, env.step = reset, step
+            env._07a_obs_hook = True
 
     episode = _episode_counter["next"]
     task_dir = kwargs.get("recording_dir")
@@ -145,6 +252,12 @@ def _rollout_one_recording_per_episode(*args, **kwargs):
     if _signal["K"] >= 2:
         row["signal_queries"] = len(_signal["rows"])
         row["signal_extra_s"] = round(sum(r["extra_s"] for r in _signal["rows"]), 2)
+    if _risk["cfg"] is not None:
+        rr = _risk["rows"]
+        row["model_queries_expected"] = sum(r["query"] for r in rr)      # from the rule; 07b compares
+        row["risk_forced_queries"] = sum(r["cleared"] for r in rr)
+        row["risk_steps"] = len(rr)
+        row["risk_ms_median"] = sorted(r["risk_ms"] for r in rr)[len(rr) // 2] if rr else None
     print("[episode] " + json.dumps(row), flush=True)
     if task_dir is not None:
         with open(Path(task_dir) / "episodes.jsonl", "a", encoding="utf-8") as f:
@@ -152,6 +265,10 @@ def _rollout_one_recording_per_episode(*args, **kwargs):
         if _signal["K"] >= 2:
             with open(Path(task_dir) / "signals.jsonl", "a", encoding="utf-8") as f:
                 for r in _signal["rows"]:
+                    f.write(json.dumps({"episode": episode, **r}) + "\n")
+        if _risk["cfg"] is not None:
+            with open(Path(task_dir) / "risk.jsonl", "a", encoding="utf-8") as f:
+                for r in _risk["rows"]:
                     f.write(json.dumps({"episode": episode, **r}) + "\n")
 
     _episode_counter["next"] = episode + 1
