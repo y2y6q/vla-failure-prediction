@@ -41,7 +41,8 @@ when the queue runs out (n_action_steps, must equal the config's). Nothing else 
 same success check. Every step's risk goes to <task dir>/risk.jsonl.
   VLA_RISK_SHADOW=1: compute and log the risk the same way but never clear the queue (SmolVLA runs exactly as
     without the config). Used to calibrate the thresholds on the risk 07a really computes online, from raw frames;
-    the risk recomputed from the recorded mp4 differs (15_risk_adaptive.py check).
+    the risk recomputed from the recorded mp4 differs (15_risk_adaptive.py check). Also used for the fixed-interval
+    groups, so every group pays the same risk computation per step; then any n_action_steps is allowed.
   VLA_RISK_SAVE_FRAMES=1: also save the 256x256 frames and the state the risk was computed from, one
     <task dir>/risk_frames/episode_XXX.npz per episode (uint8, 0.4 MB per step before zip compression; meant for
     a few episodes), so 15 check can recompute the online risk offline and compare raw frames with the decoded mp4.
@@ -86,9 +87,11 @@ def _risk_init(policy, env_features) -> None:
         mods[name] = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mods[name])
     cfg = json.loads(Path(_risk["cfg_path"]).read_text(encoding="utf-8"))
-    if int(policy.config.n_action_steps) != int(cfg["n_action_steps"]):
+    # the rule's intervals assume the config's n_action_steps; a shadow run never applies the rule, so any
+    # n_action_steps is fine there (used to log the same risk in groups that replan every 5 / 10 / 50 steps)
+    if not _risk["shadow"] and int(policy.config.n_action_steps) != int(cfg["n_action_steps"]):
         raise SystemExit(f"VLA_RISK_CONFIG needs --policy.n_action_steps={cfg['n_action_steps']}, "
-                         f"got {policy.config.n_action_steps}")
+                         f"got {policy.config.n_action_steps} (only VLA_RISK_SHADOW=1 allows another value)")
     if cfg["inputs"] != ["main", "wrist", "state"]:
         raise SystemExit(f"07a's risk hook expects inputs main,wrist,state, got {cfg['inputs']}")
     if env_features is None:

@@ -50,7 +50,8 @@ if [ -n "${SIGNAL_SAMPLES:-}" ] && [ "$SIGNAL_SAMPLES" != "0" ]; then
   TAG="${TAG}sig${SIGNAL_SAMPLES}_"
 fi
 # RISK_CONFIG=<json from 15_risk_adaptive.py calibrate>: team_plan Exp 2 group D, replan sooner when the failure
-# predictor's risk is high (see 07a's docstring). Needs N_ACTION_STEPS equal to the config's n_action_steps (20).
+# predictor's risk is high (see 07a's docstring). Needs N_ACTION_STEPS equal to the config's n_action_steps (20),
+# except with RISK_SHADOW=1 (risk logged only), which works with any N_ACTION_STEPS or the checkpoint default.
 # RISK_SHADOW=1: compute and log the same risk but never replan because of it (calibration runs).
 # RISK_SAVE_FRAMES=1: also save the frames the risk was computed from (a few episodes only; for 15 check).
 if [ -n "${RISK_CONFIG:-}" ]; then
