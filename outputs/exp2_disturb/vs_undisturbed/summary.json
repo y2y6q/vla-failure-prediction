@@ -1,0 +1,483 @@
+[
+ {
+  "group": "default",
+  "disturbed_run": "smolvla_batch_riskShadow_disturb3cm_20261127_050959",
+  "undisturbed_run": "smolvla_batch_riskShadow_20261127_032837",
+  "episodes": 50,
+  "succ_undisturbed": 24,
+  "succ_disturbed": 20,
+  "b": 8,
+  "c": 4,
+  "mcnemar_p": 0.3876953125,
+  "calls_undisturbed": 4.22,
+  "calls_disturbed": 4.48,
+  "calls_succ_undisturbed": 2.2916666666666665,
+  "calls_succ_disturbed": 2.2,
+  "calls_fail_undisturbed": 6.0,
+  "calls_fail_disturbed": 6.0,
+  "steps_undisturbed": 193.74,
+  "steps_disturbed": 207.84,
+  "triggered": 48,
+  "succ_side+1": "13/24",
+  "succ_side-1": "7/24",
+  "check_all_ok": false,
+  "check_problems": {
+   "not_triggered": [
+    4,
+    33
+   ],
+   "triggered_at_or_after_first_close": [
+    46,
+    47
+   ],
+   "touching_more_than_the_table_after": [
+    [
+     46,
+     [
+      "robot0_base",
+      "table"
+     ]
+    ],
+    [
+     47,
+     [
+      "robot0_base",
+      "table"
+     ]
+    ]
+   ],
+   "not_at_rest_10_steps_later": [
+    47
+   ]
+  },
+  "steps_trigger_to_first_close_median": 19.0,
+  "same_before_trigger": "0/48",
+  "same_before_trigger_tol": "9/48",
+  "same_tol_episodes": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   25
+  ],
+  "same_tol_b_c": [
+   0,
+   0
+  ],
+  "first_diverge_step_median": 1.0,
+  "trigger_step_median": 30.5,
+  "first_episode_calls_differ": 8,
+  "first_episode_risk_differs_at_step1": 9,
+  "episodes_risk_differs_at_step1": 23,
+  "risk_delta_disturbed_median": 0.11720200000000001,
+  "risk_delta_undisturbed_median": 0.1558055,
+  "failure_types_undisturbed": {
+   "Missed Grasp": 12,
+   "Dropped Object": 0,
+   "Wrong Placement": 14,
+   "Other/Unclear": 0
+  },
+  "failure_types_disturbed": {
+   "Missed Grasp": 17,
+   "Dropped Object": 0,
+   "Wrong Placement": 13,
+   "Other/Unclear": 0
+  },
+  "flips_success_to_fail": [
+   14,
+   15,
+   16,
+   17,
+   27,
+   34,
+   37,
+   40
+  ],
+  "flips_fail_to_success": [
+   12,
+   13,
+   23,
+   49
+  ],
+  "holm_p": 0.43798828125
+ },
+ {
+  "group": "A",
+  "disturbed_run": "smolvla_batch_nas5_riskShadow_disturb3cm_20261127_052840",
+  "undisturbed_run": "smolvla_batch_nas5_riskShadow_20261127_033951",
+  "episodes": 50,
+  "succ_undisturbed": 40,
+  "succ_disturbed": 34,
+  "b": 9,
+  "c": 3,
+  "mcnemar_p": 0.14599609375,
+  "calls_undisturbed": 27.42,
+  "calls_disturbed": 31.98,
+  "calls_succ_undisturbed": 20.275,
+  "calls_succ_disturbed": 20.676470588235293,
+  "calls_fail_undisturbed": 56.0,
+  "calls_fail_disturbed": 56.0,
+  "steps_undisturbed": 135.42,
+  "steps_disturbed": 158.32,
+  "triggered": 47,
+  "succ_side+1": "16/24",
+  "succ_side-1": "18/23",
+  "check_all_ok": false,
+  "check_problems": {
+   "not_triggered": [
+    4,
+    33,
+    47
+   ],
+   "triggered_at_or_after_first_close": [
+    46
+   ],
+   "not_at_rest_10_steps_later": [
+    2,
+    43
+   ]
+  },
+  "steps_trigger_to_first_close_median": 16.0,
+  "same_before_trigger": "1/47",
+  "same_before_trigger_tol": "1/47",
+  "same_tol_episodes": [
+   0
+  ],
+  "same_tol_b_c": [
+   0,
+   0
+  ],
+  "first_diverge_step_median": 1.0,
+  "trigger_step_median": 31.0,
+  "first_episode_calls_differ": 0,
+  "first_episode_risk_differs_at_step1": 1,
+  "episodes_risk_differs_at_step1": 28,
+  "risk_delta_disturbed_median": 0.12408599999999997,
+  "risk_delta_undisturbed_median": 0.11852499999999999,
+  "failure_types_undisturbed": {
+   "Missed Grasp": 6,
+   "Dropped Object": 0,
+   "Wrong Placement": 4,
+   "Other/Unclear": 0
+  },
+  "failure_types_disturbed": {
+   "Missed Grasp": 7,
+   "Dropped Object": 2,
+   "Wrong Placement": 7,
+   "Other/Unclear": 0
+  },
+  "flips_success_to_fail": [
+   5,
+   8,
+   16,
+   17,
+   21,
+   28,
+   32,
+   34,
+   38
+  ],
+  "flips_fail_to_success": [
+   1,
+   2,
+   20
+  ],
+  "holm_p": 0.43798828125
+ },
+ {
+  "group": "B",
+  "disturbed_run": "smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009",
+  "undisturbed_run": "smolvla_batch_nas10_riskShadow_20261127_035148",
+  "episodes": 50,
+  "succ_undisturbed": 42,
+  "succ_disturbed": 32,
+  "b": 10,
+  "c": 0,
+  "mcnemar_p": 0.001953125,
+  "calls_undisturbed": 12.86,
+  "calls_disturbed": 16.8,
+  "calls_succ_undisturbed": 9.976190476190476,
+  "calls_succ_disturbed": 10.5,
+  "calls_fail_undisturbed": 28.0,
+  "calls_fail_disturbed": 28.0,
+  "steps_undisturbed": 125.0,
+  "steps_disturbed": 165.08,
+  "triggered": 47,
+  "succ_side+1": "15/24",
+  "succ_side-1": "17/23",
+  "check_all_ok": false,
+  "check_problems": {
+   "not_triggered": [
+    4,
+    33,
+    47
+   ],
+   "triggered_at_or_after_first_close": [
+    46
+   ],
+   "touching_more_than_the_table_after": [
+    [
+     46,
+     [
+      "robot0_base",
+      "table"
+     ]
+    ]
+   ],
+   "not_at_rest_10_steps_later": [
+    43,
+    46
+   ]
+  },
+  "steps_trigger_to_first_close_median": 17.0,
+  "same_before_trigger": "0/47",
+  "same_before_trigger_tol": "2/47",
+  "same_tol_episodes": [
+   0,
+   1
+  ],
+  "same_tol_b_c": [
+   1,
+   0
+  ],
+  "first_diverge_step_median": 1.0,
+  "trigger_step_median": 31.0,
+  "first_episode_calls_differ": 1,
+  "first_episode_risk_differs_at_step1": 3,
+  "episodes_risk_differs_at_step1": 34,
+  "risk_delta_disturbed_median": 0.09885900000000003,
+  "risk_delta_undisturbed_median": 0.152661,
+  "failure_types_undisturbed": {
+   "Missed Grasp": 3,
+   "Dropped Object": 0,
+   "Wrong Placement": 2,
+   "Other/Unclear": 3
+  },
+  "failure_types_disturbed": {
+   "Missed Grasp": 8,
+   "Dropped Object": 0,
+   "Wrong Placement": 8,
+   "Other/Unclear": 2
+  },
+  "flips_success_to_fail": [
+   1,
+   5,
+   8,
+   13,
+   16,
+   20,
+   28,
+   32,
+   41,
+   43
+  ],
+  "flips_fail_to_success": [],
+  "holm_p": 0.009765625
+ },
+ {
+  "group": "C",
+  "disturbed_run": "smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709",
+  "undisturbed_run": "smolvla_batch_nas20_riskShadow_20261126_210746",
+  "episodes": 50,
+  "succ_undisturbed": 38,
+  "succ_disturbed": 31,
+  "b": 13,
+  "c": 6,
+  "mcnemar_p": 0.1670684814453125,
+  "calls_undisturbed": 7.52,
+  "calls_disturbed": 8.66,
+  "calls_succ_undisturbed": 5.473684210526316,
+  "calls_succ_disturbed": 5.387096774193548,
+  "calls_fail_undisturbed": 14.0,
+  "calls_fail_disturbed": 14.0,
+  "steps_undisturbed": 145.86,
+  "steps_disturbed": 169.8,
+  "triggered": 48,
+  "succ_side+1": "16/24",
+  "succ_side-1": "15/24",
+  "check_all_ok": false,
+  "check_problems": {
+   "not_triggered": [
+    4,
+    33
+   ],
+   "triggered_at_or_after_first_close": [
+    46,
+    47
+   ],
+   "touching_more_than_the_table_after": [
+    [
+     46,
+     [
+      "robot0_base",
+      "table"
+     ]
+    ],
+    [
+     47,
+     [
+      "robot0_base",
+      "table"
+     ]
+    ]
+   ],
+   "not_at_rest_10_steps_later": [
+    47
+   ]
+  },
+  "steps_trigger_to_first_close_median": 17.0,
+  "same_before_trigger": "2/48",
+  "same_before_trigger_tol": "2/48",
+  "same_tol_episodes": [
+   0,
+   1
+  ],
+  "same_tol_b_c": [
+   0,
+   1
+  ],
+  "first_diverge_step_median": 1.0,
+  "trigger_step_median": 31.0,
+  "first_episode_calls_differ": 1,
+  "first_episode_risk_differs_at_step1": 5,
+  "episodes_risk_differs_at_step1": 36,
+  "risk_delta_disturbed_median": 0.08234250000000008,
+  "risk_delta_undisturbed_median": 0.17192350000000003,
+  "failure_types_undisturbed": {
+   "Missed Grasp": 6,
+   "Dropped Object": 0,
+   "Wrong Placement": 6,
+   "Other/Unclear": 0
+  },
+  "failure_types_disturbed": {
+   "Missed Grasp": 11,
+   "Dropped Object": 0,
+   "Wrong Placement": 8,
+   "Other/Unclear": 0
+  },
+  "flips_success_to_fail": [
+   5,
+   13,
+   14,
+   15,
+   16,
+   19,
+   23,
+   32,
+   36,
+   39,
+   41,
+   44,
+   49
+  ],
+  "flips_fail_to_success": [
+   1,
+   2,
+   6,
+   12,
+   43,
+   47
+  ],
+  "holm_p": 0.43798828125
+ },
+ {
+  "group": "D",
+  "disturbed_run": "smolvla_batch_nas20_riskD_disturb3cm_20261127_053843",
+  "undisturbed_run": "smolvla_batch_nas20_riskD_20261126_211743",
+  "episodes": 50,
+  "succ_undisturbed": 42,
+  "succ_disturbed": 34,
+  "b": 9,
+  "c": 1,
+  "mcnemar_p": 0.021484375,
+  "calls_undisturbed": 14.24,
+  "calls_disturbed": 19.48,
+  "calls_succ_undisturbed": 8.357142857142858,
+  "calls_succ_disturbed": 8.852941176470589,
+  "calls_fail_undisturbed": 45.125,
+  "calls_fail_disturbed": 42.0625,
+  "steps_undisturbed": 126.28,
+  "steps_disturbed": 156.44,
+  "triggered": 47,
+  "succ_side+1": "15/24",
+  "succ_side-1": "19/23",
+  "check_all_ok": false,
+  "check_problems": {
+   "not_triggered": [
+    4,
+    33,
+    47
+   ],
+   "triggered_at_or_after_first_close": [
+    46
+   ],
+   "touching_more_than_the_table_after": [
+    [
+     46,
+     [
+      "robot0_base",
+      "table"
+     ]
+    ]
+   ],
+   "not_at_rest_10_steps_later": [
+    2,
+    43,
+    46
+   ]
+  },
+  "steps_trigger_to_first_close_median": 17.0,
+  "same_before_trigger": "0/47",
+  "same_before_trigger_tol": "3/47",
+  "same_tol_episodes": [
+   0,
+   1,
+   3
+  ],
+  "same_tol_b_c": [
+   0,
+   0
+  ],
+  "first_diverge_step_median": 1.0,
+  "trigger_step_median": 31.0,
+  "first_episode_calls_differ": 1,
+  "first_episode_risk_differs_at_step1": 2,
+  "episodes_risk_differs_at_step1": 35,
+  "forced_after_move_per_ep": 11.872340425531915,
+  "forced_within20_share": 0.9148936170212766,
+  "forced_total_per_ep": 17.16,
+  "risk_delta_disturbed_median": 0.11562300000000003,
+  "risk_delta_undisturbed_median": 0.159224,
+  "failure_types_undisturbed": {
+   "Missed Grasp": 5,
+   "Dropped Object": 0,
+   "Wrong Placement": 3,
+   "Other/Unclear": 0
+  },
+  "failure_types_disturbed": {
+   "Missed Grasp": 5,
+   "Dropped Object": 0,
+   "Wrong Placement": 10,
+   "Other/Unclear": 1
+  },
+  "flips_success_to_fail": [
+   5,
+   14,
+   16,
+   20,
+   23,
+   32,
+   34,
+   44,
+   48
+  ],
+  "flips_fail_to_success": [
+   41
+  ],
+  "holm_p": 0.0859375
+ }
+]

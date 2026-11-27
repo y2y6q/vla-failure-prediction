@@ -1,0 +1,20 @@
+{
+ "note": "added after the first results, not in the plan",
+ "groups": [
+  "default",
+  "A",
+  "B",
+  "C",
+  "D"
+ ],
+ "episodes": 250,
+ "succ_undisturbed": 186,
+ "succ_disturbed": 151,
+ "b": 49,
+ "c": 14,
+ "diff_pp": -14.000000000000002,
+ "scene_bootstrap_ci95_pp": [
+  -21.999999999999996,
+  -6.799999999999995
+ ]
+}

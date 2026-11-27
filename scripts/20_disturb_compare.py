@@ -13,11 +13,23 @@ Per pair (planned before the runs):
 Checks and context:
   - the move itself from 18's disturb_check.json (triggered episodes, all checks ok, trigger before the first close);
   - successes by side of the move (+1 even episodes, -1 odd);
-  - the paired episodes before the move: up to the trigger step the two runs should be the same rollout (same seed and
-    scene; only cudnn.benchmark can make them differ), so the share of episodes whose online risk agrees on every step
-    before the trigger (|diff| < 1e-4) and whose length is at least the trigger step is reported;
+  - the paired episodes before the move: up to the trigger step the two runs were expected to be the same rollout
+    (same seed and scene), so the share of episodes whose online risk agrees on every step before the trigger
+    (|diff| < 1e-4) and whose length is at least the trigger step is reported;
   - (descriptive, not planned) the online risk of the 10 steps after the move minus the 10 steps before, with the move
     and, at the same steps, without it.
+Added after the first results (not in the plan; marked so in the report):
+  - the 1e-4 test above turned out too strict: the DISTURB_CM=0 smoke episodes, which replay the undisturbed run step
+    for step (same lengths, calls and outcome), still differ in online risk by up to 0.002 (GPU arithmetic). So the
+    pairs are also compared with a tolerance of TOL = 0.01 (5 times that): how many agree up to the trigger, b / c
+    among those, and the median step at which the others first differ by more than TOL;
+  - why they part: lerobot_eval seeds torch once (lerobot_eval.py:833, set_seed(cfg.seed)) and passes the per-episode
+    seed only to the environment, so SmolVLA's flow-matching noise is one stream for the whole run. Once an episode
+    makes a different number of VLA calls in the two runs, every later episode draws different noise. Reported per
+    pair: the first episode whose call count differs, and the first episode whose risk differs by more than TOL at
+    step 1;
+  - all five groups together: successes without / with the move, b / c, and a 95% interval of the difference from a
+    bootstrap over scenes (each draw takes 50 scenes with their five pairs; 10000 draws, seed 0).
 Reads files that are in git (batch_episodes.csv, batch_summary.json, episodes.jsonl, risk.jsonl.gz,
 disturb_check.json, failure_types_summary.json), or the recordings/ copies on Rivanna.
 Writes pairs.csv, summary.json and report.md to --out.
@@ -35,6 +47,7 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
+TOL = 0.01      # added after the first results: risk agreement that counts as "the same rollout" (see the docstring)
 
 
 def load_module(name: str, fn: str):
@@ -122,6 +135,23 @@ def compare(dist: Path, undist: Path) -> dict:
         if all(s in a and s in u and abs(a[s]["risk"] - u[s]["risk"]) < 1e-4 for s in range(t + 1)):
             same += 1
     row["same_before_trigger"] = f"{same}/{len(tk)}"
+    # added after the first results: the same within TOL, and where the others first part
+    same_tol, first_div = [], []
+    for k in tk:
+        a, u = rd.get(k, {}), ru.get(k, {})
+        off = [s for s in range(trig[k] + 1) if s not in a or s not in u or abs(a[s]["risk"] - u[s]["risk"]) > TOL]
+        (first_div.append(off[0]) if off else same_tol.append(k))
+    row["same_before_trigger_tol"] = f"{len(same_tol)}/{len(tk)}"
+    row["same_tol_episodes"] = same_tol
+    row["same_tol_b_c"] = [sum(su[k] and not sd[k] for k in same_tol), sum(sd[k] and not su[k] for k in same_tol)]
+    row["first_diverge_step_median"] = float(np.median(first_div)) if first_div else float("nan")
+    row["trigger_step_median"] = float(np.median([trig[k] for k in tk])) if tk else float("nan")
+    first_calls = next((k for k in ks if dd["eps"][k]["calls"] != du["eps"][k]["calls"]), None)
+    step1 = [k for k in ks if 1 in rd.get(k, {}) and 1 in ru.get(k, {}) and abs(rd[k][1]["risk"] - ru[k][1]["risk"]) > TOL]
+    row["first_episode_calls_differ"] = first_calls
+    row["first_episode_risk_differs_at_step1"] = step1[0] if step1 else None
+    row["episodes_risk_differs_at_step1"] = len(step1)
+    row["_su"], row["_sd"] = su, sd                     # for the pooled bootstrap in main; not written out
 
     # D: forced queries after the move
     if g == "D":
@@ -164,7 +194,26 @@ def main() -> None:
     rows.sort(key=lambda r: order[r["group"]])
     for r, h in zip(rows, c16.holm([r["mcnemar_p"] for r in rows])):
         r["holm_p"] = h
+    # added after the first results: all groups together, bootstrap over scenes
+    scenes = sorted(rows[0]["_su"])
+    if any(sorted(r["_su"]) != scenes for r in rows):
+        raise SystemExit("the pairs do not all have the same scenes; no pooled row")
+    U = np.array([[r["_su"][k] for r in rows] for k in scenes], float)
+    D = np.array([[r["_sd"][k] for r in rows] for k in scenes], float)
+    rng = np.random.default_rng(0)
+    bs = []
+    for _ in range(10000):
+        i = rng.integers(0, len(scenes), len(scenes))
+        bs.append(D[i].mean() - U[i].mean())
+    pooled = {"note": "added after the first results, not in the plan", "groups": [r["group"] for r in rows],
+              "episodes": int(U.size), "succ_undisturbed": int(U.sum()), "succ_disturbed": int(D.sum()),
+              "b": int(sum(r["b"] for r in rows)), "c": int(sum(r["c"] for r in rows)),
+              "diff_pp": 100 * float(D.mean() - U.mean()),
+              "scene_bootstrap_ci95_pp": [100 * float(np.percentile(bs, 2.5)), 100 * float(np.percentile(bs, 97.5))]}
+    for r in rows:
+        r.pop("_su"), r.pop("_sd")
     a.out.mkdir(parents=True, exist_ok=True)
+    (a.out / "pooled.json").write_text(json.dumps(pooled, indent=1) + "\n", encoding="utf-8")
     flat = [{k: (json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else
                  round(v, 4) if isinstance(v, float) else v) for k, v in r.items()} for r in rows]
     keys = list(dict.fromkeys(k for r in flat for k in r))
@@ -203,7 +252,24 @@ def main() -> None:
     L += ["", "补充（计划里没有，只作描述）：移动后 10 步的在线风险平均减去移动前 10 步，中位数（有扰动 / 同一步上的无扰动）："]
     L.append("、".join(f"{r['group']} {f2(r['risk_delta_disturbed_median'])} / {f2(r['risk_delta_undisturbed_median'])}" for r in rows) + "。")
     L.append("\"移动前同一轨迹\"：触发步及以前每一步的在线风险都和无扰动那条相同（差 < 1e-4）的条数。不同时说明两次运行在移动前就已经分开"
-             "（lerobot-eval 开了 cudnn.benchmark，见 README），配对仍按场景和种子，但这些条目的差别不全是移动造成的。")
+             "，配对仍按场景和种子，但这些条目的差别不全是移动造成的（原因见下）。")
+    L += ["", f"**看了上面的结果之后加的（计划里没有）：**", "",
+          f"- 差 < 1e-4 太严：`DISTURB_CM=0` 的冒烟两条和无扰动那次逐步走的是同一条轨迹（步数、调用、结果都一样），"
+          f"在线风险仍差到 0.002（GPU 运算不完全确定）。改用容差 {TOL}（它的 5 倍）："]
+    for r in rows:
+        L.append(f"  - {c16.GROUP_ZH[r['group']]}：移动前同一轨迹 {r['same_before_trigger_tol']}（这些条里 b / c = "
+                 f"{r['same_tol_b_c'][0]} / {r['same_tol_b_c'][1]}）；其余的第一次差超过 {TOL} 的步中位 "
+                 f"{f1(r['first_diverge_step_median'])}，触发步中位 {f1(r['trigger_step_median'])}。")
+    L.append("- 为什么会分开：lerobot_eval 只在开头设一次 torch 的随机种子（`lerobot_eval.py:833`），每条 episode 的种子只传给环境，"
+             "所以 SmolVLA 每次查询用的随机噪声来自整个运行共用的一串随机数。只要某一条在两次运行里调用模型的次数不同，"
+             "后面每一条用到的噪声就都错开了。逐组看（第一条调用次数不同的 episode → 第一条在第 1 步风险就差超过容差的 episode；"
+             "第 1 步就不同的条数）：" + "；".join(f"{c16.GROUP_ZH[r['group']]} {r['first_episode_calls_differ']} → "
+             f"{r['first_episode_risk_differs_at_step1']}（{r['episodes_risk_differs_at_step1']} 条）" for r in rows) + "。"
+             "所以除了每组最前面几条，配对的两条是\"同一场景、不同的策略噪声\"，差别里混有策略本身的随机性（它不偏向哪一边）。")
+    L.append(f"- 五组合计：成功 {pooled['succ_undisturbed']} → {pooled['succ_disturbed']}（共 {pooled['episodes']} 对），"
+             f"b / c = {pooled['b']} / {pooled['c']}，成功率差 {pooled['diff_pp']:+.1f} 个百分点，按场景 bootstrap 95% "
+             f"{pooled['scene_bootstrap_ci95_pp'][0]:+.1f} 到 {pooled['scene_bootstrap_ci95_pp'][1]:+.1f}"
+             "（每次抽 50 个场景，每个场景带上它的五组配对，10000 次，随机种子 0）。")
     (a.out / "report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 

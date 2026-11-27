@@ -1,0 +1,6 @@
+group,seed,run,gpu,episodes,successes,mean_steps_all,mean_steps_success,mean_calls_all,mean_calls_success,mean_calls_failure,Missed Grasp,Dropped Object,Wrong Placement,Other/Unclear
+default,1000,smolvla_batch_riskShadow_disturb3cm_20261127_050959,A40,50,20,207.8,99.6,4.48,2.2,6.0,17,0,13,0
+A,1000,smolvla_batch_nas5_riskShadow_disturb3cm_20261127_052840,A40,50,34,158.3,101.1,31.98,20.68,56.0,7,2,7,0
+B,1000,smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009,A40,50,32,165.1,100.4,16.8,10.5,28.0,8,0,8,2
+C,1000,smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709,A40,50,31,169.8,102.3,8.66,5.39,14.0,11,0,8,0
+D,1000,smolvla_batch_nas20_riskD_disturb3cm_20261127_053843,A40,50,34,156.4,98.3,19.48,8.85,42.06,5,0,10,1
