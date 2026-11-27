@@ -312,7 +312,7 @@ def _disturb_hook(vec_env) -> None:
     if not envs:
         vec_env._build()
         envs = vec_env._envs
-    le = envs[0]
+    le = getattr(envs[0], "unwrapped", envs[0])     # under any gym wrappers; a worker-process env has no .unwrapped
     if not hasattr(le, "_env"):
         raise SystemExit(f"VLA_DISTURB_CM needs the LIBERO env in this process (got {type(le).__name__}); "
                          "pass --eval.use_async_envs=false")
