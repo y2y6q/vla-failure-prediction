@@ -1,0 +1,418 @@
++ W=/home/sdr3dd/vla_wt_disturb
++ M=/home/sdr3dd/vla_failure_prediction
++ cd /home/sdr3dd/vla_wt_disturb
++ J=23494678
++ H=udc-ba06-35
++ CFG=outputs/exp2_risk_adaptive/risk_config_online.json
++ FEAT=/scratch/sdr3dd/vla_features_a40_disturb
++ OLD=/home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ '[' -f outputs/exp2_risk_adaptive/risk_config_online.json ']'
++ git --no-pager log --oneline -1
+2750f94 Plan item 4: smoke results written into the plan (3.00 cm, only the table touching, no drift, trigger 13-17 steps before the first close, DISTURB_CM=0 reproduces the B run's episodes 0-1 exactly; R = 10 cm kept) and the chain for the five 50-episode runs (starts when item 3's runs are done; the item 1-3 chain cannot be stopped from this login node, so both share the CPUs)
++ date -Is
+2026-11-27T04:29:17-05:00
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ sleep 20
++ grep -q '^STEP3-RUNS-DONE' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_chain_udc-ba06-35.log
++ date -Is
+2026-11-27T05:09:58-05:00
++ S4=/home/sdr3dd/vla_failure_prediction/outputs/_plan1127_step4_runs.txt
++ :
++ sleep 5
++ stream 24-27 default A
++ local cpus=24-27
++ shift
++ for g in "$@"
++ one default srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 24-27
++ local g=default
++ shift
++ local log=/home/sdr3dd/vla_failure_prediction/outputs/plan1127_d3_default_udc-ba06-35.log
++ e=(SEED=1000 RISK_CONFIG=$CFG DISTURB_CM=3)
++ local e
++ case $g in
++ e+=(RISK_SHADOW=1)
++ env SEED=1000 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json DISTURB_CM=3 RISK_SHADOW=1 srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 24-27 bash scripts/07_run_smolvla_batch.sh
++ wait
++ stream 28-31 B C D
++ local cpus=28-31
++ shift
++ for g in "$@"
++ one B srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 28-31
++ local g=B
++ shift
++ local log=/home/sdr3dd/vla_failure_prediction/outputs/plan1127_d3_B_udc-ba06-35.log
++ e=(SEED=1000 RISK_CONFIG=$CFG DISTURB_CM=3)
++ local e
++ case $g in
++ e+=(N_ACTION_STEPS=10 RISK_SHADOW=1)
++ env SEED=1000 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json DISTURB_CM=3 N_ACTION_STEPS=10 RISK_SHADOW=1 srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 28-31 bash scripts/07_run_smolvla_batch.sh
++ local d
+++ grep '^\[done\]' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_d3_B_udc-ba06-35.log
+++ awk '{print $2}'
++ d=/home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009
++ '[' -n /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009 ']'
++ '[' -d /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009 ']'
++ echo /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009
++ echo 'RUN item4 group=B -> /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009'
+RUN item4 group=B -> /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009
++ for g in "$@"
++ one C srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 28-31
++ local g=C
++ shift
++ local log=/home/sdr3dd/vla_failure_prediction/outputs/plan1127_d3_C_udc-ba06-35.log
++ e=(SEED=1000 RISK_CONFIG=$CFG DISTURB_CM=3)
++ local e
++ case $g in
++ e+=(N_ACTION_STEPS=20 RISK_SHADOW=1)
++ env SEED=1000 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json DISTURB_CM=3 N_ACTION_STEPS=20 RISK_SHADOW=1 srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 28-31 bash scripts/07_run_smolvla_batch.sh
++ local d
+++ grep '^\[done\]' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_d3_default_udc-ba06-35.log
+++ awk '{print $2}'
++ d=/home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_riskShadow_disturb3cm_20261127_050959
++ '[' -n /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_riskShadow_disturb3cm_20261127_050959 ']'
++ '[' -d /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_riskShadow_disturb3cm_20261127_050959 ']'
++ echo /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_riskShadow_disturb3cm_20261127_050959
++ echo 'RUN item4 group=default -> /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_riskShadow_disturb3cm_20261127_050959'
+RUN item4 group=default -> /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_riskShadow_disturb3cm_20261127_050959
++ for g in "$@"
++ one A srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 24-27
++ local g=A
++ shift
++ local log=/home/sdr3dd/vla_failure_prediction/outputs/plan1127_d3_A_udc-ba06-35.log
++ e=(SEED=1000 RISK_CONFIG=$CFG DISTURB_CM=3)
++ local e
++ case $g in
++ e+=(N_ACTION_STEPS=5 RISK_SHADOW=1)
++ env SEED=1000 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json DISTURB_CM=3 N_ACTION_STEPS=5 RISK_SHADOW=1 srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 24-27 bash scripts/07_run_smolvla_batch.sh
++ local d
+++ grep '^\[done\]' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_d3_C_udc-ba06-35.log
+++ awk '{print $2}'
++ d=/home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709
++ '[' -n /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709 ']'
++ '[' -d /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709 ']'
++ echo /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709
++ echo 'RUN item4 group=C -> /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709'
+RUN item4 group=C -> /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709
++ for g in "$@"
++ one D srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 28-31
++ local g=D
++ shift
++ local log=/home/sdr3dd/vla_failure_prediction/outputs/plan1127_d3_D_udc-ba06-35.log
++ e=(SEED=1000 RISK_CONFIG=$CFG DISTURB_CM=3)
++ local e
++ case $g in
++ e+=(N_ACTION_STEPS=20)
++ env SEED=1000 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json DISTURB_CM=3 N_ACTION_STEPS=20 srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 28-31 bash scripts/07_run_smolvla_batch.sh
++ local d
+++ grep '^\[done\]' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_d3_A_udc-ba06-35.log
+++ awk '{print $2}'
++ d=/home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas5_riskShadow_disturb3cm_20261127_052840
++ '[' -n /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas5_riskShadow_disturb3cm_20261127_052840 ']'
++ '[' -d /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas5_riskShadow_disturb3cm_20261127_052840 ']'
++ echo /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas5_riskShadow_disturb3cm_20261127_052840
++ echo 'RUN item4 group=A -> /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas5_riskShadow_disturb3cm_20261127_052840'
+RUN item4 group=A -> /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas5_riskShadow_disturb3cm_20261127_052840
++ local d
+++ grep '^\[done\]' /home/sdr3dd/vla_failure_prediction/outputs/plan1127_d3_D_udc-ba06-35.log
+++ awk '{print $2}'
++ d=/home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskD_disturb3cm_20261127_053843
++ '[' -n /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskD_disturb3cm_20261127_053843 ']'
++ '[' -d /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskD_disturb3cm_20261127_053843 ']'
++ echo /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskD_disturb3cm_20261127_053843
++ echo 'RUN item4 group=D -> /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskD_disturb3cm_20261127_053843'
+RUN item4 group=D -> /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskD_disturb3cm_20261127_053843
++ echo STEP4-RUNS-DONE
+STEP4-RUNS-DONE
++ date -Is
+2026-11-27T05:51:03-05:00
+++ cat /home/sdr3dd/vla_failure_prediction/outputs/_plan1127_step4_runs.txt
++ for d in $(cat $S4)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/08_smolvla_failure_types.py --run-dir /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/18_disturb_check.py --run /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009 --frames 0 --frames 1
++ grep -m1 '"all_ok"' /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009/disturb_check.log
+ "all_ok": false,
++ for d in $(cat $S4)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/08_smolvla_failure_types.py --run-dir /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_riskShadow_disturb3cm_20261127_050959
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/18_disturb_check.py --run /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_riskShadow_disturb3cm_20261127_050959 --frames 0 --frames 1
++ grep -m1 '"all_ok"' /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_riskShadow_disturb3cm_20261127_050959/disturb_check.log
+ "all_ok": false,
++ for d in $(cat $S4)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/08_smolvla_failure_types.py --run-dir /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/18_disturb_check.py --run /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709 --frames 0 --frames 1
++ grep -m1 '"all_ok"' /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709/disturb_check.log
+ "all_ok": false,
++ for d in $(cat $S4)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/08_smolvla_failure_types.py --run-dir /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas5_riskShadow_disturb3cm_20261127_052840
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/18_disturb_check.py --run /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas5_riskShadow_disturb3cm_20261127_052840 --frames 0 --frames 1
++ grep -m1 '"all_ok"' /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas5_riskShadow_disturb3cm_20261127_052840/disturb_check.log
+ "all_ok": false,
++ for d in $(cat $S4)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/08_smolvla_failure_types.py --run-dir /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskD_disturb3cm_20261127_053843
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/18_disturb_check.py --run /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskD_disturb3cm_20261127_053843 --frames 0 --frames 1
++ grep -m1 '"all_ok"' /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskD_disturb3cm_20261127_053843/disturb_check.log
+ "all_ok": false,
++ echo STEP4-CHECKS-DONE
+STEP4-CHECKS-DONE
++ date -Is
+2026-11-27T05:51:18-05:00
+++ cat /home/sdr3dd/vla_failure_prediction/outputs/_plan1127_step4_runs.txt
++ srun --jobid=23494678 --overlap -n 1 -c 8 python scripts/11_extract_features.py --runs /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009 /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_riskShadow_disturb3cm_20261127_050959 /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709 /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas5_riskShadow_disturb3cm_20261127_052840 /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskD_disturb3cm_20261127_053843 --out /scratch/sdr3dd/vla_features_a40_disturb --workers 4
++ date -Is
+2026-11-27T05:55:36-05:00
+++ cat /home/sdr3dd/vla_failure_prediction/outputs/_plan1127_step4_runs.txt
++ for d in $(cat $S4)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009 --features /scratch/sdr3dd/vla_features_a40_disturb
++ for d in $(cat $S4)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_riskShadow_disturb3cm_20261127_050959 --features /scratch/sdr3dd/vla_features_a40_disturb
++ for d in $(cat $S4)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709 --features /scratch/sdr3dd/vla_features_a40_disturb
++ for d in $(cat $S4)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas5_riskShadow_disturb3cm_20261127_052840 --features /scratch/sdr3dd/vla_features_a40_disturb
++ for d in $(cat $S4)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskD_disturb3cm_20261127_053843 --features /scratch/sdr3dd/vla_features_a40_disturb
++ date -Is
+2026-11-27T05:56:08-05:00
++ echo ALLDONE
+ALLDONE

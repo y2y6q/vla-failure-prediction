@@ -1,0 +1,42 @@
+[smolvla] smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009: 50 episodes, 8254 steps
+[smolvla] smolvla_batch_riskShadow_disturb3cm_20261127_050959: 50 episodes, 10392 steps
+[smolvla] smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709: 50 episodes, 8490 steps
+[smolvla] smolvla_batch_nas5_riskShadow_disturb3cm_20261127_052840: 50 episodes, 7916 steps
+[smolvla] smolvla_batch_nas20_riskD_disturb3cm_20261127_053843: 50 episodes, 7822 steps
+{
+  "smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009": {
+    "file": "smolvla_smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009.npz",
+    "trajectories": 50,
+    "steps": 8254,
+    "successes": 32,
+    "seconds": 83.7
+  },
+  "smolvla_batch_riskShadow_disturb3cm_20261127_050959": {
+    "file": "smolvla_smolvla_batch_riskShadow_disturb3cm_20261127_050959.npz",
+    "trajectories": 50,
+    "steps": 10392,
+    "successes": 20,
+    "seconds": 49.2
+  },
+  "smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709": {
+    "file": "smolvla_smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709.npz",
+    "trajectories": 50,
+    "steps": 8490,
+    "successes": 31,
+    "seconds": 33.9
+  },
+  "smolvla_batch_nas5_riskShadow_disturb3cm_20261127_052840": {
+    "file": "smolvla_smolvla_batch_nas5_riskShadow_disturb3cm_20261127_052840.npz",
+    "trajectories": 50,
+    "steps": 7916,
+    "successes": 34,
+    "seconds": 43.3
+  },
+  "smolvla_batch_nas20_riskD_disturb3cm_20261127_053843": {
+    "file": "smolvla_smolvla_batch_nas20_riskD_disturb3cm_20261127_053843.npz",
+    "trajectories": 50,
+    "steps": 7822,
+    "successes": 34,
+    "seconds": 39.9
+  }
+}
