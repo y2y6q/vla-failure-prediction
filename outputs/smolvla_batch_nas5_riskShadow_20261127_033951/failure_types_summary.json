@@ -1,0 +1,78 @@
+{
+  "run_dir": "outputs/smolvla_batch_nas5_riskShadow_20261127_033951",
+  "n_failures": 10,
+  "n_timeout": 10,
+  "auto_counts": {
+    "Missed Grasp": 7,
+    "Dropped Object": 0,
+    "Wrong Placement": 3,
+    "Other/Unclear": 0
+  },
+  "reviewer_counts": {
+    "Missed Grasp": 6,
+    "Dropped Object": 0,
+    "Wrong Placement": 4,
+    "Other/Unclear": 0
+  },
+  "n_reviewed": 10,
+  "n_agree": 9,
+  "disagreements": [
+    {
+      "episode": 12,
+      "auto_category": "Missed Grasp",
+      "reviewer_category": "Wrong Placement",
+      "auto_reason": "no stable lifted hold (state only)",
+      "visual_note": "bowl grasped at step 56 and on the plate from step 167 on, but not counted as success (off-centre or tilted); gripper above it",
+      "adjudicated_category": "",
+      "adjudication_note": ""
+    }
+  ],
+  "final_counts": {
+    "Missed Grasp": 6,
+    "Dropped Object": 0,
+    "Wrong Placement": 4,
+    "Other/Unclear": 0
+  },
+  "frame_sheets": {
+    "12": {
+      "file": "failure_types_frames/episode_012.jpg",
+      "steps": [
+        48,
+        56,
+        66,
+        80,
+        95,
+        112,
+        130,
+        150,
+        167,
+        279
+      ]
+    }
+  },
+  "subtypes_04": {
+    "place_failure/released_at_goal": 3,
+    "grasp_failure/empty_close": 6,
+    "grasp_failure/no_committed_close": 1
+  },
+  "reference_from_successes": {
+    "success_close_z_median": 0.9349725246429443,
+    "goal_center_xy": [
+      0.05360470898449421,
+      0.15577907115221024
+    ],
+    "goal_radius": 0.11893073549636127,
+    "goal_z_max": 0.9992811369895935,
+    "workspace_lo": [
+      -0.3666061103343964,
+      -0.168714414909482,
+      0.760964548587799
+    ],
+    "workspace_hi": [
+      0.24857826679944992,
+      0.45162844061851504,
+      1.345338726043701
+    ],
+    "n_success_used": 40
+  }
+}
