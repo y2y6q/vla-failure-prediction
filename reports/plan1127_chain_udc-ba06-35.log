@@ -1,0 +1,341 @@
++ cd /home/sdr3dd/vla_failure_prediction
++ J=23494678
++ H=udc-ba06-35
++ CFG=outputs/exp2_risk_adaptive/risk_config_online.json
++ FEAT=/scratch/sdr3dd/vla_features_a40
++ '[' -f outputs/exp2_risk_adaptive/risk_config_online.json ']'
++ S1=outputs/_plan1127_step1_runs.txt
++ S3=outputs/_plan1127_step3_runs.txt
++ :
++ :
++ date -Is
+2026-11-27T03:28:37-05:00
++ for g in default A B
++ one 1000 default outputs/_plan1127_step1_runs.txt srun --jobid=23494678 --overlap -n 1 -c 4
++ local seed=1000 g=default list=outputs/_plan1127_step1_runs.txt
++ shift 3
++ local log=outputs/plan1127_s1000_default_udc-ba06-35.log
++ e=(SEED=$seed RISK_CONFIG=$CFG)
++ local e
++ case $g in
++ e+=(RISK_SHADOW=1)
++ env SEED=1000 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json RISK_SHADOW=1 srun --jobid=23494678 --overlap -n 1 -c 4 bash scripts/07_run_smolvla_batch.sh
++ local d
+++ grep '^\[done\]' outputs/plan1127_s1000_default_udc-ba06-35.log
+++ awk '{print $2}'
++ d=/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_20261127_032837
++ '[' -n /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_20261127_032837 ']'
++ '[' -d /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_20261127_032837 ']'
++ echo /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_20261127_032837
++ echo 'RUN seed=1000 group=default -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_20261127_032837'
+RUN seed=1000 group=default -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_20261127_032837
++ for g in default A B
++ one 1000 A outputs/_plan1127_step1_runs.txt srun --jobid=23494678 --overlap -n 1 -c 4
++ local seed=1000 g=A list=outputs/_plan1127_step1_runs.txt
++ shift 3
++ local log=outputs/plan1127_s1000_A_udc-ba06-35.log
++ e=(SEED=$seed RISK_CONFIG=$CFG)
++ local e
++ case $g in
++ e+=(N_ACTION_STEPS=5 RISK_SHADOW=1)
++ env SEED=1000 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json N_ACTION_STEPS=5 RISK_SHADOW=1 srun --jobid=23494678 --overlap -n 1 -c 4 bash scripts/07_run_smolvla_batch.sh
++ local d
+++ grep '^\[done\]' outputs/plan1127_s1000_A_udc-ba06-35.log
+++ awk '{print $2}'
++ d=/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_20261127_033951
++ '[' -n /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_20261127_033951 ']'
++ '[' -d /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_20261127_033951 ']'
++ echo /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_20261127_033951
++ echo 'RUN seed=1000 group=A -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_20261127_033951'
+RUN seed=1000 group=A -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_20261127_033951
++ for g in default A B
++ one 1000 B outputs/_plan1127_step1_runs.txt srun --jobid=23494678 --overlap -n 1 -c 4
++ local seed=1000 g=B list=outputs/_plan1127_step1_runs.txt
++ shift 3
++ local log=outputs/plan1127_s1000_B_udc-ba06-35.log
++ e=(SEED=$seed RISK_CONFIG=$CFG)
++ local e
++ case $g in
++ e+=(N_ACTION_STEPS=10 RISK_SHADOW=1)
++ env SEED=1000 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json N_ACTION_STEPS=10 RISK_SHADOW=1 srun --jobid=23494678 --overlap -n 1 -c 4 bash scripts/07_run_smolvla_batch.sh
++ local d
+++ grep '^\[done\]' outputs/plan1127_s1000_B_udc-ba06-35.log
+++ awk '{print $2}'
++ d=/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_20261127_035148
++ '[' -n /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_20261127_035148 ']'
++ '[' -d /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_20261127_035148 ']'
++ echo /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_20261127_035148
++ echo 'RUN seed=1000 group=B -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_20261127_035148'
+RUN seed=1000 group=B -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_20261127_035148
++ echo STEP1-RUNS-DONE
+STEP1-RUNS-DONE
++ date -Is
+2026-11-27T04:01:27-05:00
++ sleep 5
++ stream 2000 24-27
++ local seed=2000 cpus=24-27
++ for g in default A B C D
++ one 2000 default outputs/_plan1127_step3_runs.txt srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 24-27
++ local seed=2000 g=default list=outputs/_plan1127_step3_runs.txt
++ shift 3
++ local log=outputs/plan1127_s2000_default_udc-ba06-35.log
++ e=(SEED=$seed RISK_CONFIG=$CFG)
++ local e
++ case $g in
++ e+=(RISK_SHADOW=1)
++ env SEED=2000 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json RISK_SHADOW=1 srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 24-27 bash scripts/07_run_smolvla_batch.sh
++ wait
++ stream 3000 28-31
++ local seed=3000 cpus=28-31
++ for g in default A B C D
++ one 3000 default outputs/_plan1127_step3_runs.txt srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 28-31
++ local seed=3000 g=default list=outputs/_plan1127_step3_runs.txt
++ shift 3
++ local log=outputs/plan1127_s3000_default_udc-ba06-35.log
++ e=(SEED=$seed RISK_CONFIG=$CFG)
++ local e
++ case $g in
++ e+=(RISK_SHADOW=1)
++ env SEED=3000 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json RISK_SHADOW=1 srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 28-31 bash scripts/07_run_smolvla_batch.sh
++ local d
+++ grep '^\[done\]' outputs/plan1127_s2000_default_udc-ba06-35.log
+++ awk '{print $2}'
++ d=/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s2000_20261127_040127
++ '[' -n /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s2000_20261127_040127 ']'
++ '[' -d /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s2000_20261127_040127 ']'
++ echo /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s2000_20261127_040127
++ echo 'RUN seed=2000 group=default -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s2000_20261127_040127'
+RUN seed=2000 group=default -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s2000_20261127_040127
++ for g in default A B C D
++ one 2000 A outputs/_plan1127_step3_runs.txt srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 24-27
++ local seed=2000 g=A list=outputs/_plan1127_step3_runs.txt
++ shift 3
++ local log=outputs/plan1127_s2000_A_udc-ba06-35.log
++ e=(SEED=$seed RISK_CONFIG=$CFG)
++ local e
++ case $g in
++ e+=(N_ACTION_STEPS=5 RISK_SHADOW=1)
++ env SEED=2000 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json N_ACTION_STEPS=5 RISK_SHADOW=1 srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 24-27 bash scripts/07_run_smolvla_batch.sh
++ local d
+++ grep '^\[done\]' outputs/plan1127_s3000_default_udc-ba06-35.log
+++ awk '{print $2}'
++ d=/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s3000_20261127_040132
++ '[' -n /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s3000_20261127_040132 ']'
++ '[' -d /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s3000_20261127_040132 ']'
++ echo /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s3000_20261127_040132
++ echo 'RUN seed=3000 group=default -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s3000_20261127_040132'
+RUN seed=3000 group=default -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s3000_20261127_040132
++ for g in default A B C D
++ one 3000 A outputs/_plan1127_step3_runs.txt srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 28-31
++ local seed=3000 g=A list=outputs/_plan1127_step3_runs.txt
++ shift 3
++ local log=outputs/plan1127_s3000_A_udc-ba06-35.log
++ e=(SEED=$seed RISK_CONFIG=$CFG)
++ local e
++ case $g in
++ e+=(N_ACTION_STEPS=5 RISK_SHADOW=1)
++ env SEED=3000 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json N_ACTION_STEPS=5 RISK_SHADOW=1 srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 28-31 bash scripts/07_run_smolvla_batch.sh
++ local d
+++ grep '^\[done\]' outputs/plan1127_s2000_A_udc-ba06-35.log
+++ awk '{print $2}'
++ d=/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s2000_20261127_041242
++ '[' -n /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s2000_20261127_041242 ']'
++ '[' -d /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s2000_20261127_041242 ']'
++ echo /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s2000_20261127_041242
++ echo 'RUN seed=2000 group=A -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s2000_20261127_041242'
+RUN seed=2000 group=A -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s2000_20261127_041242
++ for g in default A B C D
++ one 2000 B outputs/_plan1127_step3_runs.txt srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 24-27
++ local seed=2000 g=B list=outputs/_plan1127_step3_runs.txt
++ shift 3
++ local log=outputs/plan1127_s2000_B_udc-ba06-35.log
++ e=(SEED=$seed RISK_CONFIG=$CFG)
++ local e
++ case $g in
++ e+=(N_ACTION_STEPS=10 RISK_SHADOW=1)
++ env SEED=2000 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json N_ACTION_STEPS=10 RISK_SHADOW=1 srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 24-27 bash scripts/07_run_smolvla_batch.sh
++ local d
+++ grep '^\[done\]' outputs/plan1127_s3000_A_udc-ba06-35.log
+++ awk '{print $2}'
++ d=/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s3000_20261127_041403
++ '[' -n /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s3000_20261127_041403 ']'
++ '[' -d /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s3000_20261127_041403 ']'
++ echo /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s3000_20261127_041403
++ echo 'RUN seed=3000 group=A -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s3000_20261127_041403'
+RUN seed=3000 group=A -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s3000_20261127_041403
++ for g in default A B C D
++ one 3000 B outputs/_plan1127_step3_runs.txt srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 28-31
++ local seed=3000 g=B list=outputs/_plan1127_step3_runs.txt
++ shift 3
++ local log=outputs/plan1127_s3000_B_udc-ba06-35.log
++ e=(SEED=$seed RISK_CONFIG=$CFG)
++ local e
++ case $g in
++ e+=(N_ACTION_STEPS=10 RISK_SHADOW=1)
++ env SEED=3000 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json N_ACTION_STEPS=10 RISK_SHADOW=1 srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 28-31 bash scripts/07_run_smolvla_batch.sh
++ local d
+++ awk '{print $2}'
+++ grep '^\[done\]' outputs/plan1127_s2000_B_udc-ba06-35.log
++ d=/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s2000_20261127_042540
++ '[' -n /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s2000_20261127_042540 ']'
++ '[' -d /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s2000_20261127_042540 ']'
++ echo /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s2000_20261127_042540
++ echo 'RUN seed=2000 group=B -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s2000_20261127_042540'
+RUN seed=2000 group=B -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s2000_20261127_042540
++ for g in default A B C D
++ one 2000 C outputs/_plan1127_step3_runs.txt srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 24-27
++ local seed=2000 g=C list=outputs/_plan1127_step3_runs.txt
++ shift 3
++ local log=outputs/plan1127_s2000_C_udc-ba06-35.log
++ e=(SEED=$seed RISK_CONFIG=$CFG)
++ local e
++ case $g in
++ e+=(N_ACTION_STEPS=20 RISK_SHADOW=1)
++ env SEED=2000 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json N_ACTION_STEPS=20 RISK_SHADOW=1 srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 24-27 bash scripts/07_run_smolvla_batch.sh
++ local d
+++ grep '^\[done\]' outputs/plan1127_s3000_B_udc-ba06-35.log
+++ awk '{print $2}'
++ d=/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s3000_20261127_042729
++ '[' -n /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s3000_20261127_042729 ']'
++ '[' -d /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s3000_20261127_042729 ']'
++ echo /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s3000_20261127_042729
++ echo 'RUN seed=3000 group=B -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s3000_20261127_042729'
+RUN seed=3000 group=B -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s3000_20261127_042729
++ for g in default A B C D
++ one 3000 C outputs/_plan1127_step3_runs.txt srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 28-31
++ local seed=3000 g=C list=outputs/_plan1127_step3_runs.txt
++ shift 3
++ local log=outputs/plan1127_s3000_C_udc-ba06-35.log
++ e=(SEED=$seed RISK_CONFIG=$CFG)
++ local e
++ case $g in
++ e+=(N_ACTION_STEPS=20 RISK_SHADOW=1)
++ env SEED=3000 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json N_ACTION_STEPS=20 RISK_SHADOW=1 srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 28-31 bash scripts/07_run_smolvla_batch.sh
++ local d
+++ grep '^\[done\]' outputs/plan1127_s2000_C_udc-ba06-35.log
+++ awk '{print $2}'
++ d=/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s2000_20261127_043612
++ '[' -n /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s2000_20261127_043612 ']'
++ '[' -d /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s2000_20261127_043612 ']'
++ echo /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s2000_20261127_043612
++ echo 'RUN seed=2000 group=C -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s2000_20261127_043612'
+RUN seed=2000 group=C -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s2000_20261127_043612
++ for g in default A B C D
++ one 2000 D outputs/_plan1127_step3_runs.txt srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 24-27
++ local seed=2000 g=D list=outputs/_plan1127_step3_runs.txt
++ shift 3
++ local log=outputs/plan1127_s2000_D_udc-ba06-35.log
++ e=(SEED=$seed RISK_CONFIG=$CFG)
++ local e
++ case $g in
++ e+=(N_ACTION_STEPS=20)
++ env SEED=2000 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json N_ACTION_STEPS=20 srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 24-27 bash scripts/07_run_smolvla_batch.sh
++ local d
+++ grep '^\[done\]' outputs/plan1127_s3000_C_udc-ba06-35.log
+++ awk '{print $2}'
++ d=/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s3000_20261127_043841
++ '[' -n /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s3000_20261127_043841 ']'
++ '[' -d /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s3000_20261127_043841 ']'
++ echo /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s3000_20261127_043841
++ echo 'RUN seed=3000 group=C -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s3000_20261127_043841'
+RUN seed=3000 group=C -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s3000_20261127_043841
++ for g in default A B C D
++ one 3000 D outputs/_plan1127_step3_runs.txt srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 28-31
++ local seed=3000 g=D list=outputs/_plan1127_step3_runs.txt
++ shift 3
++ local log=outputs/plan1127_s3000_D_udc-ba06-35.log
++ e=(SEED=$seed RISK_CONFIG=$CFG)
++ local e
++ case $g in
++ e+=(N_ACTION_STEPS=20)
++ env SEED=3000 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json N_ACTION_STEPS=20 srun --jobid=23494678 --overlap -n 1 -c 8 taskset -c 28-31 bash scripts/07_run_smolvla_batch.sh
++ local d
+++ grep '^\[done\]' outputs/plan1127_s3000_D_udc-ba06-35.log
+++ awk '{print $2}'
++ d=/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s3000_20261127_044959
++ '[' -n /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s3000_20261127_044959 ']'
++ '[' -d /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s3000_20261127_044959 ']'
++ echo /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s3000_20261127_044959
++ echo 'RUN seed=3000 group=D -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s3000_20261127_044959'
+RUN seed=3000 group=D -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s3000_20261127_044959
++ local d
+++ grep '^\[done\]' outputs/plan1127_s2000_D_udc-ba06-35.log
+++ awk '{print $2}'
++ d=/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s2000_20261127_044547
++ '[' -n /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s2000_20261127_044547 ']'
++ '[' -d /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s2000_20261127_044547 ']'
++ echo /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s2000_20261127_044547
++ echo 'RUN seed=2000 group=D -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s2000_20261127_044547'
+RUN seed=2000 group=D -> /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s2000_20261127_044547
++ echo STEP3-RUNS-DONE
+STEP3-RUNS-DONE
++ date -Is
+2026-11-27T05:09:52-05:00
+++ cat outputs/_plan1127_step3_runs.txt
++ for d in $(cat $S3)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/08_smolvla_failure_types.py --run-dir /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s2000_20261127_040127
++ for d in $(cat $S3)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/08_smolvla_failure_types.py --run-dir /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s3000_20261127_040132
++ for d in $(cat $S3)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/08_smolvla_failure_types.py --run-dir /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s2000_20261127_041242
++ for d in $(cat $S3)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/08_smolvla_failure_types.py --run-dir /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s3000_20261127_041403
++ for d in $(cat $S3)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/08_smolvla_failure_types.py --run-dir /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s2000_20261127_042540
++ for d in $(cat $S3)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/08_smolvla_failure_types.py --run-dir /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s3000_20261127_042729
++ for d in $(cat $S3)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/08_smolvla_failure_types.py --run-dir /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s2000_20261127_043612
++ for d in $(cat $S3)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/08_smolvla_failure_types.py --run-dir /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s3000_20261127_043841
++ for d in $(cat $S3)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/08_smolvla_failure_types.py --run-dir /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s3000_20261127_044959
++ for d in $(cat $S3)
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/08_smolvla_failure_types.py --run-dir /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s2000_20261127_044547
++ echo STEP3-08-DONE
+STEP3-08-DONE
+++ cat outputs/_plan1127_step1_runs.txt outputs/_plan1127_step3_runs.txt
++ ALL='/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_20261127_032837
+/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_20261127_033951
+/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_20261127_035148
+/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s2000_20261127_040127
+/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s3000_20261127_040132
+/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s2000_20261127_041242
+/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s3000_20261127_041403
+/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s2000_20261127_042540
+/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s3000_20261127_042729
+/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s2000_20261127_043612
+/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s3000_20261127_043841
+/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s3000_20261127_044959
+/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s2000_20261127_044547'
++ srun --jobid=23494678 --overlap -n 1 -c 8 python scripts/11_extract_features.py --runs /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_20261127_032837 /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_20261127_033951 /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_20261127_035148 /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s2000_20261127_040127 /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s3000_20261127_040132 /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s2000_20261127_041242 /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s3000_20261127_041403 /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s2000_20261127_042540 /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s3000_20261127_042729 /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s2000_20261127_043612 /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s3000_20261127_043841 /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s3000_20261127_044959 /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s2000_20261127_044547 --out /scratch/sdr3dd/vla_features_a40 --workers 4
++ for d in $ALL
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_20261127_032837 --features /scratch/sdr3dd/vla_features_a40
++ for d in $ALL
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_20261127_033951 --features /scratch/sdr3dd/vla_features_a40
++ for d in $ALL
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_20261127_035148 --features /scratch/sdr3dd/vla_features_a40
++ for d in $ALL
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s2000_20261127_040127 --features /scratch/sdr3dd/vla_features_a40
++ for d in $ALL
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s3000_20261127_040132 --features /scratch/sdr3dd/vla_features_a40
++ for d in $ALL
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s2000_20261127_041242 --features /scratch/sdr3dd/vla_features_a40
++ for d in $ALL
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s3000_20261127_041403 --features /scratch/sdr3dd/vla_features_a40
++ for d in $ALL
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s2000_20261127_042540 --features /scratch/sdr3dd/vla_features_a40
++ for d in $ALL
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas10_riskShadow_s3000_20261127_042729 --features /scratch/sdr3dd/vla_features_a40
++ for d in $ALL
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s2000_20261127_043612 --features /scratch/sdr3dd/vla_features_a40
++ for d in $ALL
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_s3000_20261127_043841 --features /scratch/sdr3dd/vla_features_a40
++ for d in $ALL
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s3000_20261127_044959 --features /scratch/sdr3dd/vla_features_a40
++ for d in $ALL
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s2000_20261127_044547 --features /scratch/sdr3dd/vla_features_a40
++ date -Is
+2026-11-27T05:22:22-05:00
++ echo ALLDONE
+ALLDONE
