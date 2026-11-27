@@ -23,8 +23,8 @@
       "reviewer_category": "Wrong Placement",
       "auto_reason": "no stable lifted hold (state only)",
       "visual_note": "bowl carried over the plate rim at step 167; at steps 223 and 279 it is tilted on the table at the plate's left edge",
-      "adjudicated_category": "",
-      "adjudication_note": ""
+      "adjudicated_category": "Wrong Placement",
+      "adjudication_note": "08 --frames: the fingers pinch the bowl rim (width 0.3 cm at t=75, the same as closing on nothing, so the state rule sees no hold) and lift it 16 cm; the bowl falls at the plate's left edge by t=90; a second rim pinch (0.2 cm at t=167) lifts it again and the gripper opens over the plate's left rim by t=200; at t=223 the bowl lies tilted on the table beside the plate. Carried to the plate and let go at its edge -> Wrong Placement; a rim pinch is a grey zone between Missed Grasp and a hold."
     },
     {
       "episode": 39,
@@ -32,8 +32,8 @@
       "reviewer_category": "Missed Grasp",
       "auto_reason": "stable hold, gripper opened inside the plate region at t=267",
       "visual_note": "gripper empty over the plate; at step 279 the plate looks tilted under the fingers (plate rim pinched?)",
-      "adjudicated_category": "",
-      "adjudication_note": ""
+      "adjudicated_category": "Missed Grasp",
+      "adjudication_note": "08 --frames: first close at t=50-64 ends at 0.3 cm (nothing between the fingers); from t=233 the fingers pinch the PLATE rim (2.9 -> 0.8 cm), lift and tilt the plate (t=245-255, dz +6.6 cm) and open at t=267, the plate drops back; the bowl stays on the left of the plate the whole time. The rule's 'stable hold' is the plate rim -> Missed Grasp (same as 3090 baseline episode 39)."
     },
     {
       "episode": 44,
@@ -41,15 +41,15 @@
       "reviewer_category": "Other/Unclear",
       "auto_reason": "stable hold, gripper opened inside the plate region at t=111",
       "visual_note": "bowl held over the plate at steps 167 and 223; at step 279 it is tilted in the air beside the plate rim and may still be pinched; the 6 frames do not show whether it was released",
-      "adjudicated_category": "",
-      "adjudication_note": ""
+      "adjudicated_category": "Wrong Placement",
+      "adjudication_note": "08 --frames: bowl held from t=62; gripper command opens at t=111 over the plate, fingers 4.9 cm at t=118 and 7.9 cm at t=140 with the bowl resting on the plate's right rim; picked up again at t=200 (1.2 cm, dz +8.3), opened at t=223, closed at t=279 with the bowl pinched and tilted in the air. First release at the plate -> Wrong Placement (same pattern as 3090 baseline episode 44)."
     }
   ],
   "final_counts": {
     "Missed Grasp": 12,
     "Dropped Object": 0,
-    "Wrong Placement": 13,
-    "Other/Unclear": 1
+    "Wrong Placement": 14,
+    "Other/Unclear": 0
   },
   "frame_sheets": {
     "9": {
