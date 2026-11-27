@@ -1,0 +1,5 @@
+date=2026-11-27T03:39:51-05:00 host=udc-ba06-35 MUJOCO_GL=egl TASK_ID=8 SEED=1000 N_EPISODES=50 N_ACTION_STEPS=5 SIGNAL_SAMPLES=0 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json RISK_SHADOW=1 RISK_SAVE_FRAMES=0
+slurm_job=23494678 repo_commit=e9e72a8
+lerobot 0.7.1 torch 2.14.1+cu126
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA A40, 117 MiB, 46068 MiB
