@@ -27,6 +27,10 @@ base model); eval runs wherever 12_train_predictors.py imports (no GPU, no eVTA0
       t_fail_for, checked episode by episode against --pred's episodes.csv. The predictors' CV rows of --pred are put
       next to it. Writes metrics.json, metrics_by_run.csv, episodes.csv (12's format, so 14 can read it: columns
       t_warn_cv_evtarm and t_warn_cv_time) and summary.md.
+  describe --scores DIR --runs RUN ... --out OUT [--pred-steps outputs/exp1_predictors_v2/step_scores.csv.gz]
+      Added after eval's results, not in the plan: p at step 0, at which step the risk peaks, the AUROC of the risk at
+      step t alone (t = 0, 20, ..., 80; no running max) next to 12's MLP / GRU at the same steps, and the AUROC at the
+      last scored step. Writes describe.json and describe.md.
 
     python scripts/19_evta0_baseline.py score --runs outputs/smolvla_batch_<ts> ... --out outputs/exp1_evta0/scores \
         --evta0-code ~/vla_work/eVTA0 --hdf5 /scratch/$USER/evta0/libero_spatial/<task>_data.hdf5 --sanity 10 --time 30
@@ -430,6 +434,101 @@ def cmd_eval(a) -> None:
     print("\n".join(lines))
 
 
+def cmd_describe(a) -> None:
+    """Added after eval's results (not in the plan): where eVTA0's p_t sits over an episode, to explain eval's numbers.
+    12's metrics take the running max of the risk, so what matters is where the risk 1 - p_t is highest."""
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    p12 = load_module("p12", "12_train_predictors.py")
+    stride = int(json.loads((a.scores / "score_meta.json").read_text(encoding="utf-8"))["stride"])
+    eps = [e for run in a.runs for e in load_eval_run(run, a.scores, stride, p12)]
+    fail = np.array([not e["success"] for e in eps])
+    p = [1.0 - e["curves"]["evtarm"] for e in eps]
+    rng = np.random.default_rng(0)
+
+    def auroc_ci(score: np.ndarray, lab: np.ndarray) -> tuple[float, float, float]:
+        bs = []
+        for _ in range(2000):
+            i = rng.integers(0, len(lab), len(lab))
+            if 0 < lab[i].sum() < len(i):
+                bs.append(p12.auroc(score[i], lab[i]))
+        return p12.auroc(score, lab), float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))
+
+    out = {"note": "added after eval's results; descriptive, not in docs/plan_2026-11-27.md", "stride": stride,
+           "n": len(eps), "n_fail": int(fail.sum())}
+    # 1. the risk's running max: at which step is it reached?
+    am = np.array([int(np.argmax(1.0 - c)) for c in p])
+    out["argmax_risk_step"] = {"le_8": int((am <= 8).sum()), "median_success": float(np.median(am[~fail])),
+                               "median_failure": float(np.median(am[fail]))}
+    out["p0"] = {"min": float(min(c[0] for c in p)), "max": float(max(c[0] for c in p)),
+                 "mean_success": float(np.mean([c[0] for c, f in zip(p, fail) if not f])),
+                 "mean_failure": float(np.mean([c[0] for c, f in zip(p, fail) if f]))}
+    # 2. the risk at step t alone (not the running max), episodes still running at t
+    snap = []
+    for t in (0, 20, 40, 60, 80):
+        keep = np.array([e["T"] > t for e in eps])
+        sc = np.array([1.0 - c[t] for c, k in zip(p, keep) if k])
+        a_, lo, hi = auroc_ci(sc, fail[keep])
+        snap.append({"t": t, "n": int(keep.sum()), "n_fail": int(fail[keep].sum()), "auroc": a_, "lo": lo, "hi": hi,
+                     "p_mean_success": float(np.mean([c[t] for c, k, f in zip(p, keep, fail) if k and not f])),
+                     "p_mean_failure": float(np.mean([c[t] for c, k, f in zip(p, keep, fail) if k and f]))})
+    out["snapshot"] = snap
+    # 2b. the same for the trained predictors (12's step_scores.csv.gz: risk of every seed at every step), per seed
+    pred_snap = {}
+    if a.pred_steps:
+        cols: dict[tuple[str, int], dict[str, list[float]]] = {}
+        with gzip.open(a.pred_steps, "rt", encoding="utf-8") as fh:
+            rd = csv.DictReader(fh)
+            seeds = [c for c in rd.fieldnames if c.split("_")[0] in ("mlp", "gru")]
+            for r in rd:
+                d = cols.setdefault((r["run"], int(r["episode"])), {c: [] for c in seeds})
+                if int(r["step"]) != len(d[seeds[0]]):
+                    raise SystemExit(f"{a.pred_steps}: steps of {r['run']} {r['episode']} not in order")
+                for c in seeds:
+                    d[c].append(float(r[c]))
+        for e in eps:
+            if len(cols[(e["run"], e["episode"])][seeds[0]]) != e["T"]:
+                raise SystemExit(f"{a.pred_steps}: {e['run']} {e['episode']} has a different number of steps")
+        for m in ("mlp", "gru"):
+            per_t = []
+            for t in (0, 20, 40, 60, 80):
+                keep = np.array([e["T"] > t for e in eps])
+                vals = [p12.auroc(np.array([cols[(e["run"], e["episode"])][c][t] for e, k in zip(eps, keep) if k]),
+                                  fail[keep]) for c in seeds if c.startswith(m + "_")]
+                per_t.append({"t": t, "auroc_mean_over_seeds": float(np.mean(vals)), "min": float(min(vals)),
+                              "max": float(max(vals)), "seeds": len(vals)})
+            pred_snap[m] = per_t
+        out["pred_snapshot"] = {"file": str(a.pred_steps), **pred_snap}
+    # 3. the last scored step (the episode's end: success = LIBERO's success step, failure = step 279)
+    last = np.array([1.0 - c[-1] for c in p])
+    a_, lo, hi = auroc_ci(last, fail)
+    out["last_step"] = {"auroc": a_, "lo": lo, "hi": hi, "p_mean_success": float(np.mean(1.0 - last[~fail])),
+                        "p_mean_failure": float(np.mean(1.0 - last[fail]))}
+    a.out.mkdir(parents=True, exist_ok=True)
+    (a.out / "describe.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    f2 = lambda v: f"{v:.2f}"
+    lines = [f"eVTA0 的 p_t 在 episode 里怎么走（{len(eps)} 条，{int(fail.sum())} 条失败）。**看了 eval 的结果之后加的描述，"
+             "不在事先的计划里。**", "",
+             f"- 第 0 步的成功概率：{f2(out['p0']['min'])}–{f2(out['p0']['max'])}（成功的平均 {f2(out['p0']['mean_success'])}，"
+             f"失败的 {f2(out['p0']['mean_failure'])}）。风险 1 − p 的最大值出现在第 8 步及以前的有 "
+             f"{out['argmax_risk_step']['le_8']}/{len(eps)} 条。12 的指标取风险的累计最大值，所以它们主要由开头几步决定。",
+             "", "只看第 t 步的风险（不取累计最大值；只算第 t 步时还没结束的 episode）：", "",
+             "| 第 t 步 | 条数（失败） | eVTA0 AUROC（bootstrap 95%） | p_t 平均：成功 | p_t 平均：失败 |"
+             + ("".join(f" {m.upper()} AUROC（5 个种子平均，最小–最大） |" for m in pred_snap)),
+             "|---|---|---|---|---|" + "---|" * len(pred_snap)]
+    for i, s in enumerate(snap):
+        lines.append(f"| {s['t']} | {s['n']}（{s['n_fail']}） | {f2(s['auroc'])}（{f2(s['lo'])}–{f2(s['hi'])}） "
+                     f"| {f2(s['p_mean_success'])} | {f2(s['p_mean_failure'])} |"
+                     + "".join(f" {f2(v[i]['auroc_mean_over_seeds'])}（{f2(v[i]['min'])}–{f2(v[i]['max'])}） |"
+                               for v in pred_snap.values()))
+    ls_ = out["last_step"]
+    lines += ["", f"最后一个打分步（成功的是 LIBERO 判成功的那一步，失败的是第 279 步）：AUROC {f2(ls_['auroc'])}"
+              f"（{f2(ls_['lo'])}–{f2(ls_['hi'])}），p 平均成功 {f2(ls_['p_mean_success'])}、失败 {f2(ls_['p_mean_failure'])}。"
+              "这时结果已经发生，这一行说明模型能认出结果，不算提前预测。"]
+    (a.out / "describe.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -451,11 +550,19 @@ def main() -> None:
     e.add_argument("--runs", type=Path, nargs="+", required=True)
     e.add_argument("--out", type=Path, required=True)
     e.add_argument("--pred", type=Path, default=REPO / "outputs" / "exp1_predictors_v2")
+    d = sub.add_parser("describe", help="added after eval's results: where p_t sits over an episode")
+    d.add_argument("--scores", type=Path, required=True)
+    d.add_argument("--runs", type=Path, nargs="+", required=True)
+    d.add_argument("--out", type=Path, required=True)
+    d.add_argument("--pred-steps", type=Path, default=REPO / "outputs" / "exp1_predictors_v2" / "step_scores.csv.gz",
+                   help="12's per-step risks of MLP / GRU on the same episodes, for the same table ('' to skip)")
     a = ap.parse_args()
     if a.cmd == "score":
         if a.stride < 1 or a.batch < 1:
             raise SystemExit("--stride and --batch must be >= 1")
         cmd_score(a)
+    elif a.cmd == "describe":
+        cmd_describe(a)
     else:
         cmd_eval(a)
 

@@ -1,0 +1,9 @@
+method,threshold,seeds,category,n,alarm_share,t_warn_median,t_fail_median,lead_median,warned_before_fail_share
+evtarm,cv,1,Missed Grasp,28,0.179,8.0,64.0,56.0,1.0
+evtarm,cv,1,Wrong Placement,25,0.2,4.0,100.0,97.0,1.0
+evtarm,cv,1,(all failures),53,0.189,4.0,73.0,77.0,1.0
+evtarm,cv,1,(successes),147,0.095,0.0,,,
+time,cv,1,Missed Grasp,28,1.0,101.0,64.0,-39.0,0.0
+time,cv,1,Wrong Placement,25,1.0,101.0,100.0,-2.0,0.24
+time,cv,1,(all failures),53,1.0,101.0,73.0,-34.0,0.113
+time,cv,1,(successes),147,0.075,101.0,,,

@@ -128,6 +128,8 @@ bash scripts/02_run_smolvla_once.sh
 | 16 实验 2 无扰动：五组在同一块 A40 上（seed 1000，11-27 计划第 1、2 项） | ✅ 默认 24、A 40、B 42、C 38、D 42（/50），五组都开风险计算（只有 D 用它）。A、B、C、D 都显著好于默认（+28 到 +36 个百分点；按场景 bootstrap 区间不含 0，且 Holm p < 0.05）；A–D 之间事先定好的比较都不显著（D 对 B 是 42 对 42，每条调用 14.2 对 12.9 次）。同一组在 A40 和 3090 上成功数差 0–3，逐场景一致 44–47/50。失败 64 条 = 没抓到碗 32 / 放错位置 29 / 其他 3（超时仍抓着）；默认、A、B 三组先盲看图再跑 08，规则与看图一致 40/44；C、D 两组看图时已见过 08 的结果（一致 19/20） | `outputs/exp2_a40/`, `scripts/16_compare_groups.py`, `outputs/smolvla_batch_*riskShadow_20261127_*/`, `data/labels/smolvla_batch_*riskShadow*_review.csv`, `reports/plan1127_chain_udc-ba06-35.sh` |
 | 17 失败类型第二人复核 | ⏳ 网页已生成：3090 四组 53 条 + A40 五组 64 条，打乱顺序，只显示 6 帧图和四类定义。等第二人标注，再用 `17 agree` 算一致率和 kappa | `scripts/17_label_review.py`, `outputs/label_review/` |
 | 18 实验 2 加种子：seed 2000、3000 各五组 | ✅ A40 上十组，07b 检查全部通过。三个种子合计（/150）：默认 67、A 115、B 116、C 111、D 111。A–D 都显著好于默认（+29 到 +33 个百分点），A–D 之间不显著；D 每条调用 17.0 次，B 14.1 次。第 4、33、46、47 个场景 15 次全失败。新种子的失败类型只用 08 自动分类；11 + 15 check 还在跑 | `scripts/16_compare_groups.py`, `outputs/exp2_multiseed/`, `outputs/smolvla_batch_*_s{2000,3000}_*/`, `reports/plan1127_s{2000,3000}_*_udc-ba06-35.log` |
+| 19 实验 2 扰动条件：碗移动 3 cm（11-27 计划第 4 项） | ⏳ 五组正在 A40 上跑（seed 1000，两路同时） | `scripts/07a_eval_one_recording_per_episode.py`, `scripts/18_disturb_check.py`, `scripts/20_disturb_compare.py`, `docs/plan_2026-11-27.md` 第 4 项 |
+| 20 实验 1 的 eVTA0-4B 基线（11-27 计划第 5 项） | ✅ 公开的 eVTA0 奖励模型（Qwen3-VL-4B + LoRA，不训练）在实验 1 同样 200 条上打分（每 4 步一次）。按事先定的指标基本随机：整条 AUROC 0.59（0.49–0.68），召回 0.19、误报 0.10，报警几乎都在开头（MLP 0.98 / 召回 0.90）。原因：它的成功概率开头对所有 episode 都是 0.17，之后随进展上升；只看第 t 步时第 40 步后才有区分度，且每一步都不比 MLP 好。每步 215 ms，MLP 约 3 ms | `scripts/setup_evta0_env.sh`, `scripts/19_evta0_baseline.py`, `outputs/exp1_evta0/`, `reports/setup_evta0_*`, `reports/evta0_*_udc-ba06-35.log`, `reports/pip_freeze_evta0_*.txt` |
 
 ## 目录
 
@@ -721,6 +723,66 @@ python scripts/16_compare_groups.py --runs <seed 1000 的五组> <seed 2000、30
 - 默认组 seed 3000 只有 18/50，三组种子在 18–25 之间。
 - **难场景是固定的。** 第 4、33、46、47 个场景在 15 次（5 组 × 3 个种子）里一次都没成功；第 29 个 2/15，第 2、12 个 4/15。有 8 个场景每次都成功。所以失败很大程度上由场景决定，这也是要按场景做 bootstrap 的原因。
 - 默认组的失败以"放错位置"为主（49/83）；查询得勤的四组，两类失败都少了，"放错位置"仍略多。
+
+## 第 20 步：实验 1 的 eVTA0-4B 基线（11-27 计划第 5 项）
+
+计划和冒烟结果见 `docs/plan_2026-11-27.md` 的"第 5 项设计"，都在正式打分之前写下。
+
+- **模型**：用公开的 eVTA0 奖励模型，不训练、不调参。
+  - 权重：`notmuch2/eVTA0_models` 的 `reward_model/libero/checkpoint_adapter.pth`（LoRA、`[REWARD]` 词向量和输出头），底座 `Qwen/Qwen3-VL-4B-Instruct`。
+  - 代码：github.com/duowuyms/eVTA0，commit 8017928。
+  - 环境单独建，版本按官方固定：torch 2.6.0、transformers 5.8.0、peft 0.19.1。见 `scripts/setup_evta0_env.sh`，`reports/pip_freeze_evta0_*.txt`。
+- **输入**：任务描述，加上主相机和腕部相机各 5 帧（第 t−8、t−6、t−4、t−2、t 步），第 0 步之前用黑图补。
+  - 帧的读法和实验 1 的预测器完全一样：录像 mp4 → RGB → INTER_AREA 缩到 256。
+  - 输出成功概率 p_t，风险取 1 − p_t。
+- **测试集**：和实验 1 主表相同的 200 条（3090 上实验 2 的 4 组，53 条失败）。标签和 t_fail 逐条核对过，和 `outputs/exp1_predictors_v2/episodes.csv` 一致。
+- **阈值**：只用 CV（和免训练信号一样）。eVTA0 的训练数据可能包括 eVTA0 验证集，所以不在那上面选阈值。
+- **打分间隔**：每 4 步打一次分，中间沿用上一次的分数，报警最多晚 3 步。这是按事先定的速度规则选的：每 2 步要 60–70 分钟，超过规则定的 40 分钟。
+- **实际运行**：A40 作业 23494678，04:49–05:21，和第 3、4 项的 SmolVLA 共用这块 GPU（`nice` 降了优先级）。7,522 个状态，每秒约 4 个。日志 `reports/evta0_score_udc-ba06-35.log`，冒烟测试 `reports/evta0_smoke*_udc-ba06-35.log`。
+
+```bash
+# 环境（登录节点）
+bash scripts/setup_evta0_env.sh 2>&1 | tee reports/setup_evta0_$(hostname -s).log
+# 打分（GPU；必须 PYTHONNOUSERSITE=1，见计划）
+PYTHONNOUSERSITE=1 HF_HOME=/scratch/$USER/hf python scripts/19_evta0_baseline.py score --runs <4 组运行> \
+  --out outputs/exp1_evta0/scores --stride 4 --batch 8 --sanity 10 --time 30 --hdf5 <eVTA0 盘子旁任务的 HDF5>
+# 评估（任何装了 12 依赖的环境）
+python scripts/19_evta0_baseline.py eval --scores outputs/exp1_evta0/scores --runs <4 组运行> --out outputs/exp1_evta0
+python scripts/14_exp1_by_failure_type.py --pred outputs/exp1_evta0 --out outputs/exp1_evta0/by_failure_type
+# 事后加的描述（见下）
+python scripts/19_evta0_baseline.py describe --scores outputs/exp1_evta0/scores --runs <4 组运行> --out outputs/exp1_evta0
+```
+
+### 结果（`outputs/exp1_evta0/summary.md`，按失败类型见 `by_failure_type/`）
+
+标签逐条核对：200 条的 T、成败、失败类别、t_fail 和实验 1 主表完全一致；按步数报警那一行也和主表的相同。
+
+| 方法（同样 200 条，53 条失败，CV 阈值） | 整条 AUROC（95%） | 第 20–80 步平均 AUROC | 召回率 | 误报率 | 报警时刻中位数（失败） | 每步耗时 |
+|---|---|---|---|---|---|---|
+| eVTA0-4B（1 − 成功概率） | 0.59（0.49–0.68） | 0.58 | 0.19 | 0.10 | 第 4 步 | 215 ms（A40，batch 1） |
+| MLP（实验 1，5 个种子平均） | 0.98 | 0.70 | 0.90 | 0.14 | 第 75.5 步 | 约 3 ms（3090） |
+| GRU（实验 1，5 个种子平均） | 0.90 | 0.70 | 0.75 | 0.18 | 第 50.8 步 | 约 3 ms（3090） |
+| 按步数报警 | 1.00 | 0.50 | 1.00 | 0.07 | 第 101 步 | – |
+
+- **按事先定的指标，eVTA0 基本是随机水平。** 整条 AUROC 0.59，区间包含 0.5。报了警的 10 条失败全部在第 0–8 步报警，14 条误报也都在第 0–8 步。分组看，参考组 0.45，A、B、C 组 0.61–0.65。
+- 按失败类型（14）：没抓到碗 28 条报了 18%，放错位置 25 条报了 20%，成功的误报 10%。
+
+**为什么（看了上面的结果之后加的描述，不在事先的计划里；`19 describe`，`outputs/exp1_evta0/describe.md`）：**
+
+- eVTA0 的输出更像"任务完成了多少"：第 0 步所有 episode 都是 0.16–0.18，之后随任务进展上升。所以风险 1 − p 在开头最高，200 条里有 172 条风险最大值出现在第 8 步及以前。实验 1 的指标取风险的累计最大值（报警规则是"任何一步超过阈值"），于是 eVTA0 的分数主要由开头几步决定，成败分不开。
+- 只看第 t 步的风险（不取累计最大值），同样 200 条，和 MLP / GRU 同样算法比：
+
+| 第 t 步 | eVTA0 AUROC（bootstrap 95%） | eVTA0 成功 / 失败的 p_t 平均 | MLP（5 个种子平均） | GRU（5 个种子平均） |
+|---|---|---|---|---|
+| 0 | 0.52（0.43–0.62） | 0.17 / 0.17 | 0.62 | 0.58 |
+| 20 | 0.48（0.39–0.56） | 0.18 / 0.18 | 0.70 | 0.70 |
+| 40 | 0.65（0.55–0.74） | 0.30 / 0.27 | 0.68 | 0.63 |
+| 60 | 0.73（0.65–0.80） | 0.26 / 0.23 | 0.82 | 0.76 |
+| 80 | 0.80（0.72–0.88） | 0.66 / 0.40 | 0.84 | 0.79 |
+
+- 到第 40 步以后 eVTA0 才有区分度。每一步都不比 MLP 好；和 GRU 比，第 40 步略高（0.65 对 0.63），其余各步更低。第 80 步时成功的 episode 大多已经在搬碗（成功的中位步数 94），这时的区分接近"认出进展"。
+- 最后一个打分步（结果已经发生）AUROC 0.97，成功 0.66、失败 0.26。所以模型本身接得没错，它擅长认出结果，不擅长提前预测。
+- 换一种用法（比如只看第 t 步、或看分数下降）可能更好，但那要看着这批结果再定规则，不算公平的基线，这里不做。
 
 ## 附：“饼干盒旁的黑碗”任务的标签核对与对比图
 
