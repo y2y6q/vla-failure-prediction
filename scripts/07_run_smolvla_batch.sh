@@ -62,7 +62,10 @@ if [ -n "${RISK_CONFIG:-}" ]; then
 elif [ "${RISK_SHADOW:-0}" = "1" ] || [ "${RISK_SAVE_FRAMES:-0}" = "1" ]; then
   echo "RISK_SHADOW / RISK_SAVE_FRAMES need RISK_CONFIG"; exit 1
 fi
+# seeds other than 1000 go into the folder name, so runs of several seeds started in the same second cannot collide
+[ "$SEED" = "1000" ] || TAG="${TAG}s${SEED}_"
 RUN="$PROJ/outputs/smolvla_batch_${TAG}$(date +%Y%m%d_%H%M%S)"
+[ ! -e "$RUN" ] || { echo "$RUN already exists"; exit 1; }
 mkdir -p "$RUN"
 [ -z "${RISK_CONFIG:-}" ] || cp "$VLA_RISK_CONFIG" "$RUN/risk_config.json"
 
