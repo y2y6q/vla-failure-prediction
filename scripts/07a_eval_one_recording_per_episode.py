@@ -47,6 +47,17 @@ same success check. Every step's risk goes to <task dir>/risk.jsonl.
     <task dir>/risk_frames/episode_XXX.npz per episode (uint8, 0.4 MB per step before zip compression; meant for
     a few episodes), so 15 check can recompute the online risk offline and compare raw frames with the decoded mp4.
 
+Optional disturbance (team_plan 实验 2, condition 2, "机械臂接近时把碗移动 3 cm"): with VLA_DISTURB_CM=3, the first
+time in an episode that the gripper site comes within VLA_DISTURB_RADIUS metres (default 0.10, horizontal distance)
+of the target bowl (akita_black_bowl_1, the BDDL goal's bowl), the bowl's free joint is moved 3 cm sideways,
+perpendicular to the bowl -> plate line (one side on even episodes, the other on odd ones), its velocity is zeroed
+and the simulation state recomputed, right before that step's action is applied. Nothing else changes: LIBERO's
+success check is computed from the object positions at check time, as always. Each episode's line gets the step,
+the distance, the bowl before / after, the measured move, the bodies touching the bowl before / after, and how far it
+drifted in the next 10 steps. VLA_DISTURB_CM=0 moves nothing and only logs when the move would have happened;
+VLA_DISTURB_TRACE=1 also writes every step's gripper / bowl position to <task dir>/disturb_trace.jsonl. The LIBERO
+env must run in this process: pass --eval.use_async_envs=false (07 does when DISTURB_CM is set).
+
     python scripts/07a_eval_one_recording_per_episode.py <the same arguments as lerobot-eval>
 """
 from __future__ import annotations
@@ -72,6 +83,15 @@ _risk = {"cfg_path": os.environ.get("VLA_RISK_CONFIG") or None, "cfg": None, "ro
          "save_frames": os.environ.get("VLA_RISK_SAVE_FRAMES", "0") == "1", "frames": []}
 if (_risk["shadow"] or _risk["save_frames"]) and not _risk["cfg_path"]:
     raise SystemExit("VLA_RISK_SHADOW / VLA_RISK_SAVE_FRAMES need VLA_RISK_CONFIG")
+
+# team_plan 实验 2, condition 2 ("机械臂接近时把碗移动 3 cm"); see the docstring and docs/plan_2026-11-27.md, item 4.
+_DISTURB_BOWL, _DISTURB_PLATE = "akita_black_bowl_1", "plate_1"   # the task's BDDL: goal (On akita_black_bowl_1 plate_1)
+_disturb = {"cm": None if os.environ.get("VLA_DISTURB_CM", "") == "" else float(os.environ["VLA_DISTURB_CM"]),
+            "radius": float(os.environ.get("VLA_DISTURB_RADIUS", "0.10")),
+            "trace": os.environ.get("VLA_DISTURB_TRACE", "0") == "1",
+            "t": 0, "k": 0, "row": None, "after": None, "trace_rows": []}
+if _disturb["cm"] is None and _disturb["trace"]:
+    raise SystemExit("VLA_DISTURB_TRACE needs VLA_DISTURB_CM (0 = only log when the move would happen)")
 
 
 def _risk_init(policy, env_features) -> None:
@@ -210,6 +230,106 @@ def _count_model_queries(policy) -> bool:
     return True
 
 
+def _disturb_geometry(le):
+    """robosuite env, sim, and the world positions of the bowl, the plate and the gripper site (read fresh every step:
+    a reset may rebuild the simulation)."""
+    e = le._env.env
+    sim = e.sim
+    site = getattr(e.robots[0], "eef_site_id", None)
+    if site is None:
+        site = sim.model.site_name2id("gripper0_grip_site")
+    return (e, sim, sim.data.body_xpos[e.obj_body_id[_DISTURB_BOWL]].copy(),
+            sim.data.body_xpos[e.obj_body_id[_DISTURB_PLATE]].copy(), sim.data.site_xpos[site].copy())
+
+
+def _disturb_contacts(e, sim) -> list[str]:
+    """Bodies (by the root body of their subtree) touching the bowl right now."""
+    m, d = sim.model, sim.data
+    root = m.body_rootid
+    bowl = root[e.obj_body_id[_DISTURB_BOWL]]
+    names = set()
+    for i in range(d.ncon):
+        c = d.contact[i]
+        b1, b2 = root[m.geom_bodyid[c.geom1]], root[m.geom_bodyid[c.geom2]]
+        if bowl in (b1, b2) and b1 != b2:
+            names.add(m.body_id2name(int(b2 if b1 == bowl else b1)))
+    return sorted(names)
+
+
+def _disturb_before_step(le, action) -> None:
+    """Before env step t: the first time the gripper site is within `radius` (horizontal distance) of the bowl, move
+    the bowl `cm` centimetres sideways, perpendicular to the bowl -> plate line (so its distance to the plate stays
+    the same), to one side on even episodes and the other on odd ones; zero its velocity and recompute the
+    simulation state. The action of step t was chosen from the observation before the move. With cm = 0 nothing
+    moves; only the step it would have happened at is logged."""
+    import numpy as np
+    d = _disturb
+    e, sim, bowl, plate, eef = _disturb_geometry(le)
+    dist = float(np.linalg.norm((eef - bowl)[:2]))
+    if d["trace"]:
+        d["trace_rows"].append({"t": d["t"], "eef": [round(float(x), 4) for x in eef],
+                                "bowl": [round(float(x), 4) for x in bowl], "dist": round(dist, 4),
+                                "grip": round(float(np.asarray(action).reshape(-1)[-1]), 3)})
+    if d["row"] is not None or dist > d["radius"]:
+        return
+    u = (plate - bowl)[:2] / np.linalg.norm((plate - bowl)[:2])
+    side = 1 if d["k"] % 2 == 0 else -1
+    n = side * np.array([-u[1], u[0]])
+    row = {"disturb_step": d["t"], "disturb_dist_m": round(dist, 4), "disturb_side": side,
+           "disturb_bowl_before": [round(float(x), 4) for x in bowl],
+           "disturb_contacts_before": _disturb_contacts(e, sim)}
+    if d["cm"] > 0:
+        joint = e.objects_dict[_DISTURB_BOWL].joints[0]
+        q = np.array(sim.data.get_joint_qpos(joint), dtype=float)
+        q[:2] += n * d["cm"] / 100.0
+        sim.data.set_joint_qpos(joint, q)
+        sim.data.set_joint_qvel(joint, np.zeros(6))
+        sim.forward()
+        after = sim.data.body_xpos[e.obj_body_id[_DISTURB_BOWL]].copy()
+        row["disturb_bowl_after"] = [round(float(x), 4) for x in after]
+        row["disturb_moved_cm"] = round(100 * float(np.linalg.norm((after - bowl)[:2])), 3)
+        row["disturb_plate_dist_change_cm"] = round(
+            100 * float(np.linalg.norm((plate - after)[:2]) - np.linalg.norm((plate - bowl)[:2])), 3)
+        row["disturb_contacts_after"] = _disturb_contacts(e, sim)
+        d["after"] = after
+    d["row"] = row
+
+
+def _disturb_after_step(le) -> None:
+    """10 steps after the move: how far the bowl drifted since (it should rest where it was put)."""
+    import numpy as np
+    d = _disturb
+    d["t"] += 1
+    if d["after"] is not None and d["row"] is not None and d["t"] == d["row"]["disturb_step"] + 10:
+        _, _, bowl, _, _ = _disturb_geometry(le)
+        d["row"]["disturb_drift10_cm"] = round(100 * float(np.linalg.norm((bowl - d["after"])[:2])), 3)
+        d["row"]["disturb_dz10_cm"] = round(100 * float(bowl[2] - d["after"][2]), 3)
+
+
+def _disturb_hook(vec_env) -> None:
+    """Wrap the LIBERO env's step; it must live in this process (--eval.use_async_envs=false)."""
+    envs = getattr(vec_env, "_envs", None)
+    if not envs:
+        vec_env._build()
+        envs = vec_env._envs
+    le = envs[0]
+    if not hasattr(le, "_env"):
+        raise SystemExit(f"VLA_DISTURB_CM needs the LIBERO env in this process (got {type(le).__name__}); "
+                         "pass --eval.use_async_envs=false")
+    if getattr(le, "_07a_disturb_hook", False):
+        return
+    orig = le.step
+
+    def step(action, *a, **k):
+        _disturb_before_step(le, action)
+        out = orig(action, *a, **k)
+        _disturb_after_step(le)
+        return out
+
+    le.step = step
+    le._07a_disturb_hook = True
+
+
 def _rollout_one_recording_per_episode(*args, **kwargs):
     env = kwargs["env"] if "env" in kwargs else args[0]
     if env.num_envs != 1:
@@ -241,6 +361,9 @@ def _rollout_one_recording_per_episode(*args, **kwargs):
             env._07a_obs_hook = True
 
     episode = _episode_counter["next"]
+    if _disturb["cm"] is not None:
+        _disturb.update(t=0, k=episode, row=None, after=None, trace_rows=[])
+        _disturb_hook(env)
     task_dir = kwargs.get("recording_dir")
     if task_dir is not None:
         kwargs["recording_dir"] = Path(task_dir) / f"episode_{episode:03d}"
@@ -274,10 +397,20 @@ def _rollout_one_recording_per_episode(*args, **kwargs):
         row["risk_steps"] = len(rr)
         row["risk_ms_median"] = sorted(r["risk_ms"] for r in rr)[len(rr) // 2] if rr else None
         row["risk_shadow"] = _risk["shadow"]
+    if _disturb["cm"] is not None:
+        if _disturb["t"] != n_steps:
+            raise SystemExit(f"episode {episode}: the disturbance hook saw {_disturb['t']} env steps, "
+                             f"the rollout {n_steps}")
+        row["disturb_cm"], row["disturb_radius_m"] = _disturb["cm"], _disturb["radius"]
+        row.update(_disturb["row"] or {"disturb_step": None})
     print("[episode] " + json.dumps(row), flush=True)
     if task_dir is not None:
         with open(Path(task_dir) / "episodes.jsonl", "a", encoding="utf-8") as f:
             f.write(json.dumps(row) + "\n")
+        if _disturb["trace"]:
+            with open(Path(task_dir) / "disturb_trace.jsonl", "a", encoding="utf-8") as f:
+                for r in _disturb["trace_rows"]:
+                    f.write(json.dumps({"episode": episode, **r}) + "\n")
         if _signal["K"] >= 2:
             with open(Path(task_dir) / "signals.jsonl", "a", encoding="utf-8") as f:
                 for r in _signal["rows"]:
