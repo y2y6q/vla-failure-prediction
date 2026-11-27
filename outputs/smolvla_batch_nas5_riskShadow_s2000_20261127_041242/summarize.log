@@ -1,0 +1,68 @@
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+{
+  "run_dir": "/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s2000_20261127_041242",
+  "task": "libero_spatial task 8",
+  "n_episodes": 50,
+  "n_success": 38,
+  "n_failure": 12,
+  "failure_rate_pc": 24.0,
+  "failure_rate_ci95_wilson_pc": [
+    14.3,
+    37.4
+  ],
+  "n_timeout": 12,
+  "failed_episodes": [
+    1,
+    4,
+    12,
+    16,
+    19,
+    20,
+    21,
+    28,
+    29,
+    33,
+    46,
+    47
+  ],
+  "success_steps": {
+    "mean": 99.3,
+    "median": 94.0,
+    "min": 85,
+    "max": 180
+  },
+  "wall_s_total": 731.3,
+  "max_steps": 280,
+  "policy_n_action_steps": 5,
+  "mean_vla_calls": 28.8,
+  "mean_vla_calls_expected": 28.8,
+  "n_init_states": 50,
+  "eval_info_overall": {
+    "n_episodes": 50,
+    "n_success": 38,
+    "pc_success": 76.0,
+    "pc_success_ci95": [
+      62.58731624205708,
+      85.70260860300827
+    ],
+    "eval_s": 732.0680882930756
+  },
+  "compare_with_single_run": null,
+  "all_checks_ok": true
+}
+[ok]   eval_info.json exists -- /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s2000_20261127_041242/eval_info.json
+[ok]   episodes.jsonl exists -- /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas5_riskShadow_s2000_20261127_041242/recordings/libero_spatial_8/episodes.jsonl
+[ok]   n_action_steps read from lerobot_eval.log -- 5
+[ok]   every episode recorded -- 50 recorded, eval_info says 50
+[ok]   all per-episode cross-checks passed -- see failed rows above if any
+[ok]   episodes numbered 0..n-1 without gaps
+[ok]   number of LIBERO initial states known -- 50 (lerobot.sim.integrations.libero)
+[ok]   seeds are SEED+episode -- first seed 2000
+[ok]   first frames differ between episodes -- 50 distinct first frames out of 50
+[ok]   failure interval = 100 - lerobot's success interval -- failure [14.30, 37.41] vs success [62.59, 85.70]

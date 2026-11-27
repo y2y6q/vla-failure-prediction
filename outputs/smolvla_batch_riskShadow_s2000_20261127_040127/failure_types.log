@@ -1,0 +1,47 @@
+{
+  "run_dir": "/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_riskShadow_s2000_20261127_040127",
+  "n_failures": 25,
+  "n_timeout": 25,
+  "auto_counts": {
+    "Missed Grasp": 7,
+    "Dropped Object": 2,
+    "Wrong Placement": 16,
+    "Other/Unclear": 0
+  },
+  "reviewer_counts": null,
+  "n_reviewed": 0,
+  "n_agree": 0,
+  "disagreements": [],
+  "final_counts": {
+    "Missed Grasp": 7,
+    "Dropped Object": 2,
+    "Wrong Placement": 16,
+    "Other/Unclear": 0
+  },
+  "frame_sheets": {},
+  "subtypes_04": {
+    "place_failure/released_at_goal": 16,
+    "grasp_failure/empty_close": 7,
+    "place_failure/left_goal": 2
+  },
+  "reference_from_successes": {
+    "success_close_z_median": 0.9204829931259155,
+    "goal_center_xy": [
+      0.06236761808395386,
+      0.15226812660694122
+    ],
+    "goal_radius": 0.0993949400887612,
+    "goal_z_max": 1.0097208309173584,
+    "workspace_lo": [
+      -0.36784190833568575,
+      -0.168714414909482,
+      0.76124427318573
+    ],
+    "workspace_hi": [
+      0.28471877574920657,
+      0.4690087080001831,
+      1.344404125213623
+    ],
+    "n_success_used": 25
+  }
+}

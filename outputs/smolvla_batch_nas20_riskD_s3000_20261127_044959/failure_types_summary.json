@@ -1,0 +1,47 @@
+{
+  "run_dir": "/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s3000_20261127_044959",
+  "n_failures": 12,
+  "n_timeout": 12,
+  "auto_counts": {
+    "Missed Grasp": 4,
+    "Dropped Object": 1,
+    "Wrong Placement": 7,
+    "Other/Unclear": 0
+  },
+  "reviewer_counts": null,
+  "n_reviewed": 0,
+  "n_agree": 0,
+  "disagreements": [],
+  "final_counts": {
+    "Missed Grasp": 4,
+    "Dropped Object": 1,
+    "Wrong Placement": 7,
+    "Other/Unclear": 0
+  },
+  "frame_sheets": {},
+  "subtypes_04": {
+    "place_failure/left_goal": 1,
+    "grasp_failure/empty_close": 4,
+    "place_failure/released_at_goal": 7
+  },
+  "reference_from_successes": {
+    "success_close_z_median": 0.9331042170524597,
+    "goal_center_xy": [
+      0.055958548560738564,
+      0.152686208486557
+    ],
+    "goal_radius": 0.09976039747414105,
+    "goal_z_max": 1.0240861463546753,
+    "workspace_lo": [
+      -0.3668650031089783,
+      -0.16896018721163272,
+      0.7611392498016357
+    ],
+    "workspace_hi": [
+      0.25805150121450426,
+      0.4503303110599518,
+      1.3444705247879027
+    ],
+    "n_success_used": 38
+  }
+}

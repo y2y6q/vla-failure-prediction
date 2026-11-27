@@ -1,0 +1,110 @@
+{
+  "run_dir": "/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s2000_20261127_044547",
+  "task": "libero_spatial task 8",
+  "n_episodes": 50,
+  "n_success": 31,
+  "n_failure": 19,
+  "failure_rate_pc": 38.0,
+  "failure_rate_ci95_wilson_pc": [
+    25.9,
+    51.8
+  ],
+  "n_timeout": 19,
+  "failed_episodes": [
+    1,
+    2,
+    4,
+    12,
+    14,
+    20,
+    21,
+    22,
+    24,
+    25,
+    28,
+    29,
+    33,
+    38,
+    41,
+    45,
+    46,
+    47,
+    49
+  ],
+  "success_steps": {
+    "mean": 96.9,
+    "median": 93,
+    "min": 86,
+    "max": 158
+  },
+  "wall_s_total": 1393.7,
+  "max_steps": 280,
+  "policy_n_action_steps": 20,
+  "mean_vla_calls": 20.3,
+  "mean_vla_calls_expected": 20.3,
+  "n_init_states": 50,
+  "eval_info_overall": {
+    "n_episodes": 50,
+    "n_success": 31,
+    "pc_success": 62.0,
+    "pc_success_ci95": [
+      48.15044693099298,
+      74.13721068980641
+    ],
+    "eval_s": 1394.3126893043518
+  },
+  "compare_with_single_run": null,
+  "checks": [
+    {
+      "check": "eval_info.json exists",
+      "ok": true,
+      "detail": "/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s2000_20261127_044547/eval_info.json"
+    },
+    {
+      "check": "episodes.jsonl exists",
+      "ok": true,
+      "detail": "/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_s2000_20261127_044547/recordings/libero_spatial_8/episodes.jsonl"
+    },
+    {
+      "check": "n_action_steps read from lerobot_eval.log",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "check": "every episode recorded",
+      "ok": true,
+      "detail": "50 recorded, eval_info says 50"
+    },
+    {
+      "check": "all per-episode cross-checks passed",
+      "ok": true,
+      "detail": "see failed rows above if any"
+    },
+    {
+      "check": "episodes numbered 0..n-1 without gaps",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "number of LIBERO initial states known",
+      "ok": true,
+      "detail": "50 (lerobot.sim.integrations.libero)"
+    },
+    {
+      "check": "seeds are SEED+episode",
+      "ok": true,
+      "detail": "first seed 2000"
+    },
+    {
+      "check": "first frames differ between episodes",
+      "ok": true,
+      "detail": "50 distinct first frames out of 50"
+    },
+    {
+      "check": "failure interval = 100 - lerobot's success interval",
+      "ok": true,
+      "detail": "failure [25.86, 51.85] vs success [48.15, 74.14]"
+    }
+  ],
+  "all_checks_ok": true
+}

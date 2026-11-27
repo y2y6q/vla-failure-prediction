@@ -1,0 +1,16 @@
+episode,T,timeout,auto_category,auto_reason,type_04,subtype_04,first_close_t,first_close_dz_m,first_empty_close_t,first_stable_hold_t,hold_endings,first_goal_release_t,reached_goal_holding,final_in_goal,final_holding,final_width_m,n_close_cmds,flags_04,reviewer_category,visual_note,agree,adjudicated_category,adjudication_note,final_category
+4,280,True,Missed Grasp,no stable lifted hold (state only),grasp_failure,empty_close,49,-0.0219,63,,,,True,False,False,0.0295,13,regrasp,,,,,,Missed Grasp
+8,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=111",place_failure,released_at_goal,53,0.0004,,68,open@111,111,True,False,False,0.08,1,,,,,,,Wrong Placement
+12,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=94",place_failure,released_at_goal,47,-0.0199,,57,open@94,94,True,False,False,0.08,1,,,,,,,Wrong Placement
+16,280,True,Missed Grasp,no stable lifted hold (state only),grasp_failure,empty_close,51,-0.0051,83,,,,True,False,False,0.0019,6,regrasp,,,,,,Missed Grasp
+21,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=100",place_failure,released_at_goal,50,-0.025,,58,open@100,100,True,False,True,0.0066,3,regrasp,,,,,,Wrong Placement
+29,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=98",place_failure,released_at_goal,47,-0.0049,,55,open@98,98,True,False,False,0.0799,2,regrasp,,,,,,Wrong Placement
+31,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=96",place_failure,released_at_goal,48,-0.0008,,57,open@96,96,True,False,False,0.0584,2,regrasp,,,,,,Wrong Placement
+33,280,True,Missed Grasp,no stable lifted hold (state only),grasp_failure,empty_close,48,0.0004,62,,,,True,True,False,0.0026,12,regrasp,,,,,,Missed Grasp
+34,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=90",place_failure,released_at_goal,45,0.0008,,53,open@90,90,True,False,False,0.0799,1,,,,,,,Wrong Placement
+38,280,True,Other/Unclear,"stable hold, neither opened at the plate nor lost before it (hold endings: end@279)",place_failure,held_at_goal,49,-0.0164,,58,end@279,,True,True,True,0.0045,1,,,,,,,Other/Unclear
+39,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=96",place_failure,released_at_goal,46,0.0012,,55,open@96,96,True,True,False,0.0798,2,regrasp,,,,,,Wrong Placement
+41,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=97",place_failure,released_at_goal,48,-0.0,,56,open@97,97,True,False,False,0.0799,1,,,,,,,Wrong Placement
+45,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=103",place_failure,released_at_goal,51,-0.0256,,59,open@103,103,True,False,False,0.08,1,,,,,,,Wrong Placement
+46,280,True,Missed Grasp,no stable lifted hold (state only),grasp_failure,empty_close,49,-0.006,63,,,,False,False,False,0.0582,9,regrasp,,,,,,Missed Grasp
+47,280,True,Missed Grasp,no stable lifted hold (state only),grasp_failure,empty_close,51,0.005,65,,,,False,False,False,0.0061,16,regrasp,,,,,,Missed Grasp
