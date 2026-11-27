@@ -1,0 +1,125 @@
+{
+  "run_dir": "outputs/smolvla_batch_riskShadow_20261127_032837",
+  "n_failures": 26,
+  "n_timeout": 26,
+  "auto_counts": {
+    "Missed Grasp": 12,
+    "Dropped Object": 0,
+    "Wrong Placement": 14,
+    "Other/Unclear": 0
+  },
+  "reviewer_counts": {
+    "Missed Grasp": 12,
+    "Dropped Object": 0,
+    "Wrong Placement": 13,
+    "Other/Unclear": 1
+  },
+  "n_reviewed": 26,
+  "n_agree": 23,
+  "disagreements": [
+    {
+      "episode": 9,
+      "auto_category": "Missed Grasp",
+      "reviewer_category": "Wrong Placement",
+      "auto_reason": "no stable lifted hold (state only)",
+      "visual_note": "bowl carried over the plate rim at step 167; at steps 223 and 279 it is tilted on the table at the plate's left edge",
+      "adjudicated_category": "",
+      "adjudication_note": ""
+    },
+    {
+      "episode": 39,
+      "auto_category": "Wrong Placement",
+      "reviewer_category": "Missed Grasp",
+      "auto_reason": "stable hold, gripper opened inside the plate region at t=267",
+      "visual_note": "gripper empty over the plate; at step 279 the plate looks tilted under the fingers (plate rim pinched?)",
+      "adjudicated_category": "",
+      "adjudication_note": ""
+    },
+    {
+      "episode": 44,
+      "auto_category": "Wrong Placement",
+      "reviewer_category": "Other/Unclear",
+      "auto_reason": "stable hold, gripper opened inside the plate region at t=111",
+      "visual_note": "bowl held over the plate at steps 167 and 223; at step 279 it is tilted in the air beside the plate rim and may still be pinched; the 6 frames do not show whether it was released",
+      "adjudicated_category": "",
+      "adjudication_note": ""
+    }
+  ],
+  "final_counts": {
+    "Missed Grasp": 12,
+    "Dropped Object": 0,
+    "Wrong Placement": 13,
+    "Other/Unclear": 1
+  },
+  "frame_sheets": {
+    "9": {
+      "file": "failure_types_frames/episode_009.jpg",
+      "steps": [
+        49,
+        60,
+        75,
+        90,
+        112,
+        130,
+        150,
+        167,
+        200,
+        223
+      ]
+    },
+    "39": {
+      "file": "failure_types_frames/episode_039.jpg",
+      "steps": [
+        50,
+        64,
+        100,
+        200,
+        225,
+        233,
+        245,
+        255,
+        267,
+        279
+      ]
+    },
+    "44": {
+      "file": "failure_types_frames/episode_044.jpg",
+      "steps": [
+        55,
+        62,
+        90,
+        105,
+        111,
+        118,
+        140,
+        200,
+        223,
+        279
+      ]
+    }
+  },
+  "subtypes_04": {
+    "place_failure/released_at_goal": 14,
+    "grasp_failure/empty_close": 12
+  },
+  "reference_from_successes": {
+    "success_close_z_median": 0.9238342642784119,
+    "goal_center_xy": [
+      0.05537988618016243,
+      0.15265117585659027
+    ],
+    "goal_radius": 0.11124576099342046,
+    "goal_z_max": 1.0597170877456665,
+    "workspace_lo": [
+      -0.3666061103343964,
+      -0.168714414909482,
+      0.7607003211975097
+    ],
+    "workspace_hi": [
+      0.2565982431173325,
+      0.46627556681633,
+      1.3430326223373412
+    ],
+    "n_success_used": 24
+  }
+}
