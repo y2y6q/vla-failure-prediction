@@ -1,0 +1,59 @@
+[smolvla] smolvla_batch_nas20_riskShadow_20261126_210746: 50 episodes, 7293 steps
+{
+  "smolvla_batch_nas20_riskShadow_20261126_210746": {
+    "file": "smolvla_smolvla_batch_nas20_riskShadow_20261126_210746.npz",
+    "trajectories": 50,
+    "steps": 7293,
+    "successes": 38,
+    "seconds": 69.0
+  }
+}
+{
+ "run": "smolvla_batch_nas20_riskShadow_20261126_210746",
+ "online_vs_mp4": {
+  "steps": 7293,
+  "mean_abs_diff": 0.09142138576701708,
+  "p95_abs_diff": 0.39275393056869484,
+  "max_abs_diff": 0.7236718874931336,
+  "corr": 0.9413371123873809,
+  "mean_signed_diff": -0.08018026668145586,
+  "steps_in_another_band": 1141
+ },
+ "lag_corr_online_t_vs_mp4_t_plus_k": {
+  "-2": 0.8798756006359449,
+  "-1": 0.9077038090385153,
+  "0": 0.9413371123873809,
+  "1": 0.910859090914439,
+  "2": 0.883222922717101
+ },
+ "predictor_on_this_run": {
+  "run_kind": "shadow (risk logged, no replanning)",
+  "online_raw": {
+   "n": 50,
+   "n_fail": 12,
+   "auroc_final": 0.9331140350877193,
+   "auroc_early": 0.6864035087719298,
+   "auroc@20": 0.7346491228070176,
+   "auroc@40": 0.6644736842105263,
+   "auroc@60": 0.6776315789473685,
+   "auroc@80": 0.668859649122807,
+   "cv_accuracy": 0.86,
+   "cv_recall": 0.75,
+   "cv_fpr": 0.10526315789473684
+  },
+  "mp4": {
+   "n": 50,
+   "n_fail": 12,
+   "auroc_final": 0.9385964912280702,
+   "auroc_early": 0.7390350877192983,
+   "auroc@20": 0.6754385964912281,
+   "auroc@40": 0.6885964912280702,
+   "auroc@60": 0.8004385964912281,
+   "auroc@80": 0.7916666666666666,
+   "cv_accuracy": 0.86,
+   "cv_recall": 0.8333333333333334,
+   "cv_fpr": 0.13157894736842105
+  }
+ }
+}
+CHK-DONE

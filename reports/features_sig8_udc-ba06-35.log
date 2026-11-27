@@ -1,0 +1,26 @@
+[smolvla] smolvla_batch_sig8_20261126_045343: 50 episodes, 9679 steps
+[smolvla] smolvla_batch_nas20_sig8_20261126_052120: 50 episodes, 7191 steps
+[smolvla] smolvla_batch_nas10_sig8_20261126_054913: 50 episodes, 6375 steps
+{
+  "smolvla_batch_sig8_20261126_045343": {
+    "file": "smolvla_smolvla_batch_sig8_20261126_045343.npz",
+    "trajectories": 50,
+    "steps": 9679,
+    "successes": 25,
+    "seconds": 78.5
+  },
+  "smolvla_batch_nas20_sig8_20261126_052120": {
+    "file": "smolvla_smolvla_batch_nas20_sig8_20261126_052120.npz",
+    "trajectories": 50,
+    "steps": 7191,
+    "successes": 37,
+    "seconds": 40.7
+  },
+  "smolvla_batch_nas10_sig8_20261126_054913": {
+    "file": "smolvla_smolvla_batch_nas10_sig8_20261126_054913.npz",
+    "trajectories": 50,
+    "steps": 6375,
+    "successes": 42,
+    "seconds": 40.1
+  }
+}

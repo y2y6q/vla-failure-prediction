@@ -1,0 +1,201 @@
+run,episode,T,success,category,t_fail,t_fail_source,n_queries,t_warn_spread_all,t_warn_spread_pos,t_warn_spread_rot,t_warn_spread_grip
+smolvla_batch_sig8_20261126_045343,0,94,True,,94,success,2,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,1,280,False,Wrong Placement,105,first_goal_release_t,6,200,200,-1,200
+smolvla_batch_sig8_20261126_045343,2,280,False,Missed Grasp,66,first_empty_close_t,6,50,50,50,100
+smolvla_batch_sig8_20261126_045343,3,100,True,,100,success,2,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,4,280,False,Missed Grasp,64,first_empty_close_t,6,50,50,50,100
+smolvla_batch_sig8_20261126_045343,5,280,False,Missed Grasp,66,first_empty_close_t,6,200,200,200,50
+smolvla_batch_sig8_20261126_045343,6,91,True,,91,success,2,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,7,280,False,Wrong Placement,95,first_goal_release_t,6,50,-1,0,50
+smolvla_batch_sig8_20261126_045343,8,100,True,,100,success,2,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,9,280,False,Missed Grasp,68,first_empty_close_t,6,-1,250,-1,100
+smolvla_batch_sig8_20261126_045343,10,280,False,Missed Grasp,68,first_empty_close_t,6,50,50,50,100
+smolvla_batch_sig8_20261126_045343,11,280,False,Wrong Placement,119,first_goal_release_t,6,-1,100,-1,100
+smolvla_batch_sig8_20261126_045343,12,91,True,,91,success,2,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,13,201,True,,201,success,5,50,-1,50,150
+smolvla_batch_sig8_20261126_045343,14,280,False,Wrong Placement,101,first_goal_release_t,6,-1,-1,-1,200
+smolvla_batch_sig8_20261126_045343,15,95,True,,95,success,2,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,16,280,False,Wrong Placement,104,first_goal_release_t,6,200,200,0,200
+smolvla_batch_sig8_20261126_045343,17,98,True,,98,success,2,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,18,92,True,,92,success,2,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,19,280,False,Missed Grasp,69,first_empty_close_t,6,50,50,200,50
+smolvla_batch_sig8_20261126_045343,20,96,True,,96,success,2,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,21,280,False,Wrong Placement,99,first_goal_release_t,6,50,50,50,200
+smolvla_batch_sig8_20261126_045343,22,280,False,Wrong Placement,103,first_goal_release_t,6,-1,-1,0,250
+smolvla_batch_sig8_20261126_045343,23,280,False,Wrong Placement,98,first_goal_release_t,6,200,200,-1,200
+smolvla_batch_sig8_20261126_045343,24,92,True,,92,success,2,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,25,92,True,,92,success,2,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,26,95,True,,95,success,2,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,27,99,True,,99,success,2,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,28,280,False,Wrong Placement,99,first_goal_release_t,6,-1,-1,-1,100
+smolvla_batch_sig8_20261126_045343,29,280,False,Wrong Placement,98,first_goal_release_t,6,-1,-1,-1,100
+smolvla_batch_sig8_20261126_045343,30,96,True,,96,success,2,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,31,96,True,,96,success,2,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,32,94,True,,94,success,2,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,33,280,False,Missed Grasp,63,first_empty_close_t,6,50,50,50,100
+smolvla_batch_sig8_20261126_045343,34,89,True,,89,success,2,-1,50,-1,-1
+smolvla_batch_sig8_20261126_045343,35,280,False,Missed Grasp,75,first_empty_close_t,6,-1,-1,-1,100
+smolvla_batch_sig8_20261126_045343,36,94,True,,94,success,2,-1,0,0,-1
+smolvla_batch_sig8_20261126_045343,37,98,True,,98,success,2,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,38,96,True,,96,success,2,-1,-1,0,-1
+smolvla_batch_sig8_20261126_045343,39,280,False,Dropped Object,258,first hold ending,6,50,50,50,50
+smolvla_batch_sig8_20261126_045343,40,105,True,,105,success,3,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,41,280,False,Wrong Placement,103,first_goal_release_t,6,200,200,-1,50
+smolvla_batch_sig8_20261126_045343,42,95,True,,95,success,2,-1,-1,-1,-1
+smolvla_batch_sig8_20261126_045343,43,208,True,,208,success,5,-1,-1,-1,100
+smolvla_batch_sig8_20261126_045343,44,280,False,Wrong Placement,111,first_goal_release_t,6,250,250,-1,-1
+smolvla_batch_sig8_20261126_045343,45,280,False,Wrong Placement,100,first_goal_release_t,6,200,200,-1,200
+smolvla_batch_sig8_20261126_045343,46,280,False,Missed Grasp,63,first_empty_close_t,6,50,50,50,50
+smolvla_batch_sig8_20261126_045343,47,280,False,Missed Grasp,66,first_empty_close_t,6,200,200,-1,200
+smolvla_batch_sig8_20261126_045343,48,280,False,Missed Grasp,62,first_empty_close_t,6,50,50,50,50
+smolvla_batch_sig8_20261126_045343,49,172,True,,172,success,4,150,100,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,0,91,True,,91,success,5,-1,-1,-1,80
+smolvla_batch_nas20_sig8_20261126_052120,1,280,False,Wrong Placement,98,first_goal_release_t,14,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,2,280,False,Wrong Placement,188,first_goal_release_t,14,60,60,60,100
+smolvla_batch_nas20_sig8_20261126_052120,3,95,True,,95,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,4,280,False,Missed Grasp,64,first_empty_close_t,14,60,60,60,40
+smolvla_batch_nas20_sig8_20261126_052120,5,94,True,,94,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,6,280,False,Wrong Placement,95,first_goal_release_t,14,-1,260,-1,180
+smolvla_batch_nas20_sig8_20261126_052120,7,90,True,,90,success,5,0,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,8,96,True,,96,success,5,-1,-1,0,-1
+smolvla_batch_nas20_sig8_20261126_052120,9,93,True,,93,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,10,97,True,,97,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,11,95,True,,95,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,12,280,False,Wrong Placement,97,first_goal_release_t,14,-1,-1,-1,100
+smolvla_batch_nas20_sig8_20261126_052120,13,88,True,,88,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,14,93,True,,93,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,15,96,True,,96,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,16,98,True,,98,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,17,152,True,,152,success,8,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,18,94,True,,94,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,19,98,True,,98,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,20,96,True,,96,success,5,0,0,0,80
+smolvla_batch_nas20_sig8_20261126_052120,21,99,True,,99,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,22,95,True,,95,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,23,93,True,,93,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,24,92,True,,92,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,25,94,True,,94,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,26,105,True,,105,success,6,-1,-1,-1,100
+smolvla_batch_nas20_sig8_20261126_052120,27,93,True,,93,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,28,280,False,Wrong Placement,97,first_goal_release_t,14,140,140,140,40
+smolvla_batch_nas20_sig8_20261126_052120,29,280,False,Wrong Placement,103,first_goal_release_t,14,-1,-1,-1,140
+smolvla_batch_nas20_sig8_20261126_052120,30,96,True,,96,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,31,94,True,,94,success,5,-1,0,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,32,88,True,,88,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,33,280,False,Missed Grasp,61,first_empty_close_t,14,60,60,60,140
+smolvla_batch_nas20_sig8_20261126_052120,34,96,True,,96,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,35,93,True,,93,success,5,-1,-1,-1,80
+smolvla_batch_nas20_sig8_20261126_052120,36,92,True,,92,success,5,-1,-1,0,-1
+smolvla_batch_nas20_sig8_20261126_052120,37,95,True,,95,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,38,95,True,,95,success,5,-1,-1,0,-1
+smolvla_batch_nas20_sig8_20261126_052120,39,91,True,,91,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,40,94,True,,94,success,5,0,0,0,40
+smolvla_batch_nas20_sig8_20261126_052120,41,280,False,Wrong Placement,97,first_goal_release_t,14,180,120,-1,160
+smolvla_batch_nas20_sig8_20261126_052120,42,94,True,,94,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,43,280,False,Missed Grasp,74,first_empty_close_t,14,120,80,120,160
+smolvla_batch_nas20_sig8_20261126_052120,44,280,False,Wrong Placement,101,first_goal_release_t,14,-1,80,-1,120
+smolvla_batch_nas20_sig8_20261126_052120,45,92,True,,92,success,5,-1,-1,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,46,280,False,Missed Grasp,61,first_empty_close_t,14,60,0,60,60
+smolvla_batch_nas20_sig8_20261126_052120,47,280,False,Missed Grasp,63,first_empty_close_t,14,60,60,200,240
+smolvla_batch_nas20_sig8_20261126_052120,48,96,True,,96,success,5,-1,80,-1,-1
+smolvla_batch_nas20_sig8_20261126_052120,49,98,True,,98,success,5,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,0,91,True,,91,success,10,-1,-1,-1,90
+smolvla_batch_nas10_sig8_20261126_054913,1,103,True,,103,success,11,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,2,280,False,Missed Grasp,61,first_empty_close_t,28,60,60,60,140
+smolvla_batch_nas10_sig8_20261126_054913,3,94,True,,94,success,10,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,4,280,False,Missed Grasp,63,first_empty_close_t,28,70,70,70,80
+smolvla_batch_nas10_sig8_20261126_054913,5,94,True,,94,success,10,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,6,87,True,,87,success,9,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,7,88,True,,88,success,9,0,-1,0,-1
+smolvla_batch_nas10_sig8_20261126_054913,8,98,True,,98,success,10,0,-1,0,-1
+smolvla_batch_nas10_sig8_20261126_054913,9,89,True,,89,success,9,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,10,94,True,,94,success,10,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,11,93,True,,93,success,10,0,0,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,12,280,False,Wrong Placement,97,first_goal_release_t,28,90,90,-1,90
+smolvla_batch_nas10_sig8_20261126_054913,13,88,True,,88,success,9,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,14,91,True,,91,success,10,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,15,95,True,,95,success,10,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,16,104,True,,104,success,11,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,17,165,True,,165,success,17,90,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,18,93,True,,93,success,10,-1,-1,-1,40
+smolvla_batch_nas10_sig8_20261126_054913,19,97,True,,97,success,10,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,20,103,True,,103,success,11,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,21,100,True,,100,success,10,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,22,96,True,,96,success,10,-1,-1,0,-1
+smolvla_batch_nas10_sig8_20261126_054913,23,93,True,,93,success,10,90,90,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,24,91,True,,91,success,10,-1,-1,-1,90
+smolvla_batch_nas10_sig8_20261126_054913,25,90,True,,90,success,9,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,26,96,True,,96,success,10,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,27,94,True,,94,success,10,-1,-1,-1,90
+smolvla_batch_nas10_sig8_20261126_054913,28,95,True,,95,success,10,-1,90,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,29,280,False,Wrong Placement,103,first_goal_release_t,28,-1,-1,-1,100
+smolvla_batch_nas10_sig8_20261126_054913,30,94,True,,94,success,10,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,31,94,True,,94,success,10,-1,-1,-1,40
+smolvla_batch_nas10_sig8_20261126_054913,32,92,True,,92,success,10,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,33,280,False,Missed Grasp,61,first_empty_close_t,28,70,60,80,80
+smolvla_batch_nas10_sig8_20261126_054913,34,88,True,,88,success,9,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,35,280,False,Missed Grasp,68,first_empty_close_t,28,70,100,100,100
+smolvla_batch_nas10_sig8_20261126_054913,36,89,True,,89,success,9,-1,0,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,37,92,True,,92,success,10,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,38,95,True,,95,success,10,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,39,88,True,,88,success,9,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,40,95,True,,95,success,10,-1,-1,0,-1
+smolvla_batch_nas10_sig8_20261126_054913,41,221,True,,221,success,23,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,42,94,True,,94,success,10,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,43,94,True,,94,success,10,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,44,95,True,,95,success,10,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,45,91,True,,91,success,10,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,46,280,False,Other/Unclear,280,T (no failure moment),28,70,70,70,80
+smolvla_batch_nas10_sig8_20261126_054913,47,280,False,Missed Grasp,67,first_empty_close_t,28,70,0,70,80
+smolvla_batch_nas10_sig8_20261126_054913,48,90,True,,90,success,9,-1,-1,-1,-1
+smolvla_batch_nas10_sig8_20261126_054913,49,101,True,,101,success,11,100,100,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,0,90,True,,90,success,18,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,1,280,False,Wrong Placement,108,first_goal_release_t,56,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,2,280,False,Missed Grasp,61,first_empty_close_t,56,80,70,65,45
+smolvla_batch_nas5_sig8_20261126_201319,3,93,True,,93,success,19,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,4,280,False,Missed Grasp,64,first_empty_close_t,56,75,0,0,-1
+smolvla_batch_nas5_sig8_20261126_201319,5,93,True,,93,success,19,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,6,86,True,,86,success,18,-1,-1,-1,40
+smolvla_batch_nas5_sig8_20261126_201319,7,89,True,,89,success,18,0,0,0,-1
+smolvla_batch_nas5_sig8_20261126_201319,8,100,True,,100,success,20,-1,-1,0,-1
+smolvla_batch_nas5_sig8_20261126_201319,9,89,True,,89,success,18,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,10,92,True,,92,success,19,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,11,93,True,,93,success,19,-1,0,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,12,280,False,Missed Grasp,280,T (no failure moment),56,95,-1,-1,45
+smolvla_batch_nas5_sig8_20261126_201319,13,88,True,,88,success,18,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,14,93,True,,93,success,19,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,15,96,True,,96,success,20,-1,95,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,16,100,True,,100,success,20,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,17,158,True,,158,success,32,105,-1,-1,105
+smolvla_batch_nas5_sig8_20261126_201319,18,92,True,,92,success,19,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,19,152,True,,152,success,31,100,0,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,20,280,False,Wrong Placement,98,first_goal_release_t,56,95,265,-1,95
+smolvla_batch_nas5_sig8_20261126_201319,21,166,True,,166,success,34,100,100,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,22,95,True,,95,success,19,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,23,95,True,,95,success,19,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,24,90,True,,90,success,18,-1,-1,-1,45
+smolvla_batch_nas5_sig8_20261126_201319,25,90,True,,90,success,18,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,26,94,True,,94,success,19,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,27,98,True,,98,success,20,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,28,96,True,,96,success,20,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,29,280,False,Wrong Placement,102,first_goal_release_t,56,100,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,30,96,True,,96,success,20,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,31,156,True,,156,success,32,100,-1,100,-1
+smolvla_batch_nas5_sig8_20261126_201319,32,88,True,,88,success,18,-1,-1,-1,45
+smolvla_batch_nas5_sig8_20261126_201319,33,280,False,Missed Grasp,62,first_empty_close_t,56,100,100,100,150
+smolvla_batch_nas5_sig8_20261126_201319,34,91,True,,91,success,19,90,-1,90,-1
+smolvla_batch_nas5_sig8_20261126_201319,35,89,True,,89,success,18,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,36,90,True,,90,success,18,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,37,92,True,,92,success,19,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,38,98,True,,98,success,20,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,39,87,True,,87,success,18,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,40,93,True,,93,success,19,-1,-1,5,-1
+smolvla_batch_nas5_sig8_20261126_201319,41,91,True,,91,success,19,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,42,96,True,,96,success,20,-1,-1,0,-1
+smolvla_batch_nas5_sig8_20261126_201319,43,280,False,Missed Grasp,61,first_empty_close_t,56,70,75,65,70
+smolvla_batch_nas5_sig8_20261126_201319,44,95,True,,95,success,19,-1,-1,-1,50
+smolvla_batch_nas5_sig8_20261126_201319,45,92,True,,92,success,19,-1,-1,-1,-1
+smolvla_batch_nas5_sig8_20261126_201319,46,280,False,Missed Grasp,63,first_empty_close_t,56,85,0,75,180
+smolvla_batch_nas5_sig8_20261126_201319,47,280,False,Missed Grasp,68,first_empty_close_t,56,85,85,70,105
+smolvla_batch_nas5_sig8_20261126_201319,48,91,True,,91,success,19,-1,90,-1,45
+smolvla_batch_nas5_sig8_20261126_201319,49,98,True,,98,success,20,-1,95,-1,-1

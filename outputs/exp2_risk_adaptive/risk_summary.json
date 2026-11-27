@@ -1,0 +1,84 @@
+{
+ "smolvla_batch_nas20_riskShadow_20261126_210746": {
+  "shadow": true,
+  "tau_low": 0.11906,
+  "tau_high": 0.891828,
+  "episodes": 50,
+  "successes": 38,
+  "risk_ms_median": 4.13,
+  "all": {
+   "n": 50,
+   "mean_vla_calls": 7.52,
+   "mean_forced_queries": 0.0,
+   "mean_steps": 145.86,
+   "band_share": {
+    "high": 0.331002331002331,
+    "mid": 0.3416975181681064,
+    "low": 0.3273001508295626
+   }
+  },
+  "success": {
+   "n": 38,
+   "mean_vla_calls": 5.473684210526316,
+   "mean_forced_queries": 0.0,
+   "mean_steps": 103.5,
+   "band_share": {
+    "high": 0.10017798118484618,
+    "mid": 0.3999491482329011,
+    "low": 0.4998728705822527
+   }
+  },
+  "failure": {
+   "n": 12,
+   "mean_vla_calls": 14.0,
+   "mean_forced_queries": 0.0,
+   "mean_steps": 280.0,
+   "band_share": {
+    "high": 0.6011904761904762,
+    "mid": 0.2735119047619048,
+    "low": 0.12529761904761905
+   }
+  }
+ },
+ "smolvla_batch_nas20_riskD_20261126_211743": {
+  "shadow": false,
+  "tau_low": 0.11906,
+  "tau_high": 0.891828,
+  "episodes": 50,
+  "successes": 42,
+  "risk_ms_median": 4.15,
+  "all": {
+   "n": 50,
+   "mean_vla_calls": 14.24,
+   "mean_forced_queries": 11.7,
+   "mean_steps": 126.28,
+   "band_share": {
+    "high": 0.2774786189420336,
+    "mid": 0.3140639847956921,
+    "low": 0.4084573962622743
+   }
+  },
+  "success": {
+   "n": 42,
+   "mean_vla_calls": 8.357142857142858,
+   "mean_forced_queries": 5.690476190476191,
+   "mean_steps": 97.0,
+   "band_share": {
+    "high": 0.07658321060382917,
+    "mid": 0.3640157093765341,
+    "low": 0.5594010800196367
+   }
+  },
+  "failure": {
+   "n": 8,
+   "mean_vla_calls": 45.125,
+   "mean_forced_queries": 43.25,
+   "mean_steps": 280.0,
+   "band_share": {
+    "high": 0.6428571428571429,
+    "mid": 0.22321428571428573,
+    "low": 0.13392857142857142
+   }
+  }
+ }
+}

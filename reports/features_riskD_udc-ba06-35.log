@@ -1,0 +1,18 @@
+[smolvla] smolvla_batch_nas20_riskShadow_20261126_210746: 50 episodes, 7293 steps
+[smolvla] smolvla_batch_nas20_riskD_20261126_211743: 50 episodes, 6314 steps
+{
+  "smolvla_batch_nas20_riskShadow_20261126_210746": {
+    "file": "smolvla_smolvla_batch_nas20_riskShadow_20261126_210746.npz",
+    "trajectories": 50,
+    "steps": 7293,
+    "successes": 38,
+    "seconds": 67.4
+  },
+  "smolvla_batch_nas20_riskD_20261126_211743": {
+    "file": "smolvla_smolvla_batch_nas20_riskD_20261126_211743.npz",
+    "trajectories": 50,
+    "steps": 6314,
+    "successes": 42,
+    "seconds": 41.0
+  }
+}

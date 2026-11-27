@@ -1,0 +1,24 @@
+{
+ "run": "smolvla_batch_nas20_riskD_20261126_205637",
+ "steps": 185,
+ "mean_abs_diff": 0.11603907326155832,
+ "p95_abs_diff": 0.47003102191543544,
+ "max_abs_diff": 0.6537190856742858,
+ "steps_in_another_band": 42,
+ "per_episode": [
+  {
+   "episode": 0,
+   "steps": 92,
+   "mean_abs_diff": 0.1255269567415324,
+   "max_abs_diff": 0.6537190856742858,
+   "corr": 0.9124102215231287
+  },
+  {
+   "episode": 1,
+   "steps": 93,
+   "mean_abs_diff": 0.10665321003405705,
+   "max_abs_diff": 0.4809148595237732,
+   "corr": 0.8901407737376174
+  }
+ ]
+}

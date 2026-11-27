@@ -1,0 +1,288 @@
+date=2026-11-26T20:56:37-05:00 host=udc-ba06-35 MUJOCO_GL=egl TASK_ID=8 SEED=1000 N_EPISODES=2 N_ACTION_STEPS=20 SIGNAL_SAMPLES=0 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config.json
+slurm_job=23494678 repo_commit=1633c5c
+lerobot 0.7.1 torch 2.14.1+cu126
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA A40, 117 MiB, 46068 MiB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING 2026-11-26 20:56:58 s/_http.py:1023 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING 2026-11-26 20:56:59 figs/eval.py:73 No job name provided, using 'libero_smolvla' as job name.
+INFO 2026-11-26 20:56:59 bot_eval.py:813 {'env': {'camera_name': 'agentview_image,robot0_eye_in_hand_image',
+         'camera_name_mapping': None,
+         'control_mode': 'relative',
+         'disable_env_checker': True,
+         'episode_length': None,
+         'features': {},
+         'features_map': {},
+         'fps': 20,
+         'hard_reset': True,
+         'init_states': True,
+         'is_libero_plus': False,
+         'max_parallel_tasks': 1,
+         'obs_type': 'pixels_agent_pos',
+         'observation_height': 360,
+         'observation_width': 360,
+         'render_mode': 'rgb_array',
+         'server': None,
+         'task': 'libero_spatial',
+         'task_ids': [8]},
+ 'eval': {'batch_size': 1,
+          'max_episode_steps': None,
+          'n_episodes': 2,
+          'recording': True,
+          'recording_private': False,
+          'recording_repo_id': None,
+          'use_async_envs': True},
+ 'job_name': 'libero_smolvla',
+ 'output_dir': PosixPath('/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_20261126_205637'),
+ 'policy': {'adapt_to_pi_aloha': False,
+            'add_image_special_tokens': False,
+            'attention_mode': 'cross_attn',
+            'chunk_size': 50,
+            'compile_mode': 'max-autotune',
+            'compile_model': False,
+            'device': 'cuda',
+            'dtype': None,
+            'empty_cameras': 0,
+            'expert_width_multiplier': 0.75,
+            'freeze_vision_encoder': False,
+            'input_features': {'observation.images.camera1': {'shape': (3,
+                                                                        256,
+                                                                        256),
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.camera2': {'shape': (3,
+                                                                        256,
+                                                                        256),
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.state': {'shape': (8,),
+                                                     'type': <FeatureType.STATE: 'STATE'>}},
+            'license': None,
+            'load_vlm_weights': True,
+            'max_action_dim': 32,
+            'max_period': 4.0,
+            'max_state_dim': 32,
+            'min_period': 0.004,
+            'n_action_steps': 20,
+            'n_obs_steps': 1,
+            'normalization_mapping': {'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'STATE': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>},
+            'num_expert_layers': 0,
+            'num_steps': 10,
+            'num_vlm_layers': 16,
+            'optimizer_betas': (0.9, 0.95),
+            'optimizer_eps': 1e-08,
+            'optimizer_fused': None,
+            'optimizer_grad_clip_norm': 10.0,
+            'optimizer_lr': 0.0001,
+            'optimizer_weight_decay': 1e-10,
+            'output_features': {'action': {'shape': (7,),
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'pad_language_to': 'max_length',
+            'prefix_length': 0,
+            'pretrained_path': PosixPath('lerobot/smolvla_libero'),
+            'pretrained_revision': None,
+            'private': None,
+            'push_to_hub': True,
+            'repo_id': 'pepijn223/smolvla_libero',
+            'resize_imgs_with_padding': (512, 512),
+            'rtc_config': None,
+            'scheduler_decay_lr': 2.5e-06,
+            'scheduler_decay_steps': 25000,
+            'scheduler_warmup_steps': 1000,
+            'self_attn_every_n_layers': 2,
+            'tags': None,
+            'tokenizer_max_length': 48,
+            'train_expert_only': False,
+            'train_state_proj': True,
+            'use_amp': False,
+            'use_cache': True,
+            'use_delta_joint_actions_aloha': False,
+            'use_peft': False,
+            'vlm_model_name': 'HuggingFaceTB/SmolVLM2-500M-Video-Instruct'},
+ 'rename_map': {'observation.images.image': 'observation.images.camera1',
+                'observation.images.image2': 'observation.images.camera2'},
+ 'seed': 1000,
+ 'tf32': True,
+ 'trust_remote_code': False}
+INFO 2026-11-26 20:56:59 bot_eval.py:835 Output dir: /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_20261126_205637
+INFO 2026-11-26 20:56:59 bot_eval.py:837 Making environment (batch_size=1, async=True).
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING 2026-11-26 20:56:59 e/__init__.py:7 No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING 2026-11-26 20:56:59 e/__init__.py:8 It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING 2026-11-26 20:56:59 e/__init__.py:9 To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+INFO 2026-11-26 20:56:59 tesupport.py:24 No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+INFO 2026-11-26 20:56:59 s/libero.py:510 Creating LIBERO envs | suites=['libero_spatial'] | n_envs(per task)=1 | init_states=True
+INFO 2026-11-26 20:56:59 s/libero.py:517 Restricting to task_ids=[8]
+INFO 2026-11-26 20:56:59 bot_eval.py:862 Making policy.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:   0%|          | 1/489 [00:00<02:46,  2.93it/s]Loading weights:  10%|█         | 51/489 [00:00<00:03, 145.29it/s]Loading weights:  16%|█▌        | 78/489 [00:00<00:02, 174.28it/s]Loading weights:  21%|██▏       | 104/489 [00:00<00:02, 186.85it/s]Loading weights:  27%|██▋       | 131/489 [00:00<00:01, 208.28it/s]Loading weights:  32%|███▏      | 158/489 [00:00<00:01, 224.33it/s]Loading weights:  38%|███▊      | 185/489 [00:00<00:01, 236.93it/s]Loading weights:  43%|████▎     | 211/489 [00:01<00:01, 243.09it/s]Loading weights:  48%|████▊     | 237/489 [00:01<00:01, 231.97it/s]Loading weights:  54%|█████▍    | 266/489 [00:01<00:00, 237.52it/s]Loading weights:  60%|██████    | 294/489 [00:01<00:00, 242.18it/s]Loading weights:  73%|███████▎  | 358/489 [00:01<00:00, 347.30it/s]Loading weights:  84%|████████▍ | 413/489 [00:01<00:00, 382.63it/s]Loading weights:  99%|█████████▉| 485/489 [00:01<00:00, 475.06it/s]Loading weights: 100%|██████████| 489/489 [00:01<00:00, 276.10it/s]
+INFO 2026-11-26 20:57:08 gs/video.py:193 Using video codec: libsvtav1
+INFO 2026-11-26 20:57:08 gs/video.py:193 Using video codec: hevc
+Reducing the number of VLM layers to 16 ...
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at /home/sdr3dd/.cache/libero/assets
+Map:   0%|          | 0/92 [00:00<?, ? examples/s]Map: 100%|██████████| 92/92 [00:00<00:00, 3456.90 examples/s]
+/sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=284379) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+Svt[info]: Svt[info]: -------------------------------------------
+Svt[info]: -------------------------------------------
+SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: Svt[info]: -------------------------------------------
+LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Svt[warn]: Preset M12 is mapped to M10.
+Preset M12 is mapped to M10.
+Svt[info]: Svt[info]: Level of Parallelism: 6
+Level of Parallelism: 6
+Svt[info]: Svt[info]: Number of PPCS 161
+Number of PPCS 161
+Svt[info]: Svt[info]: [asm level on system : up to avx512icl]
+[asm level on system : up to avx512icl]
+Svt[info]: Svt[info]: [asm level selected : up to avx512icl]
+[asm level selected : up to avx512icl]
+Svt[info]: Svt[info]: -------------------------------------------
+-------------------------------------------
+Svt[info]: Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 360 / 360 / 20 / 1
+SVT [config]: width / height / fps numerator / fps denominator 		: 360 / 360 / 20 / 1
+Svt[info]: Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: Svt[info]: Svt[info]: -------------------------------------------
+-------------------------------------------
+[episode] {"episode": 0, "seed": 1000, "success": true, "n_steps": 92, "wall_s": 14.4, "model_queries": 7, "recording_dir": "episode_000", "model_queries_expected": 7, "risk_forced_queries": 4, "risk_steps": 92, "risk_ms_median": 4.11}
+INFO 2026-11-26 20:57:20 gs/video.py:193 Using video codec: libsvtav1
+INFO 2026-11-26 20:57:20 gs/video.py:193 Using video codec: hevc
+Map:   0%|          | 0/93 [00:00<?, ? examples/s]Map: 100%|██████████| 93/93 [00:00<00:00, 3529.73 examples/s]
+/sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=284379) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 360 / 360 / 20 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 360 / 360 / 20 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x55fa36946700] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x55fa36946700] Starting second pass: moving the moov atom to the beginning of the file
+[episode] {"episode": 1, "seed": 1001, "success": true, "n_steps": 93, "wall_s": 8.6, "model_queries": 7, "recording_dir": "episode_001", "model_queries_expected": 7, "risk_forced_queries": 4, "risk_steps": 93, "risk_ms_median": 4.1}
+INFO 2026-11-26 20:57:28 bot_eval.py:908 Overall Aggregated Metrics:
+INFO 2026-11-26 20:57:28 bot_eval.py:909 {'avg_sum_reward': 1.0, 'avg_max_reward': 1.0, 'pc_success': 100.0, 'n_episodes': 2, 'n_success': 2, 'pc_success_ci95': [34.23802275066532, 100.0], 'eval_s': 23.468214988708496, 'eval_ep_s': 11.734107732772827, 'video_paths': [], 'predicted_video_paths': []}
+INFO 2026-11-26 20:57:28 bot_eval.py:911 Success rate 100.0% (2/2 episodes, 95% Wilson interval 34.2% to 100.0%)
+INFO 2026-11-26 20:57:28 bot_eval.py:922 
+Aggregated Metrics for per_task:
+INFO 2026-11-26 20:57:28 bot_eval.py:923 [{'task_group': 'libero_spatial', 'task_id': 8, 'metrics': {'sum_rewards': [1.0, 1.0], 'max_rewards': [1.0, 1.0], 'successes': [True, True], 'video_paths': [], 'predicted_video_paths': []}, 'n_episodes': 2, 'n_success': 2, 'pc_success': 100.0, 'pc_success_ci95': [34.23802275066532, 100.0]}]
+INFO 2026-11-26 20:57:28 bot_eval.py:922 
+Aggregated Metrics for per_group:
+INFO 2026-11-26 20:57:28 bot_eval.py:923 {'libero_spatial': {'avg_sum_reward': 1.0, 'avg_max_reward': 1.0, 'pc_success': 100.0, 'n_episodes': 2, 'n_success': 2, 'pc_success_ci95': [34.23802275066532, 100.0], 'video_paths': [], 'predicted_video_paths': []}}
+INFO 2026-11-26 20:57:28 bot_eval.py:922 
+Aggregated Metrics for overall:
+INFO 2026-11-26 20:57:28 bot_eval.py:923 {'avg_sum_reward': 1.0, 'avg_max_reward': 1.0, 'pc_success': 100.0, 'n_episodes': 2, 'n_success': 2, 'pc_success_ci95': [34.23802275066532, 100.0], 'eval_s': 23.468214988708496, 'eval_ep_s': 11.734107732772827, 'video_paths': [], 'predicted_video_paths': []}
+INFO 2026-11-26 20:57:28 bot_eval.py:941 End of eval
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+{
+  "run_dir": "/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_20261126_205637",
+  "task": "libero_spatial task 8",
+  "n_episodes": 2,
+  "n_success": 2,
+  "n_failure": 0,
+  "failure_rate_pc": 0.0,
+  "failure_rate_ci95_wilson_pc": [
+    0.0,
+    65.8
+  ],
+  "n_timeout": 0,
+  "failed_episodes": [],
+  "success_steps": {
+    "mean": 92.5,
+    "median": 92.5,
+    "min": 92,
+    "max": 93
+  },
+  "wall_s_total": 23.0,
+  "max_steps": 280,
+  "policy_n_action_steps": 20,
+  "mean_vla_calls": 7,
+  "mean_vla_calls_expected": 7,
+  "n_init_states": 50,
+  "eval_info_overall": {
+    "n_episodes": 2,
+    "n_success": 2,
+    "pc_success": 100.0,
+    "pc_success_ci95": [
+      34.23802275066532,
+      100.0
+    ],
+    "eval_s": 23.468214988708496
+  },
+  "compare_with_single_run": null,
+  "all_checks_ok": true
+}
+[ok]   eval_info.json exists -- /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_20261126_205637/eval_info.json
+[ok]   episodes.jsonl exists -- /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_20261126_205637/recordings/libero_spatial_8/episodes.jsonl
+[ok]   n_action_steps read from lerobot_eval.log -- 20
+[ok]   every episode recorded -- 2 recorded, eval_info says 2
+[ok]   all per-episode cross-checks passed -- see failed rows above if any
+[ok]   episodes numbered 0..n-1 without gaps
+[ok]   number of LIBERO initial states known -- 50 (lerobot.sim.integrations.libero)
+[ok]   seeds are SEED+episode -- first seed 1000
+[ok]   first frames differ between episodes -- 2 distinct first frames out of 2
+[ok]   failure interval = 100 - lerobot's success interval -- failure [0.00, 65.76] vs success [34.24, 100.00]
+[done] /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_20261126_205637

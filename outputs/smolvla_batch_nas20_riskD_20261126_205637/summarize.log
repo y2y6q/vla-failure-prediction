@@ -1,0 +1,55 @@
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+{
+  "run_dir": "/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_20261126_205637",
+  "task": "libero_spatial task 8",
+  "n_episodes": 2,
+  "n_success": 2,
+  "n_failure": 0,
+  "failure_rate_pc": 0.0,
+  "failure_rate_ci95_wilson_pc": [
+    0.0,
+    65.8
+  ],
+  "n_timeout": 0,
+  "failed_episodes": [],
+  "success_steps": {
+    "mean": 92.5,
+    "median": 92.5,
+    "min": 92,
+    "max": 93
+  },
+  "wall_s_total": 23.0,
+  "max_steps": 280,
+  "policy_n_action_steps": 20,
+  "mean_vla_calls": 7,
+  "mean_vla_calls_expected": 7,
+  "n_init_states": 50,
+  "eval_info_overall": {
+    "n_episodes": 2,
+    "n_success": 2,
+    "pc_success": 100.0,
+    "pc_success_ci95": [
+      34.23802275066532,
+      100.0
+    ],
+    "eval_s": 23.468214988708496
+  },
+  "compare_with_single_run": null,
+  "all_checks_ok": true
+}
+[ok]   eval_info.json exists -- /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_20261126_205637/eval_info.json
+[ok]   episodes.jsonl exists -- /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_20261126_205637/recordings/libero_spatial_8/episodes.jsonl
+[ok]   n_action_steps read from lerobot_eval.log -- 20
+[ok]   every episode recorded -- 2 recorded, eval_info says 2
+[ok]   all per-episode cross-checks passed -- see failed rows above if any
+[ok]   episodes numbered 0..n-1 without gaps
+[ok]   number of LIBERO initial states known -- 50 (lerobot.sim.integrations.libero)
+[ok]   seeds are SEED+episode -- first seed 1000
+[ok]   first frames differ between episodes -- 2 distinct first frames out of 2
+[ok]   failure interval = 100 - lerobot's success interval -- failure [0.00, 65.76] vs success [34.24, 100.00]

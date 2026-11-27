@@ -1,0 +1,5 @@
+date=2026-11-26T20:13:19-05:00 host=udc-ba06-35 MUJOCO_GL=egl TASK_ID=8 SEED=1000 N_EPISODES=50 N_ACTION_STEPS=5 SIGNAL_SAMPLES=8
+slurm_job=23494678 repo_commit=aba3cf9
+lerobot 0.7.1 torch 2.14.1+cu126
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA A40, 117 MiB, 46068 MiB

@@ -1,0 +1,5 @@
+date=2026-11-26T05:21:20-05:00 host=udc-an28-18 MUJOCO_GL=egl TASK_ID=8 SEED=1000 N_EPISODES=50 N_ACTION_STEPS=20 SIGNAL_SAMPLES=8
+slurm_job=23489137 repo_commit=aba3cf9
+lerobot 0.7.1 torch 2.14.1+cu126
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 3090, 2030 MiB, 24576 MiB

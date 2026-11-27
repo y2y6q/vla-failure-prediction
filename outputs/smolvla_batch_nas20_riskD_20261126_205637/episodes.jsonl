@@ -1,0 +1,2 @@
+{"episode": 0, "seed": 1000, "success": true, "n_steps": 92, "wall_s": 14.4, "model_queries": 7, "recording_dir": "episode_000", "model_queries_expected": 7, "risk_forced_queries": 4, "risk_steps": 92, "risk_ms_median": 4.11}
+{"episode": 1, "seed": 1001, "success": true, "n_steps": 93, "wall_s": 8.6, "model_queries": 7, "recording_dir": "episode_001", "model_queries_expected": 7, "risk_forced_queries": 4, "risk_steps": 93, "risk_ms_median": 4.1}

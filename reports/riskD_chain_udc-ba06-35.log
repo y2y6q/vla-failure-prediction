@@ -1,0 +1,42 @@
++ cd /home/sdr3dd/vla_failure_prediction
++ J=23494678
++ grep -qE '^\[done\]|Traceback|srun: error' outputs/riskShadow50_udc-ba06-35.log
++ sleep 30
++ grep -qE '^\[done\]|Traceback|srun: error' outputs/riskShadow50_udc-ba06-35.log
++ sleep 30
++ grep -qE '^\[done\]|Traceback|srun: error' outputs/riskShadow50_udc-ba06-35.log
++ sleep 30
++ grep -qE '^\[done\]|Traceback|srun: error' outputs/riskShadow50_udc-ba06-35.log
++ sleep 30
++ grep -qE '^\[done\]|Traceback|srun: error' outputs/riskShadow50_udc-ba06-35.log
++ sleep 30
++ grep -qE '^\[done\]|Traceback|srun: error' outputs/riskShadow50_udc-ba06-35.log
++ sleep 30
++ grep -qE '^\[done\]|Traceback|srun: error' outputs/riskShadow50_udc-ba06-35.log
++ sleep 30
++ grep -qE '^\[done\]|Traceback|srun: error' outputs/riskShadow50_udc-ba06-35.log
++ sleep 30
++ grep -qE '^\[done\]|Traceback|srun: error' outputs/riskShadow50_udc-ba06-35.log
++ grep -qE 'Traceback|srun: error' outputs/riskShadow50_udc-ba06-35.log
+++ grep '^\[done\]' outputs/riskShadow50_udc-ba06-35.log
+++ awk '{print $2}'
++ SH=/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_20261126_210746
++ '[' -d /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_20261126_210746 ']'
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/08_smolvla_failure_types.py --run-dir /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_20261126_210746
++ python scripts/15_risk_adaptive.py calibrate --online-run /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_20261126_210746 --out outputs/exp2_risk_adaptive/risk_config_online.json
++ N_ACTION_STEPS=20
++ RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json
++ srun --jobid=23494678 --overlap -n 1 -c 4 bash scripts/07_run_smolvla_batch.sh
+++ grep '^\[done\]' outputs/riskD50_udc-ba06-35.log
+++ awk '{print $2}'
++ D=/home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_20261126_211743
++ '[' -d /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_20261126_211743 ']'
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/08_smolvla_failure_types.py --run-dir /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_20261126_211743
++ srun --jobid=23494678 --overlap -n 1 -c 4 python scripts/11_extract_features.py --runs /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_20261126_210746 /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_20261126_211743 --out /scratch/sdr3dd/vla_features_riskD --workers 2
++ for R in $SH $D
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_20261126_210746 --features /scratch/sdr3dd/vla_features_riskD
++ for R in $SH $D
++ srun --jobid=23494678 --overlap -n 1 -c 2 python scripts/15_risk_adaptive.py check --config outputs/exp2_risk_adaptive/risk_config_online.json --run /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_20261126_211743 --features /scratch/sdr3dd/vla_features_riskD
++ python scripts/09_compare_batches.py --ref /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskShadow_20261126_210746 --runs /home/sdr3dd/vla_failure_prediction/outputs/smolvla_batch_nas20_riskD_20261126_211743 outputs/smolvla_batch_nas20_20261126_043138 outputs/smolvla_batch_nas10_20261126_035939 outputs/smolvla_batch_nas5_20261126_041436 outputs/smolvla_batch_20261126_034050 --out outputs/exp2_risk_adaptive/compare_vs_shadow
++ echo ALLDONE
+ALLDONE

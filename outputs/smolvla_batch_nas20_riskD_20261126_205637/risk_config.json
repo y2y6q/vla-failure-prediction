@@ -1,0 +1,47 @@
+{
+ "predictor": "mean of the 5 v2 MLP seeds (12_train_predictors.py --select early), inputs main,wrist,state",
+ "checkpoints": [
+  "/scratch/sdr3dd/vla_predictors_v2/mlp_seed0.pt",
+  "/scratch/sdr3dd/vla_predictors_v2/mlp_seed1.pt",
+  "/scratch/sdr3dd/vla_predictors_v2/mlp_seed2.pt",
+  "/scratch/sdr3dd/vla_predictors_v2/mlp_seed3.pt",
+  "/scratch/sdr3dd/vla_predictors_v2/mlp_seed4.pt"
+ ],
+ "inputs": [
+  "main",
+  "wrist",
+  "state"
+ ],
+ "tau_low": 0.18827,
+ "tau_high": 0.9326920000000001,
+ "intervals": {
+  "high": 5,
+  "low": 10,
+  "base": 20
+ },
+ "n_action_steps": 20,
+ "calibration": {
+  "source": "outputs/exp1_predictors_v2/step_scores.csv.gz",
+  "runs": [
+   "smolvla_batch_20261126_034050",
+   "smolvla_batch_nas10_20261126_035939",
+   "smolvla_batch_nas20_20261126_043138",
+   "smolvla_batch_nas5_20261126_041436"
+  ],
+  "rule": "per-step quantiles 0.5 / 0.9 of the ensemble risk over successful episodes",
+  "n_success_episodes": 147,
+  "n_success_steps": 14378,
+  "share_of_failure_steps_above": {
+   "tau_low": 0.9127358490566038,
+   "tau_high": 0.6973719676549865
+  },
+  "share_of_success_steps_above": {
+   "tau_low": 0.5,
+   "tau_high": 0.10001391014049242
+  },
+  "queries_per_episode_if_applied_to_reference_curves": {
+   "success": 9.013605442176871,
+   "failure": 47.283018867924525
+  }
+ }
+}

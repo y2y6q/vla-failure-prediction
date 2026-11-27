@@ -1,0 +1,61 @@
+method,threshold,seeds,category,n,alarm_share,t_warn_median,t_fail_median,lead_median,warned_before_fail_share
+time,evta0,1,Dropped Object,1,1.0,134.0,258.0,124.0,1.0
+time,evta0,1,Missed Grasp,28,1.0,134.0,64.0,-70.0,0.036
+time,evta0,1,Other/Unclear,1,1.0,134.0,280.0,146.0,1.0
+time,evta0,1,Wrong Placement,26,1.0,134.0,100.5,-33.5,0.038
+time,evta0,1,(all failures),56,1.0,134.0,95.0,-39.0,0.071
+time,evta0,1,(successes),144,0.069,134.0,,,
+mlp,evta0,5,Dropped Object,1,1.0,38.0,258.0,220.0,1.0
+mlp,evta0,5,Missed Grasp,28,1.0,17.8,64.0,47.6,0.95
+mlp,evta0,5,Other/Unclear,1,1.0,24.4,280.0,255.6,1.0
+mlp,evta0,5,Wrong Placement,26,0.962,67.9,100.5,33.4,0.609
+mlp,evta0,5,(all failures),56,0.982,31.8,95.0,45.1,0.8
+mlp,evta0,5,(successes),144,0.543,30.6,,,
+gru,evta0,5,Dropped Object,1,1.0,32.6,258.0,225.4,1.0
+gru,evta0,5,Missed Grasp,28,0.993,15.4,64.0,48.5,0.964
+gru,evta0,5,Other/Unclear,1,1.0,21.2,280.0,258.8,1.0
+gru,evta0,5,Wrong Placement,26,0.985,51.6,100.5,48.8,0.686
+gru,evta0,5,(all failures),56,0.989,21.0,95.0,52.7,0.837
+gru,evta0,5,(successes),144,0.694,23.8,,,
+time,cv,1,Dropped Object,1,1.0,100.0,258.0,158.0,1.0
+time,cv,1,Missed Grasp,28,1.0,100.0,64.0,-37.0,0.036
+time,cv,1,Other/Unclear,1,1.0,103.0,280.0,177.0,1.0
+time,cv,1,Wrong Placement,26,1.0,100.0,100.5,-1.5,0.346
+time,cv,1,(all failures),56,1.0,100.0,95.0,-31.0,0.214
+time,cv,1,(successes),144,0.111,98.0,,,
+mlp,cv,5,Dropped Object,1,1.0,44.0,258.0,214.0,1.0
+mlp,cv,5,Missed Grasp,28,1.0,36.6,64.0,29.8,0.736
+mlp,cv,5,Other/Unclear,1,1.0,34.4,280.0,245.6,1.0
+mlp,cv,5,Wrong Placement,26,0.708,152.7,100.5,-53.4,0.107
+mlp,cv,5,(all failures),56,0.864,74.4,95.0,0.8,0.509
+mlp,cv,5,(successes),144,0.128,42.5,,,
+gru,cv,5,Dropped Object,1,1.0,52.0,258.0,206.0,1.0
+gru,cv,5,Missed Grasp,28,0.979,42.3,64.0,23.9,0.773
+gru,cv,5,Other/Unclear,1,1.0,36.6,280.0,243.4,1.0
+gru,cv,5,Wrong Placement,26,0.562,175.0,100.5,-75.1,0.208
+gru,cv,5,(all failures),56,0.786,53.8,95.0,18.1,0.602
+gru,cv,5,(successes),144,0.143,42.9,,,
+signal:spread_all,cv,1,Dropped Object,1,1.0,50.0,258.0,208.0,1.0
+signal:spread_all,cv,1,Missed Grasp,28,0.929,70.0,64.0,-0.5,0.5
+signal:spread_all,cv,1,Other/Unclear,1,1.0,70.0,280.0,210.0,1.0
+signal:spread_all,cv,1,Wrong Placement,26,0.538,160.0,100.5,-63.0,0.429
+signal:spread_all,cv,1,(all failures),56,0.75,70.0,95.0,-0.5,0.5
+signal:spread_all,cv,1,(successes),144,0.118,90.0,,,
+signal:spread_pos,cv,1,Dropped Object,1,1.0,50.0,258.0,208.0,1.0
+signal:spread_pos,cv,1,Missed Grasp,28,0.929,60.0,64.0,2.0,0.615
+signal:spread_pos,cv,1,Other/Unclear,1,1.0,70.0,280.0,210.0,1.0
+signal:spread_pos,cv,1,Wrong Placement,26,0.577,200.0,100.5,-95.0,0.333
+signal:spread_pos,cv,1,(all failures),56,0.768,70.0,95.0,1.0,0.535
+signal:spread_pos,cv,1,(successes),144,0.132,50.0,,,
+signal:spread_rot,cv,1,Dropped Object,1,1.0,50.0,258.0,208.0,1.0
+signal:spread_rot,cv,1,Missed Grasp,28,0.857,65.0,64.0,-2.5,0.458
+signal:spread_rot,cv,1,Other/Unclear,1,1.0,70.0,280.0,210.0,1.0
+signal:spread_rot,cv,1,Wrong Placement,26,0.231,25.0,100.5,99.0,0.833
+signal:spread_rot,cv,1,(all failures),56,0.571,60.0,95.0,1.0,0.562
+signal:spread_rot,cv,1,(successes),144,0.125,0.0,,,
+signal:spread_grip,cv,1,Dropped Object,1,1.0,50.0,258.0,208.0,1.0
+signal:spread_grip,cv,1,Missed Grasp,28,0.964,100.0,64.0,-32.0,0.296
+signal:spread_grip,cv,1,Other/Unclear,1,1.0,80.0,280.0,200.0,1.0
+signal:spread_grip,cv,1,Wrong Placement,26,0.846,110.0,100.5,-11.0,0.364
+signal:spread_grip,cv,1,(all failures),56,0.911,100.0,95.0,-19.0,0.353
+signal:spread_grip,cv,1,(successes),144,0.125,80.0,,,
