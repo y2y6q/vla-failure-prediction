@@ -1,0 +1,4 @@
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 3090, 20 MiB, 24576 MiB
+start 2026-11-29T09:45:56-05:00 job=23618178 host=udc-an28-18 nproc=1 commit=35ae2b1 sha23=8e126c523581f5e0 sha12=46112dc70277f001
+ALLDONE rc=0 2026-11-29T10:08:10-05:00

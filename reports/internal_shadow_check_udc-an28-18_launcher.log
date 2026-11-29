@@ -1,0 +1,9 @@
+start 2026-11-29T09:59:11-05:00 job=23618178 host=udc-an28-18 sha22=cb5e997b5f459b63 sha24=bbc220458e935ab7
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+22 rc=0 2026-11-29T10:02:26-05:00
+ALLDONE rc=0 2026-11-29T10:02:28-05:00

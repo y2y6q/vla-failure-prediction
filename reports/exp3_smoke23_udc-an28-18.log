@@ -1,0 +1,59 @@
+[data] 2 runs, 100 undisturbed episodes (41 failures), 0 disturbed (0 failures); internal 720-d (mean), cnn 1032-d; 7s
+[fold 0] train 60 (26 fail), val 20 (fold 1), test 20
+[fold 0] int_mlp seed 0: epoch 7, val early AUROC 0.608, 58s
+[fold 0] int_safe seed 0: epoch 7, val early AUROC 0.510, 0s
+[fold 0] int_gru seed 0: epoch 6, val early AUROC 0.655, 1s
+[fold 0] int_tf seed 0: epoch 7, val early AUROC 0.623, 1s
+[fold 0] cnn_mlp seed 0: epoch 6, val early AUROC 0.733, 0s
+[fold 0] cnn_safe seed 0: epoch 0, val early AUROC 0.595, 0s
+[fold 0] cnn_gru seed 0: epoch 5, val early AUROC 0.617, 0s
+[fold 0] cnn_tf seed 0: epoch 6, val early AUROC 0.755, 0s
+[fold 1] train 60 (24 fail), val 20 (fold 2), test 20
+[fold 1] int_mlp seed 0: epoch 7, val early AUROC 0.604, 0s
+[fold 1] int_safe seed 0: epoch 6, val early AUROC 0.604, 0s
+[fold 1] int_gru seed 0: epoch 2, val early AUROC 0.709, 0s
+[fold 1] int_tf seed 0: epoch 2, val early AUROC 0.615, 0s
+[fold 1] cnn_mlp seed 0: epoch 0, val early AUROC 0.610, 0s
+[fold 1] cnn_safe seed 0: epoch 7, val early AUROC 0.505, 0s
+[fold 1] cnn_gru seed 0: epoch 0, val early AUROC 0.577, 0s
+[fold 1] cnn_tf seed 0: epoch 0, val early AUROC 0.585, 1s
+[fold 2] train 60 (28 fail), val 20 (fold 3), test 20
+[fold 2] int_mlp seed 0: epoch 4, val early AUROC 0.577, 0s
+[fold 2] int_safe seed 0: epoch 7, val early AUROC 0.539, 0s
+[fold 2] int_gru seed 0: epoch 7, val early AUROC 0.551, 0s
+[fold 2] int_tf seed 0: epoch 3, val early AUROC 0.536, 0s
+[fold 2] cnn_mlp seed 0: epoch 3, val early AUROC 0.696, 0s
+[fold 2] cnn_safe seed 0: epoch 0, val early AUROC 0.640, 0s
+[fold 2] cnn_gru seed 0: epoch 3, val early AUROC 0.693, 0s
+[fold 2] cnn_tf seed 0: epoch 7, val early AUROC 0.631, 0s
+[fold 3] train 60 (22 fail), val 20 (fold 4), test 20
+[fold 3] int_mlp seed 0: epoch 7, val early AUROC 0.654, 0s
+[fold 3] int_safe seed 0: epoch 3, val early AUROC 0.610, 0s
+[fold 3] int_gru seed 0: epoch 6, val early AUROC 0.695, 0s
+[fold 3] int_tf seed 0: epoch 7, val early AUROC 0.692, 1s
+[fold 3] cnn_mlp seed 0: epoch 4, val early AUROC 0.676, 0s
+[fold 3] cnn_safe seed 0: epoch 6, val early AUROC 0.695, 0s
+[fold 3] cnn_gru seed 0: epoch 4, val early AUROC 0.681, 0s
+[fold 3] cnn_tf seed 0: epoch 3, val early AUROC 0.632, 1s
+[fold 4] train 60 (23 fail), val 20 (fold 0), test 20
+[fold 4] int_mlp seed 0: epoch 4, val early AUROC 0.910, 0s
+[fold 4] int_safe seed 0: epoch 7, val early AUROC 0.890, 0s
+[fold 4] int_gru seed 0: epoch 0, val early AUROC 0.943, 0s
+[fold 4] int_tf seed 0: epoch 5, val early AUROC 0.870, 0s
+[fold 4] cnn_mlp seed 0: epoch 6, val early AUROC 0.797, 0s
+[fold 4] cnn_safe seed 0: epoch 7, val early AUROC 0.790, 0s
+[fold 4] cnn_gru seed 0: epoch 2, val early AUROC 0.760, 0s
+[fold 4] cnn_tf seed 0: epoch 1, val early AUROC 0.767, 0s
+[time] all: AUROC 1.000 early 0.500 rec/fpr 1.00/0.10
+[fm] all: AUROC 0.961 early 0.570 rec/fpr 0.90/0.20
+[fm_k5] all: AUROC 0.889 early 0.554 rec/fpr 0.61/0.10
+[maha] all: AUROC 0.967 early 0.650 rec/fpr 0.85/0.12
+[int_mlp] all: AUROC 0.975 early 0.660 rec/fpr 0.90/0.08
+[int_safe] all: AUROC 1.000 early 0.593 rec/fpr 1.00/0.07
+[int_gru] all: AUROC 0.934 early 0.614 rec/fpr 0.93/0.10
+[int_tf] all: AUROC 0.968 early 0.591 rec/fpr 0.95/0.08
+[cnn_mlp] all: AUROC 0.963 early 0.677 rec/fpr 0.98/0.14
+[cnn_safe] all: AUROC 0.997 early 0.479 rec/fpr 1.00/0.12
+[cnn_gru] all: AUROC 0.963 early 0.601 rec/fpr 0.98/0.12
+[cnn_tf] all: AUROC 0.976 early 0.623 rec/fpr 0.98/0.10
+[done] 97s -> /scratch/sdr3dd/exp3_smoke

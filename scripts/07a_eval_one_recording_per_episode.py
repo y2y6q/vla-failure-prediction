@@ -58,6 +58,19 @@ drifted in the next 10 steps. VLA_DISTURB_CM=0 moves nothing and only logs when 
 VLA_DISTURB_TRACE=1 also writes every step's gripper / bowl position to <task dir>/disturb_trace.jsonl. The LIBERO
 env must run in this process: pass --eval.use_async_envs=false (07 does when DISTURB_CM is set).
 
+Optional internal-signal shadow (new direction 11-29, online part): with VLA_INTERNAL_SHADOW=1, at every step, right
+before SmolVLA's select_action, SmolVLA is run once more on the very batch select_action receives (after lerobot_eval's
+env and policy preprocessors, i.e. from the raw frames, no video compression) with 22_vla_internal_signals.Signals:
+the action expert's hidden states at every Euler step (feat_meanH, feat_ends) and the Diff-DAgger-style flow-matching
+loss of the chunk it generates (VLA_INTERNAL_NLOSS draws, default 8), exactly as 22 computes them offline. Its noise
+comes from its own torch.Generator seeded with crc32("<run folder>/<episode>/<step>"), which is 22's seed for that
+step when 22 runs with --batch 1; so 22 --batch 1 on this run's recordings gives the same numbers except for the
+frames (decoded mp4 instead of raw). The global CPU / CUDA random states are saved before and restored after, and
+the executed action is not touched: SmolVLA runs as without the shadow. At SmolVLA's own queries the hidden states of
+the chunk that is really executed are also kept (q_feat_meanH, q_feat_ends; free, read by the same hook). One
+<task dir>/internal_shadow/episode_XXX.npz per episode (22's keys plus exec_action, queried, q_*, shadow_ms). The
+shadow costs about one extra SmolVLA query per step (logged in shadow_ms).
+
     python scripts/07a_eval_one_recording_per_episode.py <the same arguments as lerobot-eval>
 """
 from __future__ import annotations
@@ -92,6 +105,49 @@ _disturb = {"cm": None if os.environ.get("VLA_DISTURB_CM", "") == "" else float(
             "t": 0, "k": 0, "row": None, "after": None, "trace_rows": []}
 if _disturb["cm"] is None and _disturb["trace"]:
     raise SystemExit("VLA_DISTURB_TRACE needs VLA_DISTURB_CM (0 = only log when the move would happen)")
+
+# New direction (11-29), online part: SmolVLA's own internal signals, logged only (see the docstring).
+_internal = {"on": os.environ.get("VLA_INTERNAL_SHADOW", "0") == "1",
+             "n_loss": int(os.environ.get("VLA_INTERNAL_NLOSS", "8") or 8),
+             "sig": None, "post": None, "tag": None, "rows": [], "exec": [], "queried": [], "q": [], "ms": []}
+
+
+def _internal_init(policy, postprocessor, task_dir) -> None:
+    """22's Signals on the running policy (its pre-hook on action_out_proj only reads, and only while switched on)."""
+    import importlib.util
+
+    if task_dir is None:
+        raise SystemExit("VLA_INTERNAL_SHADOW needs --eval.recording=true (the npz files go next to the recordings)")
+    # the noise seed tag is the run folder, as in 22 (<output_dir>/recordings/<suite>_<task_id>)
+    _internal["tag"] = Path(task_dir).parents[1].name
+    if _internal["sig"] is not None:
+        return
+    repo = Path(__file__).resolve().parent.parent
+    spec = importlib.util.spec_from_file_location("s22", repo / "scripts" / "22_vla_internal_signals.py")
+    s22 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(s22)
+    _internal["sig"] = s22.Signals(policy, None, postprocessor, None, _internal["n_loss"])
+    _internal["post"] = postprocessor
+
+
+def _internal_now(batch) -> None:
+    """One shadow pass of SmolVLA on the batch select_action is about to receive."""
+    import zlib
+
+    t0 = time.perf_counter()
+    seed = zlib.crc32(f"{_internal['tag']}/{_episode_counter['next']}/{_steps['n']}".encode())
+    cpu_state = torch.get_rng_state()
+    cuda_states = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
+    try:
+        o = _internal["sig"].run(batch, seed)
+    finally:
+        torch.set_rng_state(cpu_state)
+        if cuda_states is not None:
+            torch.cuda.set_rng_state_all(cuda_states)
+    if any(v.shape[0] != 1 for v in o.values()):
+        raise SystemExit("VLA_INTERNAL_SHADOW needs --eval.batch_size=1")
+    _internal["rows"].append({k: v[0] for k, v in o.items()})
+    _internal["ms"].append(1000 * (time.perf_counter() - t0))
 
 
 def _risk_init(policy, env_features) -> None:
@@ -180,7 +236,21 @@ def _count_model_queries(policy) -> bool:
     def counted(*a, **k):
         _chunk_calls["n"] += 1
         _risk["since"] = 0
-        out = inner(*a, **k)
+        sig = _internal["sig"]
+        if sig is not None:          # the hidden states of the chunk that is really executed (same hook, read only)
+            sig.buf, sig.on = [], True
+        try:
+            out = inner(*a, **k)
+        finally:
+            if sig is not None:
+                sig.on = False
+        if sig is not None:
+            E = torch.stack(sig.buf, dim=1)                     # (1, num_steps, chunk, width)
+            if E.shape[0] != 1 or E.shape[1] != int(policy.config.num_steps):
+                raise SystemExit(f"query hook saw {tuple(E.shape)}; needs batch 1 and num_steps calls")
+            _internal["q"].append((_steps["n"], E.mean(dim=2)[0].half().cpu().numpy(),
+                                   E[:, [0, E.shape[1] - 1]][:, :, [0, E.shape[2] - 1]][0].half().cpu().numpy()))
+            sig.buf = []
         if _signal["K"] >= 2:
             if out.shape[0] != 1:
                 raise SystemExit("signals need --eval.batch_size=1")
@@ -221,7 +291,13 @@ def _count_model_queries(policy) -> bool:
             _risk["rows"].append({"step": _steps["n"], "risk": round(p, 5), "since_query": s, "interval": need,
                                   "queued": n_queued, "cleared": cleared, "query": cleared or n_queued == 0,
                                   "risk_ms": round(1000 * (time.perf_counter() - t0), 2)})
+        if _internal["sig"] is not None:
+            _internal_now(a[0] if a else k["batch"])
+            n_q = len(_internal["q"])
         out = inner_select(*a, **k)
+        if _internal["sig"] is not None:
+            _internal["queried"].append(len(_internal["q"]) > n_q)
+            _internal["exec"].append(_internal["post"](out.detach().clone()).float().cpu().numpy().reshape(-1))
         _steps["n"] += 1
         _risk["since"] += 1
         return out
@@ -339,6 +415,11 @@ def _rollout_one_recording_per_episode(*args, **kwargs):
     _steps["n"] = 0
     _signal["rows"] = []
     _risk["rows"], _risk["since"], _risk["obs"], _risk["frames"] = [], 0, None, []
+    _internal.update(rows=[], exec=[], queried=[], q=[], ms=[])
+    if _internal["on"]:
+        if not counting:
+            raise SystemExit("VLA_INTERNAL_SHADOW needs a policy with _get_action_chunk (SmolVLA)")
+        _internal_init(kwargs["policy"], kwargs["postprocessor"], kwargs.get("recording_dir"))
     if _risk["cfg_path"]:
         if not counting:
             raise SystemExit("VLA_RISK_CONFIG needs a policy with _get_action_chunk (SmolVLA)")
@@ -403,6 +484,18 @@ def _rollout_one_recording_per_episode(*args, **kwargs):
                              f"the rollout {n_steps}")
         row["disturb_cm"], row["disturb_radius_m"] = _disturb["cm"], _disturb["radius"]
         row.update(_disturb["row"] or {"disturb_step": None})
+    if _internal["sig"] is not None:
+        ir, ms = _internal["rows"], sorted(_internal["ms"])
+        if not (len(ir) == len(_internal["exec"]) == len(_internal["queried"]) == n_steps):
+            raise SystemExit(f"episode {episode}: internal shadow saw {len(ir)} steps, {len(_internal['exec'])} "
+                             f"actions, the rollout {n_steps}")
+        if sum(_internal["queried"]) != len(_internal["q"]) or (counting and len(_internal["q"]) != _chunk_calls["n"]):
+            raise SystemExit(f"episode {episode}: {len(_internal['q'])} query hidden states, "
+                             f"{sum(_internal['queried'])} query steps, {_chunk_calls['n']} model queries")
+        row["internal_shadow"] = True
+        row["internal_steps"] = len(ir)
+        row["internal_ms_median"] = round(ms[len(ms) // 2], 1)
+        row["internal_fm_mean"] = round(float(sum(float(r["fm_draw"].mean()) for r in ir) / len(ir)), 5)
     print("[episode] " + json.dumps(row), flush=True)
     if task_dir is not None:
         with open(Path(task_dir) / "episodes.jsonl", "a", encoding="utf-8") as f:
@@ -429,6 +522,20 @@ def _rollout_one_recording_per_episode(*args, **kwargs):
                 np.savez_compressed(out_dir / f"episode_{episode:03d}.npz", front=np.stack([x[0] for x in fr]),
                          wrist=np.stack([x[1] for x in fr]), state=np.stack([x[2] for x in fr]),
                          step=np.array([r["step"] for r in _risk["rows"]]))
+        if _internal["sig"] is not None:
+            import numpy as np
+            ir, q = _internal["rows"], _internal["q"]
+            out_dir = Path(task_dir) / "internal_shadow"
+            out_dir.mkdir(exist_ok=True)
+            # 22's keys (scene = LIBERO initial state = episode, see above), plus the online-only ones
+            np.savez(out_dir / f"episode_{episode:03d}.npz", steps=np.arange(n_steps), success=success, scene=episode,
+                     seed=-1 if not seeds else int(seeds[0]), n_frames=n_steps, noise_tag=_internal["tag"],
+                     **{k: np.stack([r[k] for r in ir]) for k in ir[0]},
+                     exec_action=np.stack(_internal["exec"]).astype(np.float32),
+                     queried=np.array(_internal["queried"], dtype=bool),
+                     q_steps=np.array([x[0] for x in q], dtype=np.int64),
+                     q_feat_meanH=np.stack([x[1] for x in q]), q_feat_ends=np.stack([x[2] for x in q]),
+                     shadow_ms=np.array(_internal["ms"], dtype=np.float32))
 
     _episode_counter["next"] = episode + 1
     return data

@@ -15,6 +15,7 @@
 #   N_ACTION_STEPS=20 RISK_CONFIG=... RISK_SHADOW=1 bash scripts/07_run_smolvla_batch.sh
 #                                                             # log the same risk, never replan because of it
 #   DISTURB_CM=3 N_ACTION_STEPS=10 bash scripts/07_run_smolvla_batch.sh   # Exp 2 condition 2: move the bowl 3 cm
+#   INTERNAL_SHADOW=1 bash scripts/07_run_smolvla_batch.sh    # also log SmolVLA's internal signals (new direction)
 #
 # N_ACTION_STEPS: how many actions of each predicted chunk are executed before SmolVLA looks again
 # (--policy.n_action_steps, as in LeRobot's own LIBERO docs for pi05). Unset = the checkpoint's own value,
@@ -74,6 +75,15 @@ if [ -n "${DISTURB_CM:-}" ]; then
 elif [ -n "${DISTURB_RADIUS:-}" ] || [ "${DISTURB_TRACE:-0}" = "1" ]; then
   echo "DISTURB_RADIUS / DISTURB_TRACE need DISTURB_CM"; exit 1
 fi
+# INTERNAL_SHADOW=1: new direction (11-29), also log SmolVLA's own internal signals at every step (hidden states of
+# the action expert and the flow-matching loss, as 22 computes them offline) to recordings/<task>/internal_shadow/;
+# the executed actions do not change (see 07a's docstring). INTERNAL_NLOSS: loss draws per step (default 8).
+if [ "${INTERNAL_SHADOW:-0}" = "1" ]; then
+  export VLA_INTERNAL_SHADOW=1 VLA_INTERNAL_NLOSS="${INTERNAL_NLOSS:-8}"
+  TAG="${TAG}intShadow_"
+elif [ -n "${INTERNAL_NLOSS:-}" ]; then
+  echo "INTERNAL_NLOSS needs INTERNAL_SHADOW=1"; exit 1
+fi
 # seeds other than 1000 go into the folder name, so runs of several seeds started in the same second cannot collide
 [ "$SEED" = "1000" ] || TAG="${TAG}s${SEED}_"
 RUN="$PROJ/outputs/smolvla_batch_${TAG}$(date +%Y%m%d_%H%M%S)"
@@ -82,7 +92,7 @@ mkdir -p "$RUN"
 [ -z "${RISK_CONFIG:-}" ] || cp "$VLA_RISK_CONFIG" "$RUN/risk_config.json"
 
 {
-  echo "date=$(date -Is) host=$(hostname -s) MUJOCO_GL=$MUJOCO_GL TASK_ID=$TASK_ID SEED=$SEED N_EPISODES=$N_EPISODES N_ACTION_STEPS=${N_ACTION_STEPS:-checkpoint default} SIGNAL_SAMPLES=${SIGNAL_SAMPLES:-0} RISK_CONFIG=${RISK_CONFIG:-none} RISK_SHADOW=${RISK_SHADOW:-0} RISK_SAVE_FRAMES=${RISK_SAVE_FRAMES:-0} DISTURB_CM=${DISTURB_CM:-none} DISTURB_RADIUS=${VLA_DISTURB_RADIUS:-none} DISTURB_TRACE=${DISTURB_TRACE:-0}"
+  echo "date=$(date -Is) host=$(hostname -s) MUJOCO_GL=$MUJOCO_GL TASK_ID=$TASK_ID SEED=$SEED N_EPISODES=$N_EPISODES N_ACTION_STEPS=${N_ACTION_STEPS:-checkpoint default} SIGNAL_SAMPLES=${SIGNAL_SAMPLES:-0} RISK_CONFIG=${RISK_CONFIG:-none} RISK_SHADOW=${RISK_SHADOW:-0} RISK_SAVE_FRAMES=${RISK_SAVE_FRAMES:-0} DISTURB_CM=${DISTURB_CM:-none} DISTURB_RADIUS=${VLA_DISTURB_RADIUS:-none} DISTURB_TRACE=${DISTURB_TRACE:-0} INTERNAL_SHADOW=${INTERNAL_SHADOW:-0} INTERNAL_NLOSS=${VLA_INTERNAL_NLOSS:-none}"
   echo "slurm_job=${SLURM_JOB_ID:-none} repo_commit=$(git -C "$PROJ" rev-parse --short HEAD 2>/dev/null || echo unknown)"
   python -c "import lerobot,torch;print('lerobot',getattr(lerobot,'__version__','?'),'torch',torch.__version__)"
   nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv || echo "nvidia-smi not available"

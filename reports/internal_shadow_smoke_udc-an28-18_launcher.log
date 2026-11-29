@@ -1,0 +1,3 @@
+Cpus_allowed_list:	0,5-10
+start 2026-11-29T09:54:45-05:00 job=23618178 host=udc-an28-18 sha07a=26964dc5b6024cb5 sha07=c703310ead30edbc sha22=cb5e997b5f459b63
+ALLDONE rc=0 2026-11-29T09:58:55-05:00

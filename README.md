@@ -131,6 +131,7 @@ bash scripts/02_run_smolvla_once.sh
 | 19 实验 2 扰动条件：碗移动 3 cm（11-27 计划第 4 项） | ✅ A40 上五组各 50 条（seed 1000）。成功：默认 20、A 34、B 32、C 31、D 34（无扰动时 24 / 40 / 42 / 38 / 42）。五组合计 186 → 151，b / c = 49 / 14（−14 个百分点，按场景 bootstrap −22 到 −7）；单组只有 B 的下降在 Holm 后显著（10 / 0）。有扰动时 A、D 显著好于默认，A–D 之间不显著。D 挪碗后每条提前查询 11.9 次，但没换来更多成功；风险没有专门对挪碗起反应。18 的检查：每组 47–48 条触发、都是 3.0 cm，不合格的条目在第 2、4、33、43、46、47 个场景，已列出未删。另发现：配对的两条除最前几条外从第 1 步就不同，因为策略噪声整个运行共用一串随机数 | `scripts/07a_eval_one_recording_per_episode.py`, `scripts/18_disturb_check.py`, `scripts/20_disturb_compare.py`, `outputs/exp2_disturb/`, `outputs/smolvla_batch_*disturb*/`, `reports/plan1127_step4_chain_udc-ba06-35.*`, `reports/plan1127_d3_*` |
 | 20 实验 1 的 eVTA0-4B 基线（11-27 计划第 5 项） | ✅ 公开的 eVTA0 奖励模型（Qwen3-VL-4B + LoRA，不训练）在实验 1 同样 200 条上打分（每 4 步一次）。按事先定的指标基本随机：整条 AUROC 0.59（0.49–0.68），召回 0.19、误报 0.10，报警几乎都在开头（MLP 0.98 / 召回 0.90）。原因：它的成功概率开头对所有 episode 都是 0.17，之后随进展上升；只看第 t 步时第 40 步后才有区分度，且每一步都不比 MLP 好。每步 215 ms，MLP 约 3 ms | `scripts/setup_evta0_env.sh`, `scripts/19_evta0_baseline.py`, `outputs/exp1_evta0/`, `reports/setup_evta0_*`, `reports/evta0_*_udc-ba06-35.log`, `reports/pip_freeze_evta0_*.txt` |
 | 21 课程演示视频 | ✅ 第二版（11-29）：`21_demo_video.py` 在 Rivanna CPU 节点上生成（课程账户，作业 23613417，25 秒）：66.7 秒，1280×720，H.264，30 fps，2001 帧，无声，只用字幕。画面全是运行时的录像，风险曲线和查询时刻来自同一次运行的 `risk.jsonl.gz`，episode 按 `docs/demo_video_plan.md` 里事先写好的规则挑（和第一版相同）。第二版改了第一版的 7 处不准：流程图、提前查询的说法、7.55 显示成 7.5、挪碗那段像是预测器察觉了挪碗、挑选规则没写明、挪碗那一行没有对照、结尾说得太宽。画面上的数字逐条和本 README 核对过（`numbers_check.md`）。用户看过第二版，同意。已下载到本地，SHA-256 一致，本地也解出全部 2001 帧。mp4 不进 git，由用户在 Canvas 提交 | `scripts/21_demo_video.py`, `docs/demo_video_plan.md`, `outputs/demo_video/`（mp4 不进 git）, `reports/demo_video_*` |
+| 22 实验 3：SmolVLA 内部特征 vs CNN 特征 vs 免训练信号（新方向，11-29） | ✅ 离线提取 28 次运行 1400 条（3090，22），按场景 5 折交叉验证（23）。第 20–80 步 AUROC：内部特征 0.67–0.69，CNN 特征 0.72–0.76，配对差 −0.04 到 −0.08，区间都含 0，**假设不成立**；内部特征显著好于 flow-matching loss（+0.13 到 +0.15），flow-matching loss 本身 0.54，接近随机。在线旁路（07 `INTERNAL_SHADOW=1`）冒烟 2 条：执行的动作和 034050 逐步完全一样；在线和离线特征余弦相似度中位 0.999；每步多 0.44 s。D′ 闭环未开始 | `scripts/22_vla_internal_signals.py`, `scripts/23_internal_predictors.py`, `scripts/24_internal_shadow_check.py`, `outputs/exp3_internal/`, `outputs/exp3_shadow_check/`, `outputs/smolvla_batch_intShadow_20261129_095447/`, `reports/exp3_*`, `reports/vla_internal_*`, `reports/internal_shadow_*` |
 
 ## 目录
 
@@ -168,6 +169,9 @@ vla_failure_prediction/
 │   ├── 19_evta0_baseline.py     # 实验 1：eVTA0-4B 奖励模型基线，打分（score，GPU）和评估（eval）
 │   ├── 20_disturb_compare.py    # 实验 2 扰动条件：每组有扰动对同组无扰动的比较
 │   ├── 21_demo_video.py         # 课程演示视频：按事先写好的规则挑 episode，用录像和在线风险记录拼成 mp4，核对画面上的数字
+│   ├── 22_vla_internal_signals.py  # 实验 3：离线重跑冻结的 SmolVLA，逐步取 action expert 隐状态和 flow-matching loss
+│   ├── 23_internal_predictors.py   # 实验 3：内部特征 / CNN 特征上的小头和免训练信号，按场景 5 折交叉验证
+│   ├── 24_internal_shadow_check.py # 实验 3：核对在线旁路（07 INTERNAL_SHADOW=1）：回放、记账、在线对离线、开销
 │   └── setup_evta0_env.sh       # eVTA0 基线的单独 conda 环境（版本按官方固定）
 ├── data/
 │   ├── evta0_meta/              # README、标签 CSV、augmentation_report.json（共约 2 MB）
@@ -176,7 +180,7 @@ vla_failure_prediction/
 ├── outputs/
 │   ├── evta0/                   # 统计 CSV、inspection.json、成功/失败示例 PNG + GIF
 │   ├── smolvla_run_<时间>/       # 02 的单次运行
-│   ├── smolvla_batch_[nasN_][sig8_|riskD_|riskShadow_][disturb3cm_][sSEED_]<时间>/  # 07 的批量运行：汇总、检查、图、08 的失败分类（录像 recordings/ 不进 git）
+│   ├── smolvla_batch_[nasN_][sig8_|riskD_|riskShadow_][disturb3cm_][intShadow_][sSEED_]<时间>/  # 07 的批量运行：汇总、检查、图、08 的失败分类（录像 recordings/ 不进 git）
 │   ├── exp2_no_disturbance/     # 09 生成的实验 2 对比表
 │   ├── image_domain_check/      # 10 的结果（check.json、compare.jpg）
 │   ├── exp1_predictors*/        # 12 的结果（v1、v2 主结果、v2 选 epoch 按整条、v2 去掉目标任务、v2 在信号运行上）和 14 的 by_failure_type/
@@ -187,6 +191,8 @@ vla_failure_prediction/
 │   ├── exp2_disturb/            # 第 19 步：有扰动五组的 16 结果，20 的有扰动对无扰动
 │   ├── exp1_evta0/              # 第 20 步：eVTA0-4B 的分数（scores/）、19 eval / describe、14 的结果
 │   ├── demo_video/              # 第 21 步：挑选结果、数字核对表、检查帧和总览图（demo_video.mp4 不进 git）
+│   ├── exp3_internal/           # 第 22 步：23 的结果（summary.md、metrics.json、episodes.csv）、22 每次运行的元数据
+│   ├── exp3_shadow_check/       # 第 22 步：在线旁路冒烟的 24 核对结果和离线 22 的 --check
 │   └── label_review/            # 17 的复核网页（img/ 不进 git）和 key.csv
 └── reports/                     # 环境报告、版本记录、运行日志
 ```
@@ -927,6 +933,155 @@ python scripts/21_demo_video.py --select-only
 - **注意**：
   - 3 cm 的移动在 300 像素宽的画面里不明显，靠挪碗后定格 1 秒和标签提示。
   - mp4 不进 git（`.gitignore` 的 `*.mp4`），本地在 `outputs/demo_video/demo_video.mp4`。Canvas 由用户提交，截止 11-29 23:59（美东）。
+
+## 第 22 步：实验 3——SmolVLA 自己的内部特征 vs CNN 特征 vs 免训练信号（新方向，11-29）
+
+起因：老师 10-19、11-22 的意见。一是"在成败标签上训练的 MLP 只是基线，不是方法"；二是需要一个假设；三是要和免训练的 Diff-DAgger 比。11-29 用户定下这个方向：
+
+- **假设**（SAFE，Gu et al.，arXiv 2506.09937）：冻结的 VLA 自己的内部特征，比通用图像特征更能区分会失败和会成功的 episode。
+- **免训练对照**（Diff-DAgger，Lee、Kang、Kuo，arXiv 2410.14868）：拿 SmolVLA 刚生成的动作块，算它自己的训练损失（flow-matching loss）。分布外时这个损失会升高。
+
+SmolVLA 始终冻结，只训练接在特征上的小预测头。
+
+### 方法
+
+- **22（离线提取）**：每条录像的每一步，用 mp4 帧、状态和任务文字，按 lerobot_eval 的同一套预处理，重新送进冻结的 SmolVLA。
+  - 内部特征：用 forward pre-hook 读 action expert 最后一层的隐状态，也就是 `action_out_proj` 的输入，形状为 10 个 Euler 步 × 50 个动作位置 × 720 维。保存对 50 个位置的平均（10×720）和两端的值。
+  - flow-matching loss：对重新生成的动作块抽 8 次（噪声, 时间）算损失。
+  - 不改 SmolVLA 的任何东西。`--check` 核对过：重算出来的动作块和 `sample_actions` 完全一致（差 0）。
+- **数据**：28 次运行，共 1400 条。
+  - 无扰动 23 次、1150 条，339 条失败：默认 / A / B / C / D 五组，seed 1000、2000、3000。
+  - 3 cm 扰动 5 次、250 条，99 条失败，只用来测试。
+  - 在 3090 上跑（课程账户，作业 23618178），两个进程，06:50–09:21。启动脚本 `reports/vla_internal_extract_udc-an28-18.sh`，每次运行的元数据在 `outputs/exp3_internal/extract_meta/`。
+- **23（预测器与评估）**：
+  - 交叉验证：按场景分 5 折。50 个场景用 `default_rng(0)` 固定打乱，每折 10 个场景；每个测试折的下一折作验证折，用来选 epoch 和阈值，其余三折训练。扰动的 episode 由"测试折包含它那个场景"的模型来打分。
+  - 学习型方法：同样的小头分别接在两种特征上，各 3 个种子。
+    - 内部特征（`int_`）：720 维，对 10 个 Euler 步取平均。
+    - CNN 特征（`cnn_`）：实验 1 用的 ResNet-18（两个相机）+ 状态，1032 维。
+    - 小头有四种：MLP、SAFE-MLP（每步分数累加）、GRU、因果 Transformer。
+  - 免训练方法：
+    - `fm`：每步的 loss。
+    - `fm_k5`：连续 5 步的 loss 都超过阈值才报警。
+    - `maha`：内部特征到训练折里成功步的马氏距离，不用失败标签。
+    - `time`：t/280，作参照。
+  - 阈值：所有方法用同一条规则——验证折里成功的 episode 最多 10% 超过它。
+- **主要指标是第 20–80 步的 AUROC。** 失败的 episode 都跑满 280 步，成功的提前结束，所以只看步数的 `time` 整条 AUROC 就是 1.000。整条 AUROC 因此不能用来比方法。这个指标是 11-29 早上 23 的冒烟测试（2 次运行，只为验证程序）看到这一点后定的，在完整运行之前。
+
+```bash
+# 3090 作业里（实际命令在 reports/vla_internal_extract_udc-an28-18.sh、reports/exp3_internal_udc-an28-18.sh）
+python scripts/22_vla_internal_signals.py --runs <28 次运行> --out /scratch/$USER/vla_internal
+python scripts/23_internal_predictors.py --internal /scratch/$USER/vla_internal \
+  --cnn /scratch/$USER/vla_features /scratch/$USER/vla_features_a40 /scratch/$USER/vla_features_a40_disturb \
+        /scratch/$USER/vla_features_riskD /scratch/$USER/vla_features_sig8 \
+  --out outputs/exp3_internal --scores /scratch/$USER/vla_exp3_scores
+```
+
+### 结果（`outputs/exp3_internal/summary.md`，日志 `reports/exp3_internal_udc-an28-18.log`，11-29 09:46–10:08）
+
+| 方法 | 第 20–80 步 AUROC（无扰动 1150 条） | 场景 bootstrap 95% | 扰动 250 条 | 召回 / 误报（无扰动） | 提前量中位数（步） |
+|---|---|---|---|---|---|
+| time（参照） | 0.500 | 0.50–0.50 | 0.502 | 1.00 / 0.09 | −7 |
+| fm（Diff-DAgger 式） | 0.537 | 0.48–0.59 | 0.580 | 0.81 / 0.11 | −25 |
+| fm_k5 | 0.597 | 0.55–0.65 | 0.577 | 0.70 / 0.11 | −14 |
+| maha（内部特征，不用失败标签） | 0.659 | 0.57–0.74 | 0.637 | 0.98 / 0.14 | 5 |
+| int_mlp | 0.686 ± 0.027 | 0.60–0.79 | 0.638 | 1.00 / 0.10 | 4 |
+| int_safe | 0.671 ± 0.009 | 0.57–0.77 | 0.635 | 1.00 / 0.11 | −6 |
+| int_gru | 0.683 ± 0.014 | 0.56–0.77 | 0.656 | 1.00 / 0.12 | 7 |
+| int_tf | 0.670 ± 0.015 | 0.56–0.75 | 0.665 | 1.00 / 0.11 | 3 |
+| cnn_mlp | 0.760 ± 0.017 | 0.69–0.83 | 0.718 | 1.00 / 0.11 | 9 |
+| cnn_safe | 0.747 ± 0.018 | 0.67–0.84 | 0.718 | 1.00 / 0.13 | 1 |
+| cnn_gru | 0.719 ± 0.028 | 0.60–0.77 | 0.695 | 0.96 / 0.10 | 11 |
+| cnn_tf | 0.728 ± 0.017 | 0.61–0.80 | 0.668 | 1.00 / 0.11 | 9 |
+
+表格说明：
+
+- "±"是 3 个种子之间的标准差。区间是种子 0 的结果，按场景做 bootstrap。
+- 提前量是相对 08 判定的失败时刻，负数表示失败之后才报警。
+- 整条 AUROC 和分组结果见 `summary.md`。
+
+配对差（第 20–80 步，无扰动；按场景 bootstrap，合并三个种子）：
+
+| 比较 | 差 | 95% 区间 |
+|---|---|---|
+| int_mlp − cnn_mlp | −0.074 | −0.185 到 +0.018 |
+| int_safe − cnn_safe | −0.076 | −0.160 到 +0.006 |
+| int_gru − cnn_gru | −0.037 | −0.138 到 +0.056 |
+| int_tf − cnn_tf | −0.057 | −0.158 到 +0.041 |
+| int_safe − fm | +0.134 | +0.045 到 +0.219 |
+| int_mlp − fm | +0.149 | +0.046 到 +0.242 |
+| maha − fm | +0.122 | +0.061 到 +0.183 |
+| fm − time | +0.037 | −0.016 到 +0.085 |
+
+- **假设不成立。** 用同样的小头，内部特征在第 20–80 步不比 CNN 特征好。
+  - 四种小头的点估计都低 0.04–0.08，但区间都包含 0，所以也不能说显著更差。
+  - 250 条扰动 episode 上也一样：内部特征 0.64–0.67，CNN 特征 0.67–0.72，四个配对差的区间也都包含 0。
+- **内部特征比 flow-matching loss 好得多**（+0.13 到 +0.15，区间不含 0）。不用失败标签的 `maha` 也比 `fm` 好。
+- **flow-matching loss 在第 20–80 步接近随机**（0.537，区间含 0.5；和 `time` 比 +0.037，不显著）。它整条 AUROC 是 0.934，但提前量中位数是 −25 步，也就是大多在失败之后才升高。
+- **报警大多来得晚。** 在召回 1.00、误报约 10% 的阈值上，学习型方法的提前量中位数只有 −6 到 11 步。
+- **分组看**（第 20–80 步）：
+  - 内部特征在 A、B 组较好（0.69–0.77），默认组和 C 组较差（0.60–0.66）。
+  - CNN 特征各组之间差得少（0.64–0.77）。
+- **限制**：
+  - 离线用的是录像 mp4（AV1 压缩）的帧，噪声也是重新抽的。CNN 特征同样来自 mp4。在线和离线的差别见下一节。
+  - 内部特征只试了对 Euler 步取平均这一种聚合。23 还支持 last / first / firstlast，但没有跑，以免挑着结果选。
+
+### 在线旁路：冒烟测试和核对（07 `INTERNAL_SHADOW=1`，24）
+
+以后要做闭环（D′：内部特征风险高时提前重新查询），需要在运行时、用原始帧算出同样的信号。
+
+**旁路怎么做（07a）：**
+
+- 每一步在 `select_action` 之前，用它收到的同一个 batch 再跑一遍 22 的计算。
+- 旁路用自己的随机数生成器，种子和 22 `--batch 1` 用的相同（`crc32("<运行名>/<episode>/<步>")`）。
+- 全局 CPU / CUDA 随机状态在旁路前保存、之后恢复，执行的动作不受影响。
+- 每条存一个 `recordings/<任务>/internal_shadow/episode_XXX.npz`，在录像目录里，不进 git。
+
+**冒烟测试：**
+
+- 设置：seed 1000，检查点默认，2 条，3090 作业 23618178。结果在 `outputs/smolvla_batch_intShadow_20261129_095447/`。
+- 核对分两步：
+  1. 22 用 `--batch 1 --check` 在同样两条录像上离线重算。
+  2. 24（`scripts/24_internal_shadow_check.py`）逐步对比在线和离线的结果，并和 `smolvla_batch_20261126_034050` 逐步对比，结果在 `outputs/exp3_shadow_check/shadow_smoke_check.json`。
+
+```bash
+N_EPISODES=2 INTERNAL_SHADOW=1 bash scripts/07_run_smolvla_batch.sh      # 实际命令 reports/internal_shadow_smoke_udc-an28-18.sh
+python scripts/22_vla_internal_signals.py --runs outputs/smolvla_batch_intShadow_<时间> --episodes 0 1 --batch 1 --check \
+  --out /scratch/$USER/vla_internal_shadowcheck
+python scripts/24_internal_shadow_check.py --run outputs/smolvla_batch_intShadow_<时间> \
+  --offline /scratch/$USER/vla_internal_shadowcheck --ref outputs/smolvla_batch_20261126_034050 \
+  --out outputs/exp3_shadow_check/shadow_smoke_check.json
+```
+
+- **旁路不改变 SmolVLA 的行为。**
+  - 两条的成败和步数都和 034050 相同：成功 94 步、失败 280 步。
+  - 每一步执行的动作和 034050 完全一样（最大差 0.0）。
+  - 模型查询 2 次、6 次。
+- **记账一致。**
+  - 每步一行。
+  - 查询步数等于 `model_queries`。
+  - 记下的执行动作和录像 parquet 一致（差 0）。
+  - 噪声标签等于运行名。
+- **在线（原始帧）和离线（mp4 帧，同样的噪声）很接近。**
+  - 内部特征逐步的余弦相似度中位数是 0.9995 / 0.9990，相对差中位数 3.1% / 4.5%。相邻两步之间本身就差约 10.5%。
+  - flow-matching loss 逐步相关 0.996 / 0.970。差的中位数是 0.0007 / 0.0036，相邻两步之间差 0.013 / 0.022。
+- **开销**：
+  - 每步中位 436–438 ms（3090；当时 23 也在同一块卡上训练）。
+  - 两条的墙钟时间是 56 s / 148 s，034050 是 15 s / 27 s。
+  - 按每步约 0.44 s 估算，50 条的默认组会多出约 1 小时（估算，没有实测）。
+- **第一次启动（09:48）被我取消了。**
+  - 原因：这个作业里用 `srun --overlap -n 1` 起的作业步都只分到 CPU 0，和 23 抢同一个核。eval 4 分钟没有输出。
+  - 处理：改成申请 7 个核，用 `taskset -c 1-6` 避开 0 号核，实际跑在 5、6 号核上。
+  - 取消的那次只留下 run_meta（`reports/internal_shadow_smoke_udc-an28-18_aborted_cpu0_run_meta.txt`）。
+
+### 还没做
+
+- **D′ 闭环**还要三件事：
+  - 23 保存最终的预测器和阈值；
+  - 在线阈值校准（同第 15 步，原始帧比 mp4 偏多少）；
+  - 新的运行。
+
+  内部特征虽然不比 CNN 特征好，用户 11-29 仍决定做 D′。计划先写成文档，再开始跑。
+- 其他聚合方式和 V-JEPA 2 特征（可选）没有跑。
 
 ## 附：“饼干盒旁的黑碗”任务的标签核对与对比图
 

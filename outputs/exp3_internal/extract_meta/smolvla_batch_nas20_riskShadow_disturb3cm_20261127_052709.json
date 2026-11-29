@@ -1,0 +1,269 @@
+{
+  "run": "/sfs/gpfs/tardis/home/sdr3dd/vla_wt_disturb/outputs/smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709",
+  "policy_n_action_steps": 20,
+  "run_meta_txt": [
+    "date=2026-11-27T05:27:09-05:00 host=udc-ba06-35 MUJOCO_GL=egl TASK_ID=8 SEED=1000 N_EPISODES=50 N_ACTION_STEPS=20 SIGNAL_SAMPLES=0 RISK_CONFIG=outputs/exp2_risk_adaptive/risk_config_online.json RISK_SHADOW=1 RISK_SAVE_FRAMES=0 DISTURB_CM=3 DISTURB_RADIUS=0.10 DISTURB_TRACE=0",
+    "slurm_job=23494678 repo_commit=2750f94"
+  ],
+  "policy": "lerobot/smolvla_libero",
+  "stride": 1,
+  "batch": 16,
+  "n_loss": 8,
+  "host": "udc-an28-18",
+  "python": "3.12.16",
+  "torch": "2.14.1+cu126",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "slurm_job": "23618178",
+  "episodes": [
+    {
+      "episode": 0,
+      "n_steps": 96,
+      "s": 3.98
+    },
+    {
+      "episode": 1,
+      "n_steps": 95,
+      "s": 3.98
+    },
+    {
+      "episode": 2,
+      "n_steps": 93,
+      "s": 4.45
+    },
+    {
+      "episode": 3,
+      "n_steps": 94,
+      "s": 4.47
+    },
+    {
+      "episode": 4,
+      "n_steps": 280,
+      "s": 11.15
+    },
+    {
+      "episode": 5,
+      "n_steps": 280,
+      "s": 11.31
+    },
+    {
+      "episode": 6,
+      "n_steps": 94,
+      "s": 3.98
+    },
+    {
+      "episode": 7,
+      "n_steps": 158,
+      "s": 6.46
+    },
+    {
+      "episode": 8,
+      "n_steps": 97,
+      "s": 4.42
+    },
+    {
+      "episode": 9,
+      "n_steps": 137,
+      "s": 5.71
+    },
+    {
+      "episode": 10,
+      "n_steps": 92,
+      "s": 3.95
+    },
+    {
+      "episode": 11,
+      "n_steps": 97,
+      "s": 4.94
+    },
+    {
+      "episode": 12,
+      "n_steps": 101,
+      "s": 5.02
+    },
+    {
+      "episode": 13,
+      "n_steps": 280,
+      "s": 11.67
+    },
+    {
+      "episode": 14,
+      "n_steps": 280,
+      "s": 11.7
+    },
+    {
+      "episode": 15,
+      "n_steps": 280,
+      "s": 11.49
+    },
+    {
+      "episode": 16,
+      "n_steps": 280,
+      "s": 11.16
+    },
+    {
+      "episode": 17,
+      "n_steps": 193,
+      "s": 8.57
+    },
+    {
+      "episode": 18,
+      "n_steps": 94,
+      "s": 3.97
+    },
+    {
+      "episode": 19,
+      "n_steps": 280,
+      "s": 11.12
+    },
+    {
+      "episode": 20,
+      "n_steps": 100,
+      "s": 4.43
+    },
+    {
+      "episode": 21,
+      "n_steps": 100,
+      "s": 4.99
+    },
+    {
+      "episode": 22,
+      "n_steps": 90,
+      "s": 3.87
+    },
+    {
+      "episode": 23,
+      "n_steps": 280,
+      "s": 11.13
+    },
+    {
+      "episode": 24,
+      "n_steps": 91,
+      "s": 3.94
+    },
+    {
+      "episode": 25,
+      "n_steps": 95,
+      "s": 3.98
+    },
+    {
+      "episode": 26,
+      "n_steps": 98,
+      "s": 4.99
+    },
+    {
+      "episode": 27,
+      "n_steps": 95,
+      "s": 4.54
+    },
+    {
+      "episode": 28,
+      "n_steps": 280,
+      "s": 11.14
+    },
+    {
+      "episode": 29,
+      "n_steps": 280,
+      "s": 11.15
+    },
+    {
+      "episode": 30,
+      "n_steps": 94,
+      "s": 4.53
+    },
+    {
+      "episode": 31,
+      "n_steps": 95,
+      "s": 4.5
+    },
+    {
+      "episode": 32,
+      "n_steps": 280,
+      "s": 11.71
+    },
+    {
+      "episode": 33,
+      "n_steps": 280,
+      "s": 11.16
+    },
+    {
+      "episode": 34,
+      "n_steps": 280,
+      "s": 11.68
+    },
+    {
+      "episode": 35,
+      "n_steps": 119,
+      "s": 5.08
+    },
+    {
+      "episode": 36,
+      "n_steps": 280,
+      "s": 11.12
+    },
+    {
+      "episode": 37,
+      "n_steps": 94,
+      "s": 4.48
+    },
+    {
+      "episode": 38,
+      "n_steps": 97,
+      "s": 4.34
+    },
+    {
+      "episode": 39,
+      "n_steps": 280,
+      "s": 11.69
+    },
+    {
+      "episode": 40,
+      "n_steps": 93,
+      "s": 3.94
+    },
+    {
+      "episode": 41,
+      "n_steps": 280,
+      "s": 11.09
+    },
+    {
+      "episode": 42,
+      "n_steps": 91,
+      "s": 4.48
+    },
+    {
+      "episode": 43,
+      "n_steps": 93,
+      "s": 3.94
+    },
+    {
+      "episode": 44,
+      "n_steps": 280,
+      "s": 11.69
+    },
+    {
+      "episode": 45,
+      "n_steps": 95,
+      "s": 3.97
+    },
+    {
+      "episode": 46,
+      "n_steps": 280,
+      "s": 11.09
+    },
+    {
+      "episode": 47,
+      "n_steps": 96,
+      "s": 4.52
+    },
+    {
+      "episode": 48,
+      "n_steps": 93,
+      "s": 3.6
+    },
+    {
+      "episode": 49,
+      "n_steps": 280,
+      "s": 10.81
+    }
+  ]
+}
