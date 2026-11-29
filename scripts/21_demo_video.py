@@ -6,6 +6,8 @@ What goes on screen and where it comes from:
   risk curves        <run>/risk.jsonl.gz, the risk 07a computed online at every step of that run
   VLA queries        the same file: "query" (SmolVLA was called at that step), "cleared" (called early by the risk rule)
   bowl push          <run>/disturb_check.json (18): the step the bowl was moved
+  gray risk curves   the same scene's risk.jsonl.gz in the runs without the push (default: the shadow run; D: the
+                     undisturbed D run), to show the risk also rises there without the push
   success / failure  <run>/batch_episodes.csv: LIBERO's own check as recorded by lerobot-eval
   result numbers     read from the committed result files (see load_numbers) and written to numbers_check.md
 
@@ -31,6 +33,7 @@ import socket
 import statistics as st
 import subprocess
 import time
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import numpy as np
@@ -53,7 +56,7 @@ RISK_CFG = Path("outputs/exp2_risk_adaptive/risk_config_online.json")
 WINDOW_P = 86                                # rule P compares steps 0-85 (the shortest success is 86 steps)
 
 BG, PANEL, GRID = (16, 20, 28), (28, 34, 46), (60, 68, 86)
-FG, MUTED = (236, 239, 244), (156, 165, 180)
+FG, MUTED, GRAY = (236, 239, 244), (156, 165, 180), (128, 134, 146)
 GREEN, RED, YELLOW = (84, 204, 124), (238, 92, 92), (255, 202, 64)
 BLUE, PURPLE, ORANGE = (96, 165, 250), (196, 140, 252), (251, 146, 60)
 
@@ -214,6 +217,7 @@ def load_numbers(repo: Path) -> dict:
         steps = [json.loads(line)["step"] for line in f if line.strip()]
     n["online_ms"] = (st.median(m_ for m_, s_ in zip(ms_online, steps) if s_ > 0),
                       f"{SHADOW}/risk.jsonl.gz: median risk_ms over steps >= 1 (step 0 includes warm-up)")
+    vu = {g["group"]: g for g in rd("exp2_disturb/vs_undisturbed/summary.json")}
     for g in ("default", "A", "B", "C", "D"):
         n[f"ms_{g}"] = (ms[g]["successes"], f"exp2_multiseed/summary.json per_group[{g}].successes")
         n[f"ms_{g}_n"] = (ms[g]["episodes"], f"... per_group[{g}].episodes")
@@ -221,10 +225,34 @@ def load_numbers(repo: Path) -> dict:
         n[f"ms_{g}_pc"] = (ms[g]["success_pc"], f"... per_group[{g}].success_pc")
         n[f"dist_{g}"] = (dg[g]["successes"], f"exp2_disturb/groups_seed1000/summary.json per_group[{g}].successes")
         n[f"dist_{g}_n"] = (dg[g]["episodes"], f"... per_group[{g}].episodes")
+        assert vu[g]["succ_disturbed"] == dg[g]["successes"] and vu[g]["episodes"] == 50, g
+        n[f"nopush_{g}"] = (vu[g]["succ_undisturbed"], f"exp2_disturb/vs_undisturbed/summary.json [{g}].succ_undisturbed")
+        # backs the push-scene caption "the risk rose about as much as, or less than, at the same steps without the push":
+        # median over episodes of (mean risk in the 10 steps after the push - mean in the 10 steps before), README step 19.
+        # A is the one group where the rise with the push is higher (0.124 vs 0.119), hence "about as much"
+        n[f"rise_push_{g}"] = (vu[g]["risk_delta_disturbed_median"], f"... [{g}].risk_delta_disturbed_median")
+        n[f"rise_nopush_{g}"] = (vu[g]["risk_delta_undisturbed_median"], f"... [{g}].risk_delta_undisturbed_median")
+        assert n[f"rise_push_{g}"][0] <= n[f"rise_nopush_{g}"][0] + 0.01, ("the caption's claim does not hold for", g)
     return n
 
 
+def push_counts(runs: dict[str, Run]) -> dict:
+    """Default vs D on the same 50 pushed scenes (LIBERO's success from batch_episodes.csv), for the push caption."""
+    a, b = runs[DEF_DIST].eps, runs[D_DIST].eps
+    src = f"{DEF_DIST} vs {D_DIST} batch_episodes.csv, scenes 0-49"
+    return {"push_dfail_Dsucc": (sum(1 for e in range(50) if not a[e]["success"] and b[e]["success"]),
+                                 "default failed, D succeeded: " + src),
+            "push_dsucc_Dfail": (sum(1 for e in range(50) if a[e]["success"] and not b[e]["success"]),
+                                 "default succeeded, D failed: " + src)}
+
+
 # ---------------------------------------------------------------- drawing helpers
+
+def fx(x, nd: int = 0) -> str:
+    """Round half up from the shortest decimal text of x, the way the README tables are written.
+    Python's format() works on the binary value and turns 7.55 into 7.5 (version 1 of the video did that)."""
+    return str(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+
 
 _FONTS: dict = {}
 
@@ -320,7 +348,7 @@ class Plot:
         for v, name in zip(taus, ("low", "high")):
             y = self.Y(v)
             dashed(d, self.px0, self.px1, y, MUTED)
-            d.text((self.px1 + 6, y - 9), f"{v:.2f}", font=F(14), fill=MUTED)
+            d.text((self.px1 + 6, y - 9), fx(v, 2), font=F(14), fill=MUTED)
         step = 50 if x_max > 150 else 25
         for s in range(0, x_max + 1, step):
             x = self.X(s)
@@ -333,13 +361,14 @@ class Plot:
     def Y(self, v):
         return self.py1 - (self.py1 - self.py0) * float(np.clip(v, 0, 1))
 
-    def curve(self, d, vals, upto, color, width=3):
+    def curve(self, d, vals, upto, color, width=3, dot=True):
         upto = min(upto, len(vals) - 1)
         pts = [(self.X(s), self.Y(vals[s])) for s in range(upto + 1)]
         if len(pts) > 1:
             d.line(pts, fill=color, width=width, joint="curve")
-        x, y = pts[-1]
-        d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=color)
+        if dot:
+            x, y = pts[-1]
+            d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=color)
 
     def tick(self, d, s, color, h=12):
         x = self.X(s)
@@ -426,33 +455,43 @@ def scene_idea(c) -> tuple[int, callable]:
     base = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(base)
     d.text((40, 26), "Idea: predict failure online; re-plan earlier when risk is high", font=F(26, True), fill=FG)
-    d.text((40, 96), "1 · Failure predictor (next to the policy, at every step)", font=F(22, True), fill=BLUE)
-    paste(base, c["S_front_120"][0], 40, 146, border=GRID, bw=2)
-    paste(base, c["S_wrist_120"][0], 172, 146, border=GRID, bw=2)
-    box(d, (304, 146, 444, 266), ["robot state", "8 numbers"], 17)
-    arrow(d, 452, 206, 492)
-    box(d, (496, 146, 736, 266), ["ResNet-18", "ImageNet, frozen", "512 features / camera"], 18)
-    arrow(d, 744, 206, 788)
-    box(d, (792, 146, 960, 266), ["small MLP", "mean of 5 seeds"], 18)
-    arrow(d, 968, 206, 1012)
-    box(d, (1016, 146, 1240, 266), ["failure risk", "0 to 1, every step",
-                                    f"≈{c['num']['online_ms'][0]:.0f} ms per step"], 18, outline=BLUE)
-    para(d, 40, 284, "Trained on eVTA0: 400 public, labelled LIBERO-Spatial rollouts (10 tasks). "
-                     "No SmolVLA rollouts were used for training.", 18, MUTED, 1200)
+    d.text((40, 90), "1 · Failure predictor (next to the policy, at every step)", font=F(22, True), fill=BLUE)
+    # images -> ResNet-18 (512 each); the 8-number robot state skips ResNet and is joined to the image features
+    # (11_extract_features.py: 512 + 512 + 8 = 1032 inputs to the MLP)
+    paste(base, c["S_front_120"][0], 40, 132, border=GRID, bw=2)
+    paste(base, c["S_wrist_120"][0], 172, 132, border=GRID, bw=2)
+    d.text((40, 256), "front", font=F(14), fill=MUTED)
+    d.text((172, 256), "wrist", font=F(14), fill=MUTED)
+    arrow(d, 300, 192, 332)
+    box(d, (336, 132, 540, 252), ["ResNet-18", "ImageNet, frozen", "512 per camera"], 18)
+    box(d, (40, 280, 292, 320), ["robot state: 8 numbers"], 17)
+    arrow(d, 548, 192, 588)
+    d.line([(296, 300), (692, 300)], fill=MUTED, width=3)
+    d.line([(692, 300), (692, 264)], fill=MUTED, width=3)
+    d.polygon([(692, 254), (685, 267), (699, 267)], fill=MUTED)
+    box(d, (592, 132, 792, 252), ["joined", "512 + 512 + 8", "= 1032 numbers"], 18)
+    arrow(d, 800, 192, 840)
+    box(d, (844, 132, 1014, 252), ["small MLP", "mean of 5 seeds"], 18)
+    arrow(d, 1022, 192, 1054)
+    box(d, (1058, 132, 1240, 252), ["failure risk", "0 to 1, each step", f"≈{fx(c['num']['online_ms'][0])} ms per step"],
+        17, outline=BLUE)
+    para(d, 40, 334, "Trained on eVTA0: 400 public, labelled LIBERO-Spatial rollouts (10 tasks). "
+                     "No SmolVLA rollouts were used for training.", 17, MUTED, 1200)
     layer2 = base.copy()
     d2 = ImageDraw.Draw(layer2)
-    tl, th = c["tau_low"], c["tau_high"]
-    d2.text((40, 360), "2 · Risk-adaptive re-planning (group D)", font=F(22, True), fill=ORANGE)
-    for i, (cond, act) in enumerate(((f"risk < {tl:.2f}", "next query after 20 steps"),
-                                     (f"{tl:.2f} ≤ risk < {th:.2f}", "re-query once 10 steps have run"),
-                                     (f"risk ≥ {th:.2f}", "re-query once 5 steps have run"))):
+    tl, th = fx(c["tau_low"], 2), fx(c["tau_high"], 2)
+    d2.text((40, 380), "2 · Risk-adaptive re-planning (group D)", font=F(22, True), fill=ORANGE)
+    for i, (cond, act) in enumerate(((f"risk < {tl}", "next query after 20 steps"),
+                                     (f"{tl} ≤ risk < {th}", "re-query once 10 steps have run"),
+                                     (f"risk ≥ {th}", "re-query once 5 steps have run"))):
         x0 = 40 + i * 404
-        box(d2, (x0, 408, x0 + 388, 498), [cond, act], 20, outline=ORANGE if i else GRID)
-    para(d2, 40, 516, "Re-query = drop the rest of the current 50-action chunk and ask SmolVLA again. "
+        box(d2, (x0, 422, x0 + 388, 512), [cond, act], 20, outline=ORANGE if i else GRID)
+    para(d2, 40, 528, "Re-query = clear the actions still waiting in SmolVLA's queue and ask it again. "
+                      "Group D queues only the first 20 of each 50-action chunk. "
                       "Thresholds = median and 90th percentile of the risk on successful episodes "
                       "of a separate SmolVLA calibration run.", 18, MUTED, 1200)
-    d2.text((40, 640), "SmolVLA's weights and LIBERO's success check are never changed.", font=F(21, True), fill=FG)
-    return 300, lambda k: base if k < 120 else layer2
+    d2.text((40, 652), "SmolVLA's weights and LIBERO's success check are never changed.", font=F(21, True), fill=FG)
+    return 330, lambda k: base if k < 120 else layer2
 
 
 def scene_predict(c) -> tuple[int, callable]:
@@ -475,7 +514,7 @@ def scene_predict(c) -> tuple[int, callable]:
                      f"to their group's median curve (steps 0–85). Dashed lines: group D's thresholds. "
                      f"Successful episodes often spike too while the gripper approaches the bowl: over "
                      f"{c['num']['e1_n'][0]} test episodes, AUROC over steps 20–80 is "
-                     f"{c['num']['e1_early'][0]:.2f} (step count alone: {c['num']['e1_early_time'][0]:.2f}).",
+                     f"{fx(c['num']['e1_early'][0], 2)} (step count alone: {fx(c['num']['e1_early_time'][0], 2)}).",
          17, MUTED, 1200)
     last = max(na, nb) - 1
     lead, sch, hold = 20, schedule(last, [(float("inf"), 2.0)]), 80
@@ -505,38 +544,55 @@ def scene_predict(c) -> tuple[int, callable]:
 
 def scene_push(c) -> tuple[int, callable]:
     e = c["X"]
-    vd, vD = c["Xd_front_320"], c["XD_front_320"]
-    VS, VY, IX = 320, 104, 336          # video size, video top, info column offset within a panel
+    vd, vD = c["Xd_front_300"], c["XD_front_300"]
+    VS, VY, IX = 300, 104, 316          # video size, video top, info column offset within a panel
     rd_, rD = c["Xd_risk"], c["XD_risk"]
+    # the same scene in the runs without the push (default: the shadow run; D: the undisturbed D run), drawn in gray,
+    # so it shows that the risk also rises here without the push (README step 19: it did not react to the push itself)
+    rd_np, rD_np = c["Xd_risk_nopush"], c["XD_risk_nopush"]
     qd, qD, fD = c["Xd_q"], c["XD_q"], c["XD_forced"]
     td, tD = c["Xd_push"], c["XD_push"]
     nd, nD = len(vd), len(vD)
     base = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(base)
     d.text((40, 24), "Exp 2 · The bowl is pushed 3 cm as the gripper approaches", font=F(30, True), fill=FG)
-    d.text((40, 72), f"Same initial scene ({e}). When the gripper first comes within 10 cm, "
+    d.text((40, 72), f"Same initial scene ({e}). When the gripper first comes within 10 cm (horizontally), "
                      f"the bowl is moved 3 cm sideways.", font=F(17), fill=MUTED)
     panels = []
     for x0, name, sub in ((40, "Default", "re-queries every 50 steps"),
                           (660, "Risk-adaptive (D)", "re-queries after 20 / 10 / 5 steps, chosen by the risk")):
         d.text((x0 + IX, 108), name, font=F(22, True), fill=FG)
         para(d, x0 + IX, 140, sub, 16, MUTED, 580 - IX)
-        panels.append(Plot(d, (x0, 462, x0 + 580, 606), MAX_STEPS, (c["tau_low"], c["tau_high"])))
-    d.text((40, 438), "risk (logged only)", font=F(15, True), fill=MUTED)
-    d.text((660, 438), "risk (used to schedule queries)", font=F(15, True), fill=MUTED)
+        panels.append(Plot(d, (x0, 436, x0 + 580, 578), MAX_STEPS, (c["tau_low"], c["tau_high"])))
+    # the no-push risk is drawn whole from the start, as a fixed reference under the live curve
+    panels[0].curve(d, rd_np, len(rd_np) - 1, GRAY, width=2, dot=False)
+    panels[1].curve(d, rD_np, len(rD_np) - 1, GRAY, width=2, dot=False)
+    d.text((40, 414), "risk (logged only)", font=F(15, True), fill=MUTED)
+    d.text((660, 414), "risk (used to schedule queries)", font=F(15, True), fill=MUTED)
     lx = 660 + IX
-    d.line([(lx, 300), (lx, 314)], fill=BLUE, width=3)
-    d.text((lx + 10, 298), "SmolVLA query", font=F(15), fill=MUTED)
-    d.line([(lx, 326), (lx, 340)], fill=ORANGE, width=3)
-    d.text((lx + 10, 324), "early query (risk rule)", font=F(15), fill=MUTED)
+    d.line([(lx, 306), (lx, 320)], fill=BLUE, width=3)
+    d.text((lx + 10, 304), "SmolVLA query", font=F(15), fill=MUTED)
+    d.line([(lx, 332), (lx, 346)], fill=ORANGE, width=3)
+    d.text((lx + 10, 330), "early query (risk rule)", font=F(15), fill=MUTED)
+    d.line([(lx - 6, 365), (lx + 4, 365)], fill=GRAY, width=2)
+    d.text((lx + 10, 356), "risk, same scene, no push", font=F(15), fill=MUTED)
     nm = c["num"]
-    para(d, 40, 624, f"One scene, chosen by a fixed rule written before making this video. Over all 50 pushed scenes: "
-                     f"default {nm['dist_default'][0]}/50 succeed, risk-adaptive {nm['dist_D'][0]}/50, fixed re-query every "
-                     f"5 steps {nm['dist_A'][0]}/50. The two runs also draw different sampling noise inside SmolVLA.",
-         16, MUTED, 1200)
+    gs = ("default", "A", "B", "C", "D")
+    rp, rn = [nm[f"rise_push_{g}"][0] for g in gs], [nm[f"rise_nopush_{g}"][0] for g in gs]
+    y = para(d, 40, 588, f"Gray: the same scene without the push (separate runs, whole episode). Its risk also rises here, "
+                         f"as the gripper reaches the bowl. Over all 50 scenes the risk rose about as much as, or less than, "
+                         f"at the same steps without the push (median 10-step rise, five groups: "
+                         f"{fx(min(rp), 2)}–{fx(max(rp), 2)} with, {fx(min(rn), 2)}–{fx(max(rn), 2)} without).",
+             15, MUTED, 1200)
+    para(d, 40, y + 4, f"This scene was picked by a rule fixed before making the video: default failed, D succeeded, "
+                       f"and D re-queried early within 10 steps of the push. Of the 50 pushed scenes, default failed "
+                       f"while D succeeded in {nm['push_dfail_Dsucc'][0]}, the reverse in {nm['push_dsucc_Dfail'][0]}. "
+                       f"In total: default {nm['dist_default'][0]}/50, D {nm['dist_D'][0]}/50, and a fixed re-query every "
+                       f"5 steps also {nm['dist_A'][0]}/50. The two runs also draw different sampling noise inside SmolVLA.",
+         15, MUTED, 1200)
     last = max(nd, nD) - 1
     slow_until = max(td, tD) + 30
-    lead, sch, hold = 20, schedule(last, [(slow_until, 1.0), (float("inf"), 3.0)]), 80
+    lead, sch, hold = 20, schedule(last, [(slow_until, 1.0), (float("inf"), 3.0)]), 150   # 5 s to read the caption
     # pause 1 s on the first frame that shows the moved bowl in both panels, so the 3 cm shift can be seen
     j = next(i for i, (s, _) in enumerate(sch) if s >= max(td, tD) + 1)
     sch = sch[:j] + [(sch[j][0], 0.0)] * FPS + sch[j:]
@@ -564,9 +620,9 @@ def scene_push(c) -> tuple[int, callable]:
             nq = sum(1 for qs in q if qs <= si)
             nf = sum(1 for qs in forced if qs <= si)
             dd.text((x0 + IX, 200), f"step {si + 1}", font=F(18), fill=FG)
-            dd.text((x0 + IX, 228), f"SmolVLA queries: {nq}", font=F(18), fill=FG)
+            dd.text((x0 + IX, 228), f"SmolVLA queries so far: {nq}", font=F(17), fill=FG)
             if x0 == 660:
-                dd.text((x0 + IX, 256), f"early (risk rule): {nf}", font=F(18), fill=ORANGE)
+                dd.text((x0 + IX, 256), f"of these, early: {nf}", font=F(17), fill=ORANGE)
             if k >= lead and si >= n_ - 1 and ok:
                 tag(dd, x0 + 8, VY + VS - 44, f"LIBERO: success (step {n_})", GREEN, 16)
             elif ended and not ok:
@@ -586,14 +642,15 @@ def scene_results(c) -> tuple[int, callable]:
     d.text((40, 118), f"{v('e1_n')} SmolVLA episodes ({v('e1_nfail')} failures), never used for training",
            font=F(17), fill=MUTED)
     y = 156
-    for t in (f"Whole-episode AUROC {v('e1_auroc'):.2f}, but step count alone gets {v('e1_auroc_time'):.2f}: "
+    for t in (f"Whole-episode AUROC {fx(v('e1_auroc'), 2)}, but step count alone gets {fx(v('e1_auroc_time'), 2)}: "
               f"failures always run to the {MAX_STEPS}-step limit",
-              f"Steps 20–80: AUROC {v('e1_early'):.2f} vs {v('e1_early_time'):.2f} for step count",
-              f"Threshold calibrated on SmolVLA: recall {v('e1_recall'):.2f}, false alarms {v('e1_fpr'):.2f}",
-              f"Missed grasps: alarm a median {v('e1_mg_lead'):.0f} steps before the empty grasp "
-              f"({100 * v('e1_mg_before'):.0f}% in time); wrong placements rarely in time ({100 * v('e1_wp_before'):.0f}%)",
-              f"Cost: about {v('online_ms'):.0f} ms per step online (median, A40); "
-              f"{v('e1_ms'):.0f} ms in the offline timing (RTX 3090)"):
+              f"Steps 20–80: AUROC {fx(v('e1_early'), 2)} vs {fx(v('e1_early_time'), 2)} for step count",
+              f"Threshold calibrated on SmolVLA: recall {fx(v('e1_recall'), 2)}, false alarms {fx(v('e1_fpr'), 2)}",
+              f"Missed grasps: alarm a median {fx(v('e1_mg_lead'))} steps before the empty grasp "
+              f"({fx(100 * v('e1_mg_before'))}% in time); wrong placements rarely in time "
+              f"({fx(100 * v('e1_wp_before'))}%)",
+              f"Cost: about {fx(v('online_ms'))} ms per step online (median, A40); "
+              f"{fx(v('e1_ms'))} ms in the offline timing (RTX 3090)"):
         y = bullet(d, 40, y, t, 19, FG, 560, dot=BLUE) + 10
     d.text((660, 84), "Exp 2 · How often to re-query SmolVLA", font=F(24, True), fill=ORANGE)
     d.text((660, 118), "success out of 150 (3 seeds × 50), queries per episode", font=F(17), fill=MUTED)
@@ -606,14 +663,16 @@ def scene_results(c) -> tuple[int, callable]:
         bw = int(250 * nsucc / ntot)
         d.rectangle([860, y + 4, 860 + 250, y + 30], fill=PANEL)
         d.rectangle([860, y + 4, 860 + bw, y + 30], fill=ORANGE if g == "D" else BLUE)
-        d.text((1120, y + 6), f"{nsucc}  ·  {v(f'ms_{g}_calls'):.1f}", font=F(18), fill=FG)
+        d.text((1120, y + 6), f"{nsucc}  ·  {fx(v(f'ms_{g}_calls'), 1)}", font=F(18), fill=FG)
         y += 46
     push = " / ".join(str(v(f"dist_{g}")) for g, _ in rows)
-    y = para(d, 660, y + 10, f"With the 3 cm push (50 scenes, same order): {push}. Every group drops "
-                             f"({v('pooled_pp'):.0f} points pooled).".replace("-", "−"), 17, MUTED, 580)
+    nopush = " / ".join(str(v(f"nopush_{g}")) for g, _ in rows)
+    y = para(d, 660, y + 10, f"With the 3 cm push (seed 1000 only, 50 scenes, rows in the same order): {push} of 50. "
+                             f"The same 50 scenes without the push: {nopush}. Every group drops "
+                             f"({fx(v('pooled_pp'))} points pooled).".replace("-", "−"), 17, MUTED, 580)
     gain = [v(f"ms_{g}_pc") - v("ms_default_pc") for g in ("A", "B", "C", "D")]
     d.rounded_rectangle([40, 586, 1240, 690], radius=10, fill=PANEL)
-    para(d, 60, 602, f"Re-querying more often than every 50 steps adds {min(gain):.0f} to {max(gain):.0f} points of "
+    para(d, 60, 602, f"Re-querying more often than every 50 steps adds {fx(min(gain))} to {fx(max(gain))} points of "
                      f"success. Choosing when to re-query by predicted risk was not better than a fixed rate.",
          22, FG, 1160, bold=True)
     c["gain_pp"] = (min(gain), max(gain))
@@ -625,13 +684,15 @@ def scene_end(c) -> tuple[int, callable]:
     d = ImageDraw.Draw(base)
     d.text((70, 150), "Takeaways", font=F(36, True), fill=FG)
     y = 230
-    for t in (f"A light predictor (≈{c['num']['online_ms'][0]:.0f} ms per step) flags many failures early, "
-              f"mostly missed grasps.",
+    nm = c["num"]
+    for t in (f"A light predictor (≈{fx(nm['online_ms'][0])} ms per step) warns before most missed grasps "
+              f"(median {fx(nm['e1_mg_lead'][0])} steps early) but rarely before wrong placements, "
+              f"and false-alarms on {fx(100 * nm['e1_fpr'][0])}% of successful episodes.",
               "Re-planning more often helps a lot; scheduling it by predicted risk did not beat a fixed rate.",
               "All clips are recorded runs. SmolVLA is frozen; LIBERO's success check is unchanged."):
         y = bullet(d, 70, y, t, 24, FG, 1120, dot=YELLOW) + 18
     d.text((70, 620), f"{TITLE}  ·  {NAMES}", font=F(18), fill=MUTED)
-    return 120, lambda k: base
+    return 180, lambda k: base
 
 
 # ---------------------------------------------------------------- main
@@ -700,13 +761,16 @@ def main() -> None:
              Pa_risk=sh.curve(pa), Pb_risk=sh.curve(pb))
     assert c["Pa_ok"] and not c["Pb_ok"]
     x = sel["X"]["episode"]
-    c.update(X=x, Xd_front_320=frames_to(dd.video(x, FRONT), 320), XD_front_320=frames_to(dD.video(x, FRONT), 320),
-             Xd_risk=dd.curve(x), XD_risk=dD.curve(x), Xd_q=dd.queries(x), XD_q=dD.queries(x), XD_forced=dD.forced(x),
+    uD = runs[D_UNDIST]
+    c.update(X=x, Xd_front_300=frames_to(dd.video(x, FRONT), 300), XD_front_300=frames_to(dD.video(x, FRONT), 300),
+             Xd_risk=dd.curve(x), XD_risk=dD.curve(x), Xd_risk_nopush=sh.curve(x), XD_risk_nopush=uD.curve(x),
+             Xd_q=dd.queries(x), XD_q=dD.queries(x), XD_forced=dD.forced(x),
              Xd_push=dd.disturb_ep(x)["disturb_step"], XD_push=dD.disturb_ep(x)["disturb_step"],
              Xd_ok=dd.eps[x]["success"], XD_ok=dD.eps[x]["success"])
     assert dd.forced(x) == [], "the default run must not have risk-forced queries"
     assert len(c["XD_forced"]) == dD.disturb_ep(x)["risk_forced_queries"]
     assert not c["Xd_ok"] and c["XD_ok"]
+    num.update(push_counts(runs))
     print(f"inputs loaded in {time.time() - t0:.0f} s", flush=True)
 
     scenes = [("title", scene_title), ("setup", scene_setup), ("idea", scene_idea), ("predict", scene_predict),

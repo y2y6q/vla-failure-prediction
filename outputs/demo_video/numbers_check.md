@@ -24,28 +24,45 @@
 | ms_default_pc | 44.7 | ... per_group[default].success_pc |
 | dist_default | 20 | exp2_disturb/groups_seed1000/summary.json per_group[default].successes |
 | dist_default_n | 50 | ... per_group[default].episodes |
+| nopush_default | 24 | exp2_disturb/vs_undisturbed/summary.json [default].succ_undisturbed |
+| rise_push_default | 0.11720200000000001 | ... [default].risk_delta_disturbed_median |
+| rise_nopush_default | 0.1558055 | ... [default].risk_delta_undisturbed_median |
 | ms_A | 115 | exp2_multiseed/summary.json per_group[A].successes |
 | ms_A_n | 150 | ... per_group[A].episodes |
 | ms_A_calls | 28.29 | ... per_group[A].mean_calls_all |
 | ms_A_pc | 76.7 | ... per_group[A].success_pc |
 | dist_A | 34 | exp2_disturb/groups_seed1000/summary.json per_group[A].successes |
 | dist_A_n | 50 | ... per_group[A].episodes |
+| nopush_A | 40 | exp2_disturb/vs_undisturbed/summary.json [A].succ_undisturbed |
+| rise_push_A | 0.12408599999999997 | ... [A].risk_delta_disturbed_median |
+| rise_nopush_A | 0.11852499999999999 | ... [A].risk_delta_undisturbed_median |
 | ms_B | 116 | exp2_multiseed/summary.json per_group[B].successes |
 | ms_B_n | 150 | ... per_group[B].episodes |
 | ms_B_calls | 14.11 | ... per_group[B].mean_calls_all |
 | ms_B_pc | 77.3 | ... per_group[B].success_pc |
 | dist_B | 32 | exp2_disturb/groups_seed1000/summary.json per_group[B].successes |
 | dist_B_n | 50 | ... per_group[B].episodes |
+| nopush_B | 42 | exp2_disturb/vs_undisturbed/summary.json [B].succ_undisturbed |
+| rise_push_B | 0.09885900000000003 | ... [B].risk_delta_disturbed_median |
+| rise_nopush_B | 0.152661 | ... [B].risk_delta_undisturbed_median |
 | ms_C | 111 | exp2_multiseed/summary.json per_group[C].successes |
 | ms_C_n | 150 | ... per_group[C].episodes |
 | ms_C_calls | 7.55 | ... per_group[C].mean_calls_all |
 | ms_C_pc | 74.0 | ... per_group[C].success_pc |
 | dist_C | 31 | exp2_disturb/groups_seed1000/summary.json per_group[C].successes |
 | dist_C_n | 50 | ... per_group[C].episodes |
+| nopush_C | 38 | exp2_disturb/vs_undisturbed/summary.json [C].succ_undisturbed |
+| rise_push_C | 0.08234250000000008 | ... [C].risk_delta_disturbed_median |
+| rise_nopush_C | 0.17192350000000003 | ... [C].risk_delta_undisturbed_median |
 | ms_D | 111 | exp2_multiseed/summary.json per_group[D].successes |
 | ms_D_n | 150 | ... per_group[D].episodes |
 | ms_D_calls | 17.02 | ... per_group[D].mean_calls_all |
 | ms_D_pc | 74.0 | ... per_group[D].success_pc |
 | dist_D | 34 | exp2_disturb/groups_seed1000/summary.json per_group[D].successes |
 | dist_D_n | 50 | ... per_group[D].episodes |
+| nopush_D | 42 | exp2_disturb/vs_undisturbed/summary.json [D].succ_undisturbed |
+| rise_push_D | 0.11562300000000003 | ... [D].risk_delta_disturbed_median |
+| rise_nopush_D | 0.159224 | ... [D].risk_delta_undisturbed_median |
+| push_dfail_Dsucc | 17 | default failed, D succeeded: smolvla_batch_riskShadow_disturb3cm_20261127_050959 vs smolvla_batch_nas20_riskD_disturb3cm_20261127_053843 batch_episodes.csv, scenes 0-49 |
+| push_dsucc_Dfail | 3 | default succeeded, D failed: smolvla_batch_riskShadow_disturb3cm_20261127_050959 vs smolvla_batch_nas20_riskD_disturb3cm_20261127_053843 batch_episodes.csv, scenes 0-49 |
 | gain_pp (A/B/C/D 对默认，最小 / 最大) | 29.3 / 32.6 | 由 ms_*_pc 算 |

@@ -1,7 +1,7 @@
 {
- "host": "udc-aw32-1c1",
- "frames": 1841,
- "seconds": 61.37,
+ "host": "udc-aw32-1c0",
+ "frames": 2001,
+ "seconds": 66.7,
  "fps": 30,
  "size": [
   1280,
@@ -19,7 +19,7 @@
   ],
   [
    "idea",
-   300
+   330
   ],
   [
    "predict",
@@ -27,7 +27,7 @@
   ],
   [
    "push",
-   330
+   400
   ],
   [
    "results",
@@ -35,7 +35,7 @@
   ],
   [
    "end",
-   120
+   180
   ]
  ],
  "selection": {
@@ -44,5 +44,5 @@
   "P_failure": 9,
   "X": 15
  },
- "elapsed_s": 24
+ "elapsed_s": 25
 }
