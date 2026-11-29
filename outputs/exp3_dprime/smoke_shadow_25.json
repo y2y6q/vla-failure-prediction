@@ -1,0 +1,70 @@
+{
+ "run": "smolvla_batch_nas20_riskShadow_intShadow_20261129_104247",
+ "risk_shadow": true,
+ "tau_low": null,
+ "tau_high": null,
+ "episodes": [
+  {
+   "episode": 0,
+   "success": true,
+   "n_steps": 91,
+   "rows_ok": true,
+   "risk_offline_vs_online_max_abs": 4.828906059267668e-06,
+   "rule_mismatch_steps": [],
+   "rule_ok": true,
+   "rule_boundary_steps": 0,
+   "queries": {
+    "risk_jsonl": 5,
+    "shadow_npz": 5,
+    "model_queries": 5,
+    "forced": 0
+   },
+   "queries_ok": true,
+   "shadow_ms_median": 434.2100830078125
+  },
+  {
+   "episode": 1,
+   "success": false,
+   "n_steps": 280,
+   "rows_ok": true,
+   "risk_offline_vs_online_max_abs": 5.027179718064545e-06,
+   "rule_mismatch_steps": [],
+   "rule_ok": true,
+   "rule_boundary_steps": 0,
+   "queries": {
+    "risk_jsonl": 14,
+    "shadow_npz": 14,
+    "model_queries": 14,
+    "forced": 0
+   },
+   "queries_ok": true,
+   "shadow_ms_median": 436.3974609375
+  }
+ ],
+ "all_rows_ok": true,
+ "all_rule_ok": true,
+ "all_queries_ok": true,
+ "risk_offline_vs_online_max_abs": 5.027179718064545e-06,
+ "successes": 1,
+ "per_episode_all": {
+  "n": 2,
+  "model_queries": 9.5,
+  "forced_queries": 0.0,
+  "steps": 185.5
+ },
+ "per_episode_success": {
+  "n": 1,
+  "model_queries": 5.0,
+  "forced_queries": 0.0,
+  "steps": 91.0
+ },
+ "per_episode_failure": {
+  "n": 1,
+  "model_queries": 14.0,
+  "forced_queries": 0.0,
+  "steps": 280.0
+ },
+ "auroc_max": 1.0,
+ "auroc_early": 0.75,
+ "shadow_ms_median_of_episodes": 435.30377197265625
+}

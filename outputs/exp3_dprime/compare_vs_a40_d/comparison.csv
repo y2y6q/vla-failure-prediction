@@ -1,0 +1,4 @@
+run,group,gpu,n_action_steps,episodes,successes,success_pc,success_ci95_pc,mean_steps_all,mean_steps_success,mean_wall_s_per_episode,mean_vla_calls,vla_calls_source,timeouts,Missed Grasp,Dropped Object,Wrong Placement,Other/Unclear,vs_ref_b_ref_ok_run_fail,vs_ref_c_ref_fail_run_ok,mcnemar_p,same_success_and_steps_as_ref
+smolvla_batch_nas20_riskShadow_intShadow_20261129_104935,20（只记内部特征风险）,RTX 3090,20,50,38,76.0,62.6-85.7,140.0,95.7,73.2,7.26,counted by 07a,12,5,1,6,0,5,1,0.22,13
+smolvla_batch_nas20_riskD_intShadow_20261129_115139,20，内部特征风险高时提前（D′ 组）,RTX 3090,20,50,38,76.0,62.6-85.7,140.2,96.0,77.0,18.42,counted by 07a,12,6,0,6,0,5,1,0.22,12
+smolvla_batch_nas20_riskD_20261126_211743,20，风险高时提前（D 组）,A40,20,50,42,84.0,71.5-91.7,126.3,97.0,11.5,14.24,counted by 07a,8,5,0,3,0,,,,

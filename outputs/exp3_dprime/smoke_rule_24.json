@@ -1,0 +1,82 @@
+{
+  "run": "smolvla_batch_nas20_riskD_intShadow_20261129_104652",
+  "offline": "/scratch/sdr3dd/vla_internal_none",
+  "ref": null,
+  "episodes": [
+    {
+      "episode": 0,
+      "n_steps": 91,
+      "success": true,
+      "noise_tag_ok": true,
+      "rows_ok": true,
+      "queries": {
+        "queried_steps": 19,
+        "q_feat": 19,
+        "model_queries": 19,
+        "q_steps_head": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35
+        ]
+      },
+      "queries_ok": true,
+      "exec_vs_parquet_max_abs": 0.0,
+      "csv_agrees": true,
+      "online_vs_offline": "missing /scratch/sdr3dd/vla_internal_none/smolvla_batch_nas20_riskD_intShadow_20261129_104652/episode_000.npz",
+      "query_vs_shadow_cos": {
+        "p0": 0.990317,
+        "p50": 0.995292,
+        "p90": 0.996206,
+        "p100": 0.996876
+      },
+      "shadow_ms": {
+        "p50": 444.070618,
+        "p90": 447.39035,
+        "sum_s": 40.8
+      }
+    },
+    {
+      "episode": 1,
+      "n_steps": 106,
+      "success": true,
+      "noise_tag_ok": true,
+      "rows_ok": true,
+      "queries": {
+        "queried_steps": 22,
+        "q_feat": 22,
+        "model_queries": 22,
+        "q_steps_head": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35
+        ]
+      },
+      "queries_ok": true,
+      "exec_vs_parquet_max_abs": 0.0,
+      "csv_agrees": true,
+      "online_vs_offline": "missing /scratch/sdr3dd/vla_internal_none/smolvla_batch_nas20_riskD_intShadow_20261129_104652/episode_001.npz",
+      "query_vs_shadow_cos": {
+        "p0": 0.992609,
+        "p50": 0.995431,
+        "p90": 0.996622,
+        "p100": 0.997178
+      },
+      "shadow_ms": {
+        "p50": 442.067963,
+        "p90": 444.015091,
+        "sum_s": 46.9
+      }
+    }
+  ],
+  "all_bookkeeping_ok": true
+}

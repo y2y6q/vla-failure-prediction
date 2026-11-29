@@ -48,6 +48,9 @@ over seeds.
               /scratch/$USER/vla_features_riskD /scratch/$USER/vla_features_sig8 \
         --out outputs/exp3_internal --scores /scratch/$USER/vla_exp3_scores
 Writes metrics.json, summary.md and episodes.csv to --out; every risk curve to --scores/curves.npz.
+With --save-models DIR (D', docs/plan_2026-11-29_dprime.md) it also saves every (fold, seed) MLP head with its z-score
+mean / std, for 07a's online risk; e.g. --methods int_mlp --save-models /scratch/$USER/vla_exp3_models with another
+--out / --scores, then compare the curves with the full run's (the seeds, folds and data are the same).
 """
 from __future__ import annotations
 
@@ -290,6 +293,10 @@ def main() -> None:
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--boot", type=int, default=1000)
+    ap.add_argument("--save-models", type=Path, default=None,
+                    help="also save every (fold, seed) MLP head (int_mlp / cnn_mlp) with its z-score stats, for 07a's "
+                         "online risk (D', docs/plan_2026-11-29_dprime.md): <dir>/<method>_fold{f}_seed{s}.pt and "
+                         "<dir>/index.json")
     a = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -309,6 +316,9 @@ def main() -> None:
     fold_of = {int(s): i // (N_SCENES // N_FOLDS) for i, s in enumerate(perm)}
     for e in eps:
         e["fold"] = fold_of[e["scene"]]
+    saved = []
+    if a.save_models:
+        a.save_models.mkdir(parents=True, exist_ok=True)
     print(f"[data] {len(run_dirs)} runs, {len(main_eps)} undisturbed episodes ({sum(e['label'] for e in main_eps)} "
           f"failures), {len(dist_eps)} disturbed ({sum(e['label'] for e in dist_eps)} failures); "
           f"internal {main_eps[0]['int'].shape[1]}-d ({a.internal_agg}), cnn {main_eps[0]['cnn'].shape[1]}-d; "
@@ -362,11 +372,33 @@ def main() -> None:
                                           device, a.epochs, a.batch, a.lr)
                     put(m, s, predict(model, xs_va, device, head == "safe"),
                         predict(model, xs_te, device, head == "safe"))
+                    if a.save_models and head == "mlp":
+                        p = a.save_models / f"{m}_fold{f}_seed{s}.pt"
+                        torch.save({"kind": "mlp", "method": m, "feature": key,
+                                    "internal_agg": a.internal_agg if key == "int" else None,
+                                    "d_in": int(xs_tr[0].shape[1]), "fold": f, "val_fold": v, "seed": s,
+                                    "train_seed": 1000 * f + s, "best_epoch": h["best_epoch"],
+                                    "val_early_auroc": h["val_early_auroc"],
+                                    "val_tau": float(taus[m][s][te_idx[0]]) if te_idx else None,
+                                    "state_dict": {k: t.detach().cpu() for k, t in model.state_dict().items()},
+                                    "norm_mean": nm.mean.astype(np.float32), "norm_std": nm.std.astype(np.float32),
+                                    "test_scenes": sorted({e["scene"] for e in te})}, p)
+                        saved.append(p.name)
                     train_log.append({"method": m, "fold": f, "seed": s, "best_epoch": h["best_epoch"],
                                       "val_early_auroc": h["val_early_auroc"], "train_s": round(time.time() - t1, 1),
                                       "history": h["history"]})
                     print(f"[fold {f}] {m} seed {s}: epoch {h['best_epoch']}, val early AUROC "
                           f"{h['val_early_auroc']:.3f}, {time.time() - t1:.0f}s", flush=True)
+
+    if a.save_models:
+        (a.save_models / "index.json").write_text(json.dumps({
+            "models": saved, "fold_of_scene": {str(k): v for k, v in sorted(fold_of.items())},
+            "fold_rule": "numpy default_rng(0).permutation(50), cut into 5 folds of 10; test fold f, validation "
+                         "fold (f + 1) % 5, the other three train",
+            "internal_agg": a.internal_agg, "runs": [d.name for d in run_dirs], "seeds": a.seeds,
+            "epochs": a.epochs, "batch": a.batch, "lr": a.lr, "torch": torch.__version__, "device": str(device)},
+            indent=1) + "\n", encoding="utf-8")
+        print(f"[save] {len(saved)} models -> {a.save_models}", flush=True)
 
     # ---------------------------------------------------------------- metrics
     n_main = len(main_eps)

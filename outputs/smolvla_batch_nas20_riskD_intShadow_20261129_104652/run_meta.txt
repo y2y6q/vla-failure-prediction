@@ -1,0 +1,5 @@
+date=2026-11-29T10:46:52-05:00 host=udc-an28-18 MUJOCO_GL=egl TASK_ID=8 SEED=1000 N_EPISODES=2 N_ACTION_STEPS=20 SIGNAL_SAMPLES=0 RISK_CONFIG=outputs/exp3_dprime/risk_config_smoke_zero.json RISK_SHADOW=0 RISK_SAVE_FRAMES=0 DISTURB_CM=none DISTURB_RADIUS=none DISTURB_TRACE=0 INTERNAL_SHADOW=1 INTERNAL_NLOSS=8
+slurm_job=23618178 repo_commit=35ae2b1
+lerobot 0.7.1 torch 2.14.1+cu126
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 3090, 20 MiB, 24576 MiB

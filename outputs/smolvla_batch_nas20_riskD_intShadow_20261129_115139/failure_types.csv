@@ -1,0 +1,13 @@
+episode,T,timeout,auto_category,auto_reason,type_04,subtype_04,first_close_t,first_close_dz_m,first_empty_close_t,first_stable_hold_t,hold_endings,first_goal_release_t,reached_goal_holding,final_in_goal,final_holding,final_width_m,n_close_cmds,flags_04,reviewer_category,visual_note,agree,adjudicated_category,adjudication_note,final_category
+2,280,True,Missed Grasp,no stable lifted hold (state only),grasp_failure,empty_close,47,0.0181,61,,,,True,False,True,0.0097,16,regrasp,,,,,,Missed Grasp
+4,280,True,Missed Grasp,no stable lifted hold (state only),grasp_failure,empty_close,50,-0.0155,64,,,,False,False,False,0.001,2,regrasp,,,,,,Missed Grasp
+12,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=98",place_failure,released_at_goal,48,-0.0066,,57,open@98,98,True,False,False,0.0799,3,regrasp,,,,,,Wrong Placement
+21,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=106",place_failure,released_at_goal,49,-0.0168,,57,open@106;end@279,106,True,True,True,0.0045,4,regrasp,,,,,,Wrong Placement
+28,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=101",place_failure,released_at_goal,49,-0.0123,233,57,open@101,101,True,False,False,0.0782,3,regrasp,,,,,,Wrong Placement
+29,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=108",place_failure,released_at_goal,50,-0.0114,,60,open@108,108,True,True,False,0.0798,3,regrasp,,,,,,Wrong Placement
+33,280,True,Missed Grasp,no stable lifted hold (state only),grasp_failure,empty_close,48,-0.0039,62,,,,False,True,False,0.001,1,,,,,,,Missed Grasp
+41,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=92",place_failure,released_at_goal,48,0.0017,,56,open@92,92,True,False,False,0.0799,1,,,,,,,Wrong Placement
+43,280,True,Missed Grasp,no stable lifted hold (state only),grasp_failure,empty_close,48,0.0164,62,,,,False,True,False,0.001,3,regrasp,,,,,,Missed Grasp
+44,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=105",place_failure,released_at_goal,51,-0.0061,,64,open@105,105,True,False,False,0.0799,1,,,,,,,Wrong Placement
+46,280,True,Missed Grasp,no stable lifted hold (state only),grasp_failure,empty_close,48,0.0022,62,,,,True,True,False,0.0023,6,regrasp,,,,,,Missed Grasp
+47,280,True,Missed Grasp,no stable lifted hold (state only),grasp_failure,empty_close,50,0.017,64,,,,False,False,True,0.0036,11,regrasp,,,,,,Missed Grasp

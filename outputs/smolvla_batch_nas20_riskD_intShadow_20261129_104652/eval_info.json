@@ -1,0 +1,61 @@
+{
+  "per_task": [
+    {
+      "task_group": "libero_spatial",
+      "task_id": 8,
+      "metrics": {
+        "sum_rewards": [
+          1.0,
+          1.0
+        ],
+        "max_rewards": [
+          1.0,
+          1.0
+        ],
+        "successes": [
+          true,
+          true
+        ],
+        "video_paths": [],
+        "predicted_video_paths": []
+      },
+      "n_episodes": 2,
+      "n_success": 2,
+      "pc_success": 100.0,
+      "pc_success_ci95": [
+        34.23802275066532,
+        100.0
+      ]
+    }
+  ],
+  "per_group": {
+    "libero_spatial": {
+      "avg_sum_reward": 1.0,
+      "avg_max_reward": 1.0,
+      "pc_success": 100.0,
+      "n_episodes": 2,
+      "n_success": 2,
+      "pc_success_ci95": [
+        34.23802275066532,
+        100.0
+      ],
+      "video_paths": [],
+      "predicted_video_paths": []
+    }
+  },
+  "overall": {
+    "avg_sum_reward": 1.0,
+    "avg_max_reward": 1.0,
+    "pc_success": 100.0,
+    "n_episodes": 2,
+    "n_success": 2,
+    "pc_success_ci95": [
+      34.23802275066532,
+      100.0
+    ],
+    "eval_s": 119.46999216079712,
+    "eval_ep_s": 59.73499643802643,
+    "video_paths": [],
+    "predicted_video_paths": []
+  }
+}

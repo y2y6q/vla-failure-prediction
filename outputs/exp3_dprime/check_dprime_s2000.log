@@ -1,0 +1,41 @@
+{
+ "run": "smolvla_batch_nas20_riskD_intShadow_s2000_20261129_141310",
+ "risk_shadow": false,
+ "tau_low": 0.17415999999999998,
+ "tau_high": 0.3823660000000002,
+ "all_rows_ok": true,
+ "all_rule_ok": true,
+ "all_queries_ok": true,
+ "risk_offline_vs_online_max_abs": 5.029964447067492e-06,
+ "successes": 39,
+ "per_episode_all": {
+  "n": 50,
+  "model_queries": 17.44,
+  "forced_queries": 14.62,
+  "steps": 137.34,
+  "band_high": 0.227,
+  "band_mid": 0.32,
+  "band_low": 0.453
+ },
+ "per_episode_success": {
+  "n": 39,
+  "model_queries": 8.41,
+  "forced_queries": 5.359,
+  "steps": 97.103,
+  "band_high": 0.07,
+  "band_mid": 0.377,
+  "band_low": 0.553
+ },
+ "per_episode_failure": {
+  "n": 11,
+  "model_queries": 49.455,
+  "forced_queries": 47.455,
+  "steps": 280.0,
+  "band_high": 0.785,
+  "band_mid": 0.118,
+  "band_low": 0.097
+ },
+ "auroc_max": 1.0,
+ "auroc_early": 0.7237762237762237,
+ "shadow_ms_median_of_episodes": 436.2380828857422
+}

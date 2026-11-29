@@ -1,0 +1,56 @@
+{
+  "reference": "outputs/smolvla_batch_nas20_riskShadow_intShadow_s3000_20261129_125725",
+  "runs": [
+    "outputs/smolvla_batch_nas20_riskD_intShadow_s3000_20261129_141310"
+  ],
+  "rows": [
+    {
+      "run": "smolvla_batch_nas20_riskShadow_intShadow_s3000_20261129_125725",
+      "group": "20\uff08\u53ea\u8bb0\u5185\u90e8\u7279\u5f81\u98ce\u9669\uff09",
+      "gpu": "RTX 3090",
+      "n_action_steps": 20,
+      "episodes": 50,
+      "successes": 34,
+      "success_pc": 68.0,
+      "success_ci95_pc": "54.2-79.2",
+      "mean_steps_all": 153.5,
+      "mean_steps_success": 93.9,
+      "mean_wall_s_per_episode": 89.4,
+      "mean_vla_calls": 7.9,
+      "vla_calls_source": "counted by 07a",
+      "timeouts": 16,
+      "Missed Grasp": 6,
+      "Dropped Object": 0,
+      "Wrong Placement": 10,
+      "Other/Unclear": 0,
+      "vs_ref_b_ref_ok_run_fail": "",
+      "vs_ref_c_ref_fail_run_ok": "",
+      "mcnemar_p": "",
+      "same_success_and_steps_as_ref": ""
+    },
+    {
+      "run": "smolvla_batch_nas20_riskD_intShadow_s3000_20261129_141310",
+      "group": "20\uff0c\u5185\u90e8\u7279\u5f81\u98ce\u9669\u9ad8\u65f6\u63d0\u524d\uff08D\u2032 \u7ec4\uff09",
+      "gpu": "RTX 3090",
+      "n_action_steps": 20,
+      "episodes": 50,
+      "successes": 35,
+      "success_pc": 70.0,
+      "success_ci95_pc": "56.2-80.9",
+      "mean_steps_all": 152.3,
+      "mean_steps_success": 97.5,
+      "mean_wall_s_per_episode": 92.5,
+      "mean_vla_calls": 21.18,
+      "vla_calls_source": "counted by 07a",
+      "timeouts": 15,
+      "Missed Grasp": 6,
+      "Dropped Object": 0,
+      "Wrong Placement": 9,
+      "Other/Unclear": 0,
+      "vs_ref_b_ref_ok_run_fail": 4,
+      "vs_ref_c_ref_fail_run_ok": 5,
+      "mcnemar_p": "1",
+      "same_success_and_steps_as_ref": 15
+    }
+  ]
+}

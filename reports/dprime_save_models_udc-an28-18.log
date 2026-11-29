@@ -1,0 +1,24 @@
+[data] 28 runs, 1150 undisturbed episodes (339 failures), 250 disturbed (99 failures); internal 720-d (mean), cnn 1032-d; 9s
+[fold 0] train 690 (200 fail), val 230 (fold 1), test 280
+[fold 0] int_mlp seed 0: epoch 8, val early AUROC 0.730, 7s
+[fold 0] int_mlp seed 1: epoch 10, val early AUROC 0.734, 4s
+[fold 0] int_mlp seed 2: epoch 4, val early AUROC 0.734, 4s
+[fold 1] train 690 (192 fail), val 230 (fold 2), test 280
+[fold 1] int_mlp seed 0: epoch 29, val early AUROC 0.670, 4s
+[fold 1] int_mlp seed 1: epoch 29, val early AUROC 0.690, 4s
+[fold 1] int_mlp seed 2: epoch 22, val early AUROC 0.690, 4s
+[fold 2] train 690 (229 fail), val 230 (fold 3), test 280
+[fold 2] int_mlp seed 0: epoch 0, val early AUROC 0.662, 4s
+[fold 2] int_mlp seed 1: epoch 2, val early AUROC 0.563, 4s
+[fold 2] int_mlp seed 2: epoch 1, val early AUROC 0.610, 4s
+[fold 3] train 690 (210 fail), val 230 (fold 4), test 280
+[fold 3] int_mlp seed 0: epoch 2, val early AUROC 0.792, 4s
+[fold 3] int_mlp seed 1: epoch 28, val early AUROC 0.776, 4s
+[fold 3] int_mlp seed 2: epoch 8, val early AUROC 0.774, 4s
+[fold 4] train 690 (186 fail), val 230 (fold 0), test 280
+[fold 4] int_mlp seed 0: epoch 0, val early AUROC 0.824, 4s
+[fold 4] int_mlp seed 1: epoch 0, val early AUROC 0.838, 4s
+[fold 4] int_mlp seed 2: epoch 0, val early AUROC 0.817, 4s
+[save] 15 models -> /scratch/sdr3dd/vla_exp3_models
+[int_mlp] all: AUROC 0.987 early 0.686 rec/fpr 1.00/0.10; disturbed_all: AUROC 0.962 early 0.638 rec/fpr 1.00/0.19
+[done] 90s -> outputs/exp3_dprime/int_mlp_rerun

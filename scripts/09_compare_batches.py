@@ -14,7 +14,8 @@ step count as the reference (a replay check when the run should reproduce the re
     python scripts/09_compare_batches.py --ref outputs/smolvla_batch_<ts> \
         --runs outputs/smolvla_batch_nas5_<ts> outputs/smolvla_batch_nas10_<ts> ... --out outputs/exp2_no_disturbance
 Writes comparison.csv, comparison.json and comparison.md (a table to paste into the README or paper) to --out.
-Reads only files that are in git (batch_summary.json, batch_episodes.csv, failure_types_summary.json).
+Reads only files that are in git (batch_summary.json, batch_episodes.csv, failure_types_summary.json, and the
+risk_config.json of risk runs, for the group label).
 """
 from __future__ import annotations
 
@@ -75,15 +76,24 @@ def condition_of(run: Path) -> str:
     return f"碗移动 {m.group(1)} cm" if float(m.group(1)) > 0 else "扰动只记录、不移动"
 
 
+def risk_kind(run: Path) -> str | None:
+    """The risk config's kind ("internal_mlp" for D', 25_dprime.py; None for Exp 1's CNN-feature MLP)."""
+    p = run / "risk_config.json"
+    return json.loads(p.read_text(encoding="utf-8")).get("kind") if p.exists() else None
+
+
 def label_of(d: dict) -> str:
-    """Group label from the run folder's tags (07 adds sigK_ / riskD_ / riskShadow_ / disturbXcm_ to the name)."""
+    """Group label from the run folder's tags (07 adds sigK_ / riskD_ / riskShadow_ / disturbXcm_ to the name), and
+    for risk runs whose risk_config.json says "kind": "internal_mlp", that the risk came from SmolVLA's internal
+    features (D' and its calibration run C')."""
     name, nas = d["run"].name, d["summary"]["policy_n_action_steps"]
     cond = condition_of(d["run"])
     cond = f"；{cond}" if cond else ""
+    internal = risk_kind(d["run"]) == "internal_mlp"
     if "_riskD_" in name:
-        return f"{nas}，风险高时提前（D 组{cond}）"
+        return f"{nas}，内部特征风险高时提前（D′ 组{cond}）" if internal else f"{nas}，风险高时提前（D 组{cond}）"
     if "_riskShadow_" in name:
-        return f"{nas}（只记风险{cond}）"
+        return f"{nas}（只记内部特征风险{cond}）" if internal else f"{nas}（只记风险{cond}）"
     if "_sig" in name:
         return f"{nas}（带信号{cond}）"
     return f"{nas}（{cond[1:]}）" if cond else str(nas)

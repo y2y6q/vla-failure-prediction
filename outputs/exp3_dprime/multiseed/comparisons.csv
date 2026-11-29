@@ -1,0 +1,2 @@
+comparison,seeds,x_successes,y_successes,pairs,b_y_ok_x_fail,c_y_fail_x_ok,mcnemar_p,holm_p,diff_pc,scene_bootstrap95_pc,significant,scenes_where_x_better,scenes_where_y_better,per_seed_b_c
+D vs C,1000 2000 3000,112,108,150,6,10,0.454498291015625,0.454498291015625,2.7,-3.3 to 8.7,False,9,5,"{""1000"": [0, 0], ""2000"": [2, 5], ""3000"": [4, 5]}"

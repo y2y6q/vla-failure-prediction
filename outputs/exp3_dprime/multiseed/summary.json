@@ -1,0 +1,690 @@
+{
+  "runs": {
+    "C seed 1000": "outputs/smolvla_batch_nas20_riskShadow_intShadow_20261129_104935",
+    "C seed 2000": "outputs/smolvla_batch_nas20_riskShadow_intShadow_s2000_20261129_125725",
+    "C seed 3000": "outputs/smolvla_batch_nas20_riskShadow_intShadow_s3000_20261129_125725",
+    "D seed 1000": "outputs/smolvla_batch_nas20_riskD_intShadow_20261129_115139",
+    "D seed 2000": "outputs/smolvla_batch_nas20_riskD_intShadow_s2000_20261129_141310",
+    "D seed 3000": "outputs/smolvla_batch_nas20_riskD_intShadow_s3000_20261129_141310"
+  },
+  "condition": "\u65e0\u6270\u52a8",
+  "seeds": [
+    1000,
+    2000,
+    3000
+  ],
+  "groups": [
+    "C",
+    "D"
+  ],
+  "gpus": [
+    "RTX 3090"
+  ],
+  "episodes_per_run": 50,
+  "bootstrap": {
+    "replicates": 10000,
+    "rng_seed": 0,
+    "unit": "initial scene (all its seeds together)"
+  },
+  "per_run": [
+    {
+      "group": "C",
+      "seed": 1000,
+      "run": "smolvla_batch_nas20_riskShadow_intShadow_20261129_104935",
+      "gpu": "RTX 3090",
+      "episodes": 50,
+      "successes": 38,
+      "mean_steps_all": 140.0,
+      "mean_steps_success": 95.7,
+      "mean_calls_all": 7.26,
+      "mean_calls_success": 5.13,
+      "mean_calls_failure": 14.0,
+      "Missed Grasp": 5,
+      "Dropped Object": 1,
+      "Wrong Placement": 6,
+      "Other/Unclear": 0
+    },
+    {
+      "group": "C",
+      "seed": 2000,
+      "run": "smolvla_batch_nas20_riskShadow_intShadow_s2000_20261129_125725",
+      "gpu": "RTX 3090",
+      "episodes": 50,
+      "successes": 36,
+      "mean_steps_all": 151.1,
+      "mean_steps_success": 101.0,
+      "mean_calls_all": 7.8,
+      "mean_calls_success": 5.39,
+      "mean_calls_failure": 14.0,
+      "Missed Grasp": 6,
+      "Dropped Object": 0,
+      "Wrong Placement": 8,
+      "Other/Unclear": 0
+    },
+    {
+      "group": "C",
+      "seed": 3000,
+      "run": "smolvla_batch_nas20_riskShadow_intShadow_s3000_20261129_125725",
+      "gpu": "RTX 3090",
+      "episodes": 50,
+      "successes": 34,
+      "mean_steps_all": 153.5,
+      "mean_steps_success": 93.9,
+      "mean_calls_all": 7.9,
+      "mean_calls_success": 5.03,
+      "mean_calls_failure": 14.0,
+      "Missed Grasp": 6,
+      "Dropped Object": 0,
+      "Wrong Placement": 10,
+      "Other/Unclear": 0
+    },
+    {
+      "group": "D",
+      "seed": 1000,
+      "run": "smolvla_batch_nas20_riskD_intShadow_20261129_115139",
+      "gpu": "RTX 3090",
+      "episodes": 50,
+      "successes": 38,
+      "mean_steps_all": 140.2,
+      "mean_steps_success": 96.0,
+      "mean_calls_all": 18.42,
+      "mean_calls_success": 8.79,
+      "mean_calls_failure": 48.92,
+      "Missed Grasp": 6,
+      "Dropped Object": 0,
+      "Wrong Placement": 6,
+      "Other/Unclear": 0
+    },
+    {
+      "group": "D",
+      "seed": 2000,
+      "run": "smolvla_batch_nas20_riskD_intShadow_s2000_20261129_141310",
+      "gpu": "RTX 3090",
+      "episodes": 50,
+      "successes": 39,
+      "mean_steps_all": 137.3,
+      "mean_steps_success": 97.1,
+      "mean_calls_all": 17.44,
+      "mean_calls_success": 8.41,
+      "mean_calls_failure": 49.45,
+      "Missed Grasp": 5,
+      "Dropped Object": 0,
+      "Wrong Placement": 6,
+      "Other/Unclear": 0
+    },
+    {
+      "group": "D",
+      "seed": 3000,
+      "run": "smolvla_batch_nas20_riskD_intShadow_s3000_20261129_141310",
+      "gpu": "RTX 3090",
+      "episodes": 50,
+      "successes": 35,
+      "mean_steps_all": 152.3,
+      "mean_steps_success": 97.5,
+      "mean_calls_all": 21.18,
+      "mean_calls_success": 9.23,
+      "mean_calls_failure": 49.07,
+      "Missed Grasp": 6,
+      "Dropped Object": 0,
+      "Wrong Placement": 9,
+      "Other/Unclear": 0
+    }
+  ],
+  "per_group": [
+    {
+      "group": "C",
+      "seeds": [
+        1000,
+        2000,
+        3000
+      ],
+      "per_seed": {
+        "1000": 38,
+        "2000": 36,
+        "3000": 34
+      },
+      "successes": 108,
+      "episodes": 150,
+      "success_pc": 72.0,
+      "wilson95_pc_ignoring_scene_clusters": [
+        64.3,
+        78.6
+      ],
+      "mean_steps_all": 148.2,
+      "mean_steps_success": 96.9,
+      "mean_calls_all": 7.65,
+      "mean_calls_success": 5.19,
+      "mean_calls_failure": 14.0,
+      "failure_types": {
+        "Missed Grasp": 17,
+        "Dropped Object": 1,
+        "Wrong Placement": 24,
+        "Other/Unclear": 0
+      }
+    },
+    {
+      "group": "D",
+      "seeds": [
+        1000,
+        2000,
+        3000
+      ],
+      "per_seed": {
+        "1000": 38,
+        "2000": 39,
+        "3000": 35
+      },
+      "successes": 112,
+      "episodes": 150,
+      "success_pc": 74.7,
+      "wilson95_pc_ignoring_scene_clusters": [
+        67.2,
+        81.0
+      ],
+      "mean_steps_all": 143.3,
+      "mean_steps_success": 96.9,
+      "mean_calls_all": 19.01,
+      "mean_calls_success": 8.79,
+      "mean_calls_failure": 49.13,
+      "failure_types": {
+        "Missed Grasp": 17,
+        "Dropped Object": 0,
+        "Wrong Placement": 21,
+        "Other/Unclear": 0
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison": "D vs C",
+      "x": "D",
+      "y": "C",
+      "seeds": [
+        1000,
+        2000,
+        3000
+      ],
+      "per_seed_b_c": {
+        "1000": [
+          0,
+          0
+        ],
+        "2000": [
+          2,
+          5
+        ],
+        "3000": [
+          4,
+          5
+        ]
+      },
+      "x_successes": 112,
+      "y_successes": 108,
+      "pairs": 150,
+      "b_y_ok_x_fail": 6,
+      "c_y_fail_x_ok": 10,
+      "mcnemar_p": 0.454498291015625,
+      "diff_pc": 2.7,
+      "scene_bootstrap95_pc": [
+        -3.3,
+        8.7
+      ],
+      "scenes_where_x_better": 9,
+      "scenes_where_y_better": 5,
+      "holm_p": 0.454498291015625,
+      "significant": false
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 0,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 1,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 2,
+      "C": 0,
+      "C_of": 3,
+      "D": 0,
+      "D_of": 3,
+      "total": 0,
+      "of": 6
+    },
+    {
+      "scene": 3,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 4,
+      "C": 0,
+      "C_of": 3,
+      "D": 0,
+      "D_of": 3,
+      "total": 0,
+      "of": 6
+    },
+    {
+      "scene": 5,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 6,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 7,
+      "C": 2,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 5,
+      "of": 6
+    },
+    {
+      "scene": 8,
+      "C": 3,
+      "C_of": 3,
+      "D": 2,
+      "D_of": 3,
+      "total": 5,
+      "of": 6
+    },
+    {
+      "scene": 9,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 10,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 11,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 12,
+      "C": 1,
+      "C_of": 3,
+      "D": 1,
+      "D_of": 3,
+      "total": 2,
+      "of": 6
+    },
+    {
+      "scene": 13,
+      "C": 1,
+      "C_of": 3,
+      "D": 2,
+      "D_of": 3,
+      "total": 3,
+      "of": 6
+    },
+    {
+      "scene": 14,
+      "C": 1,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 4,
+      "of": 6
+    },
+    {
+      "scene": 15,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 16,
+      "C": 2,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 5,
+      "of": 6
+    },
+    {
+      "scene": 17,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 18,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 19,
+      "C": 1,
+      "C_of": 3,
+      "D": 2,
+      "D_of": 3,
+      "total": 3,
+      "of": 6
+    },
+    {
+      "scene": 20,
+      "C": 3,
+      "C_of": 3,
+      "D": 2,
+      "D_of": 3,
+      "total": 5,
+      "of": 6
+    },
+    {
+      "scene": 21,
+      "C": 2,
+      "C_of": 3,
+      "D": 0,
+      "D_of": 3,
+      "total": 2,
+      "of": 6
+    },
+    {
+      "scene": 22,
+      "C": 1,
+      "C_of": 3,
+      "D": 2,
+      "D_of": 3,
+      "total": 3,
+      "of": 6
+    },
+    {
+      "scene": 23,
+      "C": 3,
+      "C_of": 3,
+      "D": 2,
+      "D_of": 3,
+      "total": 5,
+      "of": 6
+    },
+    {
+      "scene": 24,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 25,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 26,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 27,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 28,
+      "C": 1,
+      "C_of": 3,
+      "D": 2,
+      "D_of": 3,
+      "total": 3,
+      "of": 6
+    },
+    {
+      "scene": 29,
+      "C": 0,
+      "C_of": 3,
+      "D": 0,
+      "D_of": 3,
+      "total": 0,
+      "of": 6
+    },
+    {
+      "scene": 30,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 31,
+      "C": 2,
+      "C_of": 3,
+      "D": 1,
+      "D_of": 3,
+      "total": 3,
+      "of": 6
+    },
+    {
+      "scene": 32,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 33,
+      "C": 0,
+      "C_of": 3,
+      "D": 0,
+      "D_of": 3,
+      "total": 0,
+      "of": 6
+    },
+    {
+      "scene": 34,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 35,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 36,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 37,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 38,
+      "C": 2,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 5,
+      "of": 6
+    },
+    {
+      "scene": 39,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 40,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 41,
+      "C": 0,
+      "C_of": 3,
+      "D": 1,
+      "D_of": 3,
+      "total": 1,
+      "of": 6
+    },
+    {
+      "scene": 42,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 43,
+      "C": 2,
+      "C_of": 3,
+      "D": 2,
+      "D_of": 3,
+      "total": 4,
+      "of": 6
+    },
+    {
+      "scene": 44,
+      "C": 1,
+      "C_of": 3,
+      "D": 1,
+      "D_of": 3,
+      "total": 2,
+      "of": 6
+    },
+    {
+      "scene": 45,
+      "C": 2,
+      "C_of": 3,
+      "D": 2,
+      "D_of": 3,
+      "total": 4,
+      "of": 6
+    },
+    {
+      "scene": 46,
+      "C": 0,
+      "C_of": 3,
+      "D": 0,
+      "D_of": 3,
+      "total": 0,
+      "of": 6
+    },
+    {
+      "scene": 47,
+      "C": 0,
+      "C_of": 3,
+      "D": 0,
+      "D_of": 3,
+      "total": 0,
+      "of": 6
+    },
+    {
+      "scene": 48,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    },
+    {
+      "scene": 49,
+      "C": 3,
+      "C_of": 3,
+      "D": 3,
+      "D_of": 3,
+      "total": 6,
+      "of": 6
+    }
+  ]
+}

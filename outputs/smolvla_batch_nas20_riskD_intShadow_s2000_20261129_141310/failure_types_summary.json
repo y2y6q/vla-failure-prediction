@@ -1,0 +1,46 @@
+{
+  "run_dir": "outputs/smolvla_batch_nas20_riskD_intShadow_s2000_20261129_141310",
+  "n_failures": 11,
+  "n_timeout": 11,
+  "auto_counts": {
+    "Missed Grasp": 5,
+    "Dropped Object": 0,
+    "Wrong Placement": 6,
+    "Other/Unclear": 0
+  },
+  "reviewer_counts": null,
+  "n_reviewed": 0,
+  "n_agree": 0,
+  "disagreements": [],
+  "final_counts": {
+    "Missed Grasp": 5,
+    "Dropped Object": 0,
+    "Wrong Placement": 6,
+    "Other/Unclear": 0
+  },
+  "frame_sheets": {},
+  "subtypes_04": {
+    "grasp_failure/empty_close": 5,
+    "place_failure/released_at_goal": 6
+  },
+  "reference_from_successes": {
+    "success_close_z_median": 0.9327839612960815,
+    "goal_center_xy": [
+      0.05134639889001846,
+      0.15381349623203278
+    ],
+    "goal_radius": 0.09333807401622671,
+    "goal_z_max": 0.9888202238082886,
+    "workspace_lo": [
+      -0.3681721776723862,
+      -0.168714414909482,
+      0.7603686809539795
+    ],
+    "workspace_hi": [
+      0.2503059819340706,
+      0.4668405890464783,
+      1.345536971092224
+    ],
+    "n_success_used": 39
+  }
+}

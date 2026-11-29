@@ -1,0 +1,12 @@
+episode,T,timeout,auto_category,auto_reason,type_04,subtype_04,first_close_t,first_close_dz_m,first_empty_close_t,first_stable_hold_t,hold_endings,first_goal_release_t,reached_goal_holding,final_in_goal,final_holding,final_width_m,n_close_cmds,flags_04,reviewer_category,visual_note,agree,adjudicated_category,adjudication_note,final_category
+2,280,True,Missed Grasp,no stable lifted hold (state only),grasp_failure,empty_close,49,0.0183,63,,,,True,False,False,0.001,10,regrasp,,,,,,Missed Grasp
+4,280,True,Missed Grasp,no stable lifted hold (state only),grasp_failure,empty_close,50,-0.0176,64,,,,False,False,False,0.0011,5,regrasp,,,,,,Missed Grasp
+19,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=102",place_failure,released_at_goal,49,-0.0145,,57,open@102,102,True,False,False,0.0798,2,regrasp,,,,,,Wrong Placement
+21,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=100",place_failure,released_at_goal,49,-0.0199,,57,open@100,100,True,False,False,0.0799,1,,,,,,,Wrong Placement
+22,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=99",place_failure,released_at_goal,48,0.0052,,58,open@99,99,True,False,False,0.08,1,,,,,,,Wrong Placement
+29,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=101",place_failure,released_at_goal,48,0.0009,265,56,open@101,101,True,False,False,0.0582,2,regrasp,,,,,,Wrong Placement
+31,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=99",place_failure,released_at_goal,48,-0.0037,,57,open@99,99,True,False,False,0.08,1,,,,,,,Wrong Placement
+33,280,True,Missed Grasp,no stable lifted hold (state only),grasp_failure,empty_close,49,-0.0056,63,,,,False,False,False,0.001,2,regrasp,,,,,,Missed Grasp
+41,280,True,Wrong Placement,"stable hold, gripper opened inside the plate region at t=102",place_failure,released_at_goal,50,-0.0037,,59,open@102,102,True,False,False,0.0799,1,,,,,,,Wrong Placement
+46,280,True,Missed Grasp,no stable lifted hold (state only),grasp_failure,empty_close,48,0.0018,62,,,,False,False,False,0.0023,10,regrasp,,,,,,Missed Grasp
+47,280,True,Missed Grasp,no stable lifted hold (state only),grasp_failure,empty_close,48,0.0237,62,,,,False,False,False,0.001,3,regrasp;high_first_close,,,,,,Missed Grasp

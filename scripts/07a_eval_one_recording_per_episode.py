@@ -46,6 +46,11 @@ same success check. Every step's risk goes to <task dir>/risk.jsonl.
   VLA_RISK_SAVE_FRAMES=1: also save the 256x256 frames and the state the risk was computed from, one
     <task dir>/risk_frames/episode_XXX.npz per episode (uint8, 0.4 MB per step before zip compression; meant for
     a few episodes), so 15 check can recompute the online risk offline and compare raw frames with the decoded mp4.
+  A config with "kind": "internal_mlp" (D', docs/plan_2026-11-29_dprime.md; written by 25_dprime.py) takes the risk
+    from SmolVLA's own hidden states instead: it needs VLA_INTERNAL_SHADOW=1 (below), runs the shadow pass first, and
+    scores its feat_meanH (mean over the Euler steps, z-scored) with 23's int_mlp heads of the cross-validation fold
+    whose test scenes hold this episode's scene (mean of the seeds' sigmoids); then the same rule. Without thresholds
+    (tau_low / tau_high null) it is only allowed with VLA_RISK_SHADOW=1 (calibration run).
 
 Optional disturbance (team_plan 实验 2, condition 2, "机械臂接近时把碗移动 3 cm"): with VLA_DISTURB_CM=3, the first
 time in an episode that the gripper site comes within VLA_DISTURB_RADIUS metres (default 0.10, horizontal distance)
@@ -91,7 +96,8 @@ _steps = {"n": 0}              # select_action calls in the current episode = en
 _signal = {"K": int(os.environ.get("VLA_SIGNAL_SAMPLES", "0") or 0), "rows": []}
 if _signal["K"] == 1:
     raise SystemExit("VLA_SIGNAL_SAMPLES must be 0 (off) or >= 2")
-_risk = {"cfg_path": os.environ.get("VLA_RISK_CONFIG") or None, "cfg": None, "rows": [], "since": 0, "obs": None,
+_risk = {"cfg_path": os.environ.get("VLA_RISK_CONFIG") or None, "cfg": None, "kind": None, "rows": [], "since": 0,
+         "obs": None,
          "shadow": os.environ.get("VLA_RISK_SHADOW", "0") == "1",
          "save_frames": os.environ.get("VLA_RISK_SAVE_FRAMES", "0") == "1", "frames": []}
 if (_risk["shadow"] or _risk["save_frames"]) and not _risk["cfg_path"]:
@@ -168,6 +174,11 @@ def _risk_init(policy, env_features) -> None:
     if not _risk["shadow"] and int(policy.config.n_action_steps) != int(cfg["n_action_steps"]):
         raise SystemExit(f"VLA_RISK_CONFIG needs --policy.n_action_steps={cfg['n_action_steps']}, "
                          f"got {policy.config.n_action_steps} (only VLA_RISK_SHADOW=1 allows another value)")
+    if cfg.get("kind") == "internal_mlp":
+        _risk_init_internal(policy, cfg, mods["p12"])
+        return
+    if cfg.get("kind") is not None:
+        raise SystemExit(f"unknown risk config kind {cfg['kind']!r}")
     if cfg["inputs"] != ["main", "wrist", "state"]:
         raise SystemExit(f"07a's risk hook expects inputs main,wrist,state, got {cfg['inputs']}")
     if env_features is None:
@@ -188,6 +199,51 @@ def _risk_init(policy, env_features) -> None:
         raise SystemExit(f"recording features {sorted(features)} lack one of {keys}")
     _risk.update(cfg=cfg, f11=mods["f11"], encoder=mods["f11"].build_encoder(device), heads=heads, device=device,
                  features=features, keys=keys)
+
+
+def _risk_init_internal(policy, cfg: dict, p12) -> None:
+    """D' (docs/plan_2026-11-29_dprime.md): 23's int_mlp heads, one set per cross-validation fold."""
+    if not _internal["on"]:
+        raise SystemExit("an internal_mlp risk config needs VLA_INTERNAL_SHADOW=1 (the risk is computed from the "
+                         "shadow pass's hidden states)")
+    if not _risk["shadow"] and (cfg.get("tau_low") is None or cfg.get("tau_high") is None):
+        raise SystemExit("an internal_mlp risk config without thresholds needs VLA_RISK_SHADOW=1")
+    if _risk["save_frames"]:
+        raise SystemExit("VLA_RISK_SAVE_FRAMES is for the CNN risk; the internal features are saved by the shadow")
+    device = next(policy.parameters()).device
+    fold_of = {int(k): int(v) for k, v in cfg["fold_of_scene"].items()}
+    by_fold = {}
+    for path in cfg["checkpoints"]:
+        ck = torch.load(path, map_location="cpu", weights_only=False)
+        if ck["kind"] != "mlp" or ck["feature"] != "int" or ck["internal_agg"] != "mean":
+            raise SystemExit(f"{path}: not an int_mlp head on the mean over Euler steps")
+        if any(fold_of[s] != int(ck["fold"]) for s in ck["test_scenes"]):
+            raise SystemExit(f"{path}: its test scenes are not fold {ck['fold']} of the config's fold_of_scene")
+        m = p12.MLP(int(ck["d_in"]))
+        m.load_state_dict(ck["state_dict"])
+        by_fold.setdefault(int(ck["fold"]), []).append(
+            (m.eval().to(device), torch.as_tensor(ck["norm_mean"], dtype=torch.float32, device=device),
+             torch.as_tensor(ck["norm_std"], dtype=torch.float32, device=device)))
+    n_per_fold = {f: len(v) for f, v in by_fold.items()}
+    if set(fold_of.values()) != set(by_fold) or len(set(n_per_fold.values())) != 1:
+        raise SystemExit(f"models per fold {n_per_fold}, folds in fold_of_scene {sorted(set(fold_of.values()))}")
+    _risk.update(cfg=cfg, kind="internal_mlp", by_fold=by_fold, fold_of=fold_of, device=device)
+
+
+def _risk_now_internal() -> tuple[float, dict]:
+    """Risk from this step's shadow pass: z-scored mean over the Euler steps of feat_meanH (stored as float16, exactly
+    23's input), mean sigmoid of the heads of the fold whose test scenes hold this episode's scene."""
+    import numpy as np
+
+    scene = _episode_counter["next"]          # episode k starts from LIBERO initial state k (module docstring)
+    if scene not in _risk["fold_of"]:
+        raise SystemExit(f"episode {scene}: no fold for this scene in the risk config")
+    fold = _risk["fold_of"][scene]
+    f = _internal["rows"][-1]["feat_meanH"]   # (num_steps, width), float16, this step's shadow pass
+    x = torch.from_numpy(f.astype(np.float32).mean(0)).to(_risk["device"])
+    with torch.no_grad():
+        ps = [torch.sigmoid(m(((x - mu) / sd)[None, None]))[0, 0].item() for m, mu, sd in _risk["by_fold"][fold]]
+    return float(np.mean(ps)), {"scene": scene, "fold": fold}
 
 
 def _risk_now() -> float:
@@ -277,12 +333,18 @@ def _count_model_queries(policy) -> bool:
     inner_select = policy.select_action
 
     def stepped(*a, **k):
+        internal_risk = _risk["kind"] == "internal_mlp"
+        if internal_risk:                     # D': the risk needs this step's shadow pass, so it runs first
+            _internal_now(a[0] if a else k["batch"])
         if _risk["cfg"] is not None:
             t0 = time.perf_counter()
-            p = _risk_now()
+            p, extra = _risk_now_internal() if internal_risk else (_risk_now(), {})
             cfg, s = _risk["cfg"], _risk["since"]
-            need = (cfg["intervals"]["high"] if p >= cfg["tau_high"] else
-                    cfg["intervals"]["low"] if p >= cfg["tau_low"] else cfg["n_action_steps"])
+            if cfg.get("tau_high") is None:   # internal_mlp config before calibration (VLA_RISK_SHADOW=1 only)
+                need = cfg["n_action_steps"]
+            else:
+                need = (cfg["intervals"]["high"] if p >= cfg["tau_high"] else
+                        cfg["intervals"]["low"] if p >= cfg["tau_low"] else cfg["n_action_steps"])
             queue = policy._queues[lerobot_eval.ACTION]
             n_queued = len(queue)
             cleared = not _risk["shadow"] and n_queued > 0 and s >= need
@@ -290,9 +352,10 @@ def _count_model_queries(policy) -> bool:
                 queue.clear()
             _risk["rows"].append({"step": _steps["n"], "risk": round(p, 5), "since_query": s, "interval": need,
                                   "queued": n_queued, "cleared": cleared, "query": cleared or n_queued == 0,
-                                  "risk_ms": round(1000 * (time.perf_counter() - t0), 2)})
+                                  **extra, "risk_ms": round(1000 * (time.perf_counter() - t0), 2)})
         if _internal["sig"] is not None:
-            _internal_now(a[0] if a else k["batch"])
+            if not internal_risk:
+                _internal_now(a[0] if a else k["batch"])
             n_q = len(_internal["q"])
         out = inner_select(*a, **k)
         if _internal["sig"] is not None:

@@ -1,0 +1,240 @@
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 3090, 20 MiB, 24576 MiB
+start 2026-11-29T10:40:23-05:00 job=23618178 host=udc-an28-18 nproc=2 sha23=93cbc837fe22a2f2 sha12=46112dc70277f001 sha25=e8b884bd77813407
+23 rc=0 2026-11-29T10:41:59-05:00
+{
+ "full": "/scratch/sdr3dd/vla_exp3_scores/curves.npz",
+ "rerun": "/scratch/sdr3dd/vla_exp3_scores_dprime/curves.npz",
+ "lengths_equal": true,
+ "int_mlp_s0": {
+  "shape_equal": true,
+  "max_abs": 0.0
+ },
+ "int_mlp_s0_tau": {
+  "shape_equal": true,
+  "max_abs": 0.0
+ },
+ "int_mlp_s1": {
+  "shape_equal": true,
+  "max_abs": 0.0
+ },
+ "int_mlp_s1_tau": {
+  "shape_equal": true,
+  "max_abs": 0.0
+ },
+ "int_mlp_s2": {
+  "shape_equal": true,
+  "max_abs": 0.0
+ },
+ "int_mlp_s2_tau": {
+  "shape_equal": true,
+  "max_abs": 0.0
+ },
+ "episodes_same_order": true,
+ "auroc_early_all": {
+  "full": [
+   0.6860995626749693,
+   0.026683421441954975
+  ],
+  "rerun": [
+   0.6860995626749693,
+   0.026683421441954975
+  ]
+ },
+ "auroc_all": {
+  "full": [
+   0.986816596284859,
+   0.006610872743945422
+  ],
+  "rerun": [
+   0.986816596284859,
+   0.006610872743945422
+  ]
+ },
+ "auroc_early_disturbed_all": {
+  "full": [
+   0.6378464557272504,
+   0.026506722927972893
+  ],
+  "rerun": [
+   0.6378464557272504,
+   0.026506722927972893
+  ]
+ },
+ "auroc_disturbed_all": {
+  "full": [
+   0.9615804847592927,
+   0.011558816426607402
+  ],
+  "rerun": [
+   0.9615804847592927,
+   0.011558816426607402
+  ]
+ },
+ "max_abs_all": 0.0,
+ "ok_1e-5": true
+}
+compare rc=0 2026-11-29T10:41:59-05:00
+total 12004
+drwx--S--- 1 sdr3dd users      0 Nov 29 10:41 .
+drwx--S--- 1 sdr3dd users      0 Nov 29 10:40 ..
+-rw------- 1 sdr3dd users   2726 Nov 29 10:41 index.json
+-rw------- 1 sdr3dd users 816485 Nov 29 10:40 int_mlp_fold0_seed0.pt
+-rw------- 1 sdr3dd users 816485 Nov 29 10:40 int_mlp_fold0_seed1.pt
+-rw------- 1 sdr3dd users 816485 Nov 29 10:40 int_mlp_fold0_seed2.pt
+-rw------- 1 sdr3dd users 816485 Nov 29 10:40 int_mlp_fold1_seed0.pt
+-rw------- 1 sdr3dd users 816485 Nov 29 10:41 int_mlp_fold1_seed1.pt
+-rw------- 1 sdr3dd users 816485 Nov 29 10:41 int_mlp_fold1_seed2.pt
+-rw------- 1 sdr3dd users 816421 Nov 29 10:41 int_mlp_fold2_seed0.pt
+-rw------- 1 sdr3dd users 816421 Nov 29 10:41 int_mlp_fold2_seed1.pt
+-rw------- 1 sdr3dd users 816421 Nov 29 10:41 int_mlp_fold2_seed2.pt
+-rw------- 1 sdr3dd users 816421 Nov 29 10:41 int_mlp_fold3_seed0.pt
+-rw------- 1 sdr3dd users 816421 Nov 29 10:41 int_mlp_fold3_seed1.pt
+-rw------- 1 sdr3dd users 816421 Nov 29 10:41 int_mlp_fold3_seed2.pt
+-rw------- 1 sdr3dd users 816421 Nov 29 10:41 int_mlp_fold4_seed0.pt
+-rw------- 1 sdr3dd users 816421 Nov 29 10:41 int_mlp_fold4_seed1.pt
+-rw------- 1 sdr3dd users 816421 Nov 29 10:41 int_mlp_fold4_seed2.pt
+{
+ "kind": "internal_mlp",
+ "predictor": "23's int_mlp heads (SmolVLA action-expert last hidden state, mean over the 50 chunk positions and the 10 Euler steps, 720-d, z-scored); for scene k the heads of the fold whose test scenes hold k, mean of the seeds' sigmoids",
+ "checkpoints": [
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold0_seed0.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold0_seed1.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold0_seed2.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold1_seed0.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold1_seed1.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold1_seed2.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold2_seed0.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold2_seed1.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold2_seed2.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold3_seed0.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold3_seed1.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold3_seed2.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold4_seed0.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold4_seed1.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold4_seed2.pt"
+ ],
+ "inputs": [
+  "internal_feat_meanH_eulermean"
+ ],
+ "tau_low": null,
+ "tau_high": null,
+ "intervals": {
+  "high": 5,
+  "low": 10,
+  "base": 20
+ },
+ "n_action_steps": 20,
+ "models_index": {
+  "runs": [
+   "smolvla_batch_20261126_034050",
+   "smolvla_batch_nas10_20261126_035939",
+   "smolvla_batch_nas10_riskShadow_20261127_035148",
+   "smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009",
+   "smolvla_batch_nas10_riskShadow_s2000_20261127_042540",
+   "smolvla_batch_nas10_riskShadow_s3000_20261127_042729",
+   "smolvla_batch_nas10_sig8_20261126_054913",
+   "smolvla_batch_nas20_20261126_043138",
+   "smolvla_batch_nas20_riskD_20261126_211743",
+   "smolvla_batch_nas20_riskD_disturb3cm_20261127_053843",
+   "smolvla_batch_nas20_riskD_s2000_20261127_044547",
+   "smolvla_batch_nas20_riskD_s3000_20261127_044959",
+   "smolvla_batch_nas20_riskShadow_20261126_210746",
+   "smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709",
+   "smolvla_batch_nas20_riskShadow_s2000_20261127_043612",
+   "smolvla_batch_nas20_riskShadow_s3000_20261127_043841",
+   "smolvla_batch_nas20_sig8_20261126_052120",
+   "smolvla_batch_nas5_20261126_041436",
+   "smolvla_batch_nas5_riskShadow_20261127_033951",
+   "smolvla_batch_nas5_riskShadow_disturb3cm_20261127_052840",
+   "smolvla_batch_nas5_riskShadow_s2000_20261127_041242",
+   "smolvla_batch_nas5_riskShadow_s3000_20261127_041403",
+   "smolvla_batch_nas5_sig8_20261126_201319",
+   "smolvla_batch_riskShadow_20261127_032837",
+   "smolvla_batch_riskShadow_disturb3cm_20261127_050959",
+   "smolvla_batch_riskShadow_s2000_20261127_040127",
+   "smolvla_batch_riskShadow_s3000_20261127_040132",
+   "smolvla_batch_sig8_20261126_045343"
+  ],
+  "seeds": 3,
+  "epochs": 30,
+  "batch": 32,
+  "lr": 0.001,
+  "internal_agg": "mean",
+  "fold_rule": "numpy default_rng(0).permutation(50), cut into 5 folds of 10; test fold f, validation fold (f + 1) % 5, the other three train"
+ }
+}
+config rc=0
+{
+ "kind": "internal_mlp",
+ "predictor": "23's int_mlp heads (SmolVLA action-expert last hidden state, mean over the 50 chunk positions and the 10 Euler steps, 720-d, z-scored); for scene k the heads of the fold whose test scenes hold k, mean of the seeds' sigmoids",
+ "checkpoints": [
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold0_seed0.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold0_seed1.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold0_seed2.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold1_seed0.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold1_seed1.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold1_seed2.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold2_seed0.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold2_seed1.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold2_seed2.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold3_seed0.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold3_seed1.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold3_seed2.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold4_seed0.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold4_seed1.pt",
+  "/sfs/weka/scratch/sdr3dd/vla_exp3_models/int_mlp_fold4_seed2.pt"
+ ],
+ "inputs": [
+  "internal_feat_meanH_eulermean"
+ ],
+ "tau_low": 0.0,
+ "tau_high": 0.0,
+ "intervals": {
+  "high": 5,
+  "low": 10,
+  "base": 20
+ },
+ "n_action_steps": 20,
+ "models_index": {
+  "runs": [
+   "smolvla_batch_20261126_034050",
+   "smolvla_batch_nas10_20261126_035939",
+   "smolvla_batch_nas10_riskShadow_20261127_035148",
+   "smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009",
+   "smolvla_batch_nas10_riskShadow_s2000_20261127_042540",
+   "smolvla_batch_nas10_riskShadow_s3000_20261127_042729",
+   "smolvla_batch_nas10_sig8_20261126_054913",
+   "smolvla_batch_nas20_20261126_043138",
+   "smolvla_batch_nas20_riskD_20261126_211743",
+   "smolvla_batch_nas20_riskD_disturb3cm_20261127_053843",
+   "smolvla_batch_nas20_riskD_s2000_20261127_044547",
+   "smolvla_batch_nas20_riskD_s3000_20261127_044959",
+   "smolvla_batch_nas20_riskShadow_20261126_210746",
+   "smolvla_batch_nas20_riskShadow_disturb3cm_20261127_052709",
+   "smolvla_batch_nas20_riskShadow_s2000_20261127_043612",
+   "smolvla_batch_nas20_riskShadow_s3000_20261127_043841",
+   "smolvla_batch_nas20_sig8_20261126_052120",
+   "smolvla_batch_nas5_20261126_041436",
+   "smolvla_batch_nas5_riskShadow_20261127_033951",
+   "smolvla_batch_nas5_riskShadow_disturb3cm_20261127_052840",
+   "smolvla_batch_nas5_riskShadow_s2000_20261127_041242",
+   "smolvla_batch_nas5_riskShadow_s3000_20261127_041403",
+   "smolvla_batch_nas5_sig8_20261126_201319",
+   "smolvla_batch_riskShadow_20261127_032837",
+   "smolvla_batch_riskShadow_disturb3cm_20261127_050959",
+   "smolvla_batch_riskShadow_s2000_20261127_040127",
+   "smolvla_batch_riskShadow_s3000_20261127_040132",
+   "smolvla_batch_sig8_20261126_045343"
+  ],
+  "seeds": 3,
+  "epochs": 30,
+  "batch": 32,
+  "lr": 0.001,
+  "internal_agg": "mean",
+  "fold_rule": "numpy default_rng(0).permutation(50), cut into 5 folds of 10; test fold f, validation fold (f + 1) % 5, the other three train"
+ },
+ "smoke_only": "tau_low = tau_high = 0: every chunk is cut after 5 steps; smoke test of the code only"
+}
+config smoke rc=0
+ALLDONE 2026-11-29T10:42:00-05:00

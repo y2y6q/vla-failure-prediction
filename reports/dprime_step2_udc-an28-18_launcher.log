@@ -1,0 +1,46 @@
+start 2026-11-29T10:42:47-05:00 job=23618178 host=udc-an28-18 nproc=6 Cpus_allowed_list:	5-10 sha07a=4f5f0a6edf053ad2 sha07=c703310ead30edbc sha22=cb5e997b5f459b63 sha24=bbc220458e935ab7 sha25=e8b884bd77813407
+smoke1 rc=0 2026-11-29T10:46:47-05:00
+S1=outputs/smolvla_batch_nas20_riskShadow_intShadow_20261129_104247
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+24 rc=0
+25 rc=0
+GATE PASS outputs/exp3_dprime/smoke_shadow_25.json rows True rule True queries True risk diff 5.03e-06; 24 bookkeeping True replay False
+smoke2 rc=0 2026-11-29T10:49:30-05:00
+S2=outputs/smolvla_batch_nas20_riskD_intShadow_20261129_104652
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+24 rc=0
+25 rc=0
+GATE PASS outputs/exp3_dprime/smoke_rule_25.json rows True rule True queries True risk diff 4.99e-06; 24 bookkeeping True replay None; forced 39
+cprime rc=0 2026-11-29T11:51:32-05:00
+C=outputs/smolvla_batch_nas20_riskShadow_intShadow_20261129_104935
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+25 rc=0
+GATE PASS outputs/exp3_dprime/check_cprime.json rows True rule True queries True risk diff 5.02e-06
+calibrate rc=0
+dprime rc=0 2026-11-29T12:56:46-05:00
+D=outputs/smolvla_batch_nas20_riskD_intShadow_20261129_115139
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+25 rc=0
+GATE PASS outputs/exp3_dprime/check_dprime.json rows True rule True queries True risk diff 5.05e-06
+09 rc=0
+ALLDONE 2026-11-29T12:56:55-05:00

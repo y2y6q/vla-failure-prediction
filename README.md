@@ -131,7 +131,8 @@ bash scripts/02_run_smolvla_once.sh
 | 19 实验 2 扰动条件：碗移动 3 cm（11-27 计划第 4 项） | ✅ A40 上五组各 50 条（seed 1000）。成功：默认 20、A 34、B 32、C 31、D 34（无扰动时 24 / 40 / 42 / 38 / 42）。五组合计 186 → 151，b / c = 49 / 14（−14 个百分点，按场景 bootstrap −22 到 −7）；单组只有 B 的下降在 Holm 后显著（10 / 0）。有扰动时 A、D 显著好于默认，A–D 之间不显著。D 挪碗后每条提前查询 11.9 次，但没换来更多成功；风险没有专门对挪碗起反应。18 的检查：每组 47–48 条触发、都是 3.0 cm，不合格的条目在第 2、4、33、43、46、47 个场景，已列出未删。另发现：配对的两条除最前几条外从第 1 步就不同，因为策略噪声整个运行共用一串随机数 | `scripts/07a_eval_one_recording_per_episode.py`, `scripts/18_disturb_check.py`, `scripts/20_disturb_compare.py`, `outputs/exp2_disturb/`, `outputs/smolvla_batch_*disturb*/`, `reports/plan1127_step4_chain_udc-ba06-35.*`, `reports/plan1127_d3_*` |
 | 20 实验 1 的 eVTA0-4B 基线（11-27 计划第 5 项） | ✅ 公开的 eVTA0 奖励模型（Qwen3-VL-4B + LoRA，不训练）在实验 1 同样 200 条上打分（每 4 步一次）。按事先定的指标基本随机：整条 AUROC 0.59（0.49–0.68），召回 0.19、误报 0.10，报警几乎都在开头（MLP 0.98 / 召回 0.90）。原因：它的成功概率开头对所有 episode 都是 0.17，之后随进展上升；只看第 t 步时第 40 步后才有区分度，且每一步都不比 MLP 好。每步 215 ms，MLP 约 3 ms | `scripts/setup_evta0_env.sh`, `scripts/19_evta0_baseline.py`, `outputs/exp1_evta0/`, `reports/setup_evta0_*`, `reports/evta0_*_udc-ba06-35.log`, `reports/pip_freeze_evta0_*.txt` |
 | 21 课程演示视频 | ✅ 第二版（11-29）：`21_demo_video.py` 在 Rivanna CPU 节点上生成（课程账户，作业 23613417，25 秒）：66.7 秒，1280×720，H.264，30 fps，2001 帧，无声，只用字幕。画面全是运行时的录像，风险曲线和查询时刻来自同一次运行的 `risk.jsonl.gz`，episode 按 `docs/demo_video_plan.md` 里事先写好的规则挑（和第一版相同）。第二版改了第一版的 7 处不准：流程图、提前查询的说法、7.55 显示成 7.5、挪碗那段像是预测器察觉了挪碗、挑选规则没写明、挪碗那一行没有对照、结尾说得太宽。画面上的数字逐条和本 README 核对过（`numbers_check.md`）。用户看过第二版，同意。已下载到本地，SHA-256 一致，本地也解出全部 2001 帧。mp4 不进 git，由用户在 Canvas 提交 | `scripts/21_demo_video.py`, `docs/demo_video_plan.md`, `outputs/demo_video/`（mp4 不进 git）, `reports/demo_video_*` |
-| 22 实验 3：SmolVLA 内部特征 vs CNN 特征 vs 免训练信号（新方向，11-29） | ✅ 离线提取 28 次运行 1400 条（3090，22），按场景 5 折交叉验证（23）。第 20–80 步 AUROC：内部特征 0.67–0.69，CNN 特征 0.72–0.76，配对差 −0.04 到 −0.08，区间都含 0，**假设不成立**；内部特征显著好于 flow-matching loss（+0.13 到 +0.15），flow-matching loss 本身 0.54，接近随机。在线旁路（07 `INTERNAL_SHADOW=1`）冒烟 2 条：执行的动作和 034050 逐步完全一样；在线和离线特征余弦相似度中位 0.999；每步多 0.44 s。D′ 闭环未开始 | `scripts/22_vla_internal_signals.py`, `scripts/23_internal_predictors.py`, `scripts/24_internal_shadow_check.py`, `outputs/exp3_internal/`, `outputs/exp3_shadow_check/`, `outputs/smolvla_batch_intShadow_20261129_095447/`, `reports/exp3_*`, `reports/vla_internal_*`, `reports/internal_shadow_*` |
+| 22 实验 3：SmolVLA 内部特征 vs CNN 特征 vs 免训练信号（新方向，11-29） | ✅ 离线提取 28 次运行 1400 条（3090，22），按场景 5 折交叉验证（23）。第 20–80 步 AUROC：内部特征 0.67–0.69，CNN 特征 0.72–0.76，配对差 −0.04 到 −0.08，区间都含 0，**假设不成立**；内部特征显著好于 flow-matching loss（+0.13 到 +0.15），flow-matching loss 本身 0.54，接近随机。在线旁路（07 `INTERNAL_SHADOW=1`）冒烟 2 条：执行的动作和 034050 逐步完全一样；在线和离线特征余弦相似度中位 0.999；每步多 0.44 s。D′ 闭环见第 23 行 | `scripts/22_vla_internal_signals.py`, `scripts/23_internal_predictors.py`, `scripts/24_internal_shadow_check.py`, `outputs/exp3_internal/`, `outputs/exp3_shadow_check/`, `outputs/smolvla_batch_intShadow_20261129_095447/`, `reports/exp3_*`, `reports/vla_internal_*`, `reports/internal_shadow_*` |
+| 23 D′：用内部特征的风险做闭环（11-29） | ✅ 3090 上，规则和 D 相同，风险换成 23 的 int_mlp（场景 k 用没见过 k 的折模型），阈值在 C′（只记风险）上校准：τ_low 0.174、τ_high 0.382。seed 1000：D′ 38/50，C′ 38/50，成功的场景完全相同（b / c 0 / 0）；每条 VLA 调用 18.4 对 7.3，多出的大多花在失败上。三个种子合计 D′ 112、C′ 108（/150），b / c 6 / 10，按场景 bootstrap −3.3 到 +8.7 个百分点，**不显著**，和事先预期一致。D′ 对 A40 的 D：38 对 42，p = 0.22（跨卡，两个因素同时变）。在线风险整条 AUROC 0.99–1.00，第 20–80 步 0.57–0.72。25 check 6 次运行全部通过（在线对离线最大差 5.0e-06） | `docs/plan_2026-11-29_dprime.md`, `scripts/25_dprime.py`, `scripts/07a_eval_one_recording_per_episode.py`, `scripts/23_internal_predictors.py`, `outputs/exp3_dprime/`, `outputs/smolvla_batch_nas20_risk*_intShadow_*/`, `reports/dprime_*` |
 
 ## 目录
 
@@ -172,6 +173,7 @@ vla_failure_prediction/
 │   ├── 22_vla_internal_signals.py  # 实验 3：离线重跑冻结的 SmolVLA，逐步取 action expert 隐状态和 flow-matching loss
 │   ├── 23_internal_predictors.py   # 实验 3：内部特征 / CNN 特征上的小头和免训练信号，按场景 5 折交叉验证
 │   ├── 24_internal_shadow_check.py # 实验 3：核对在线旁路（07 INTERNAL_SHADOW=1）：回放、记账、在线对离线、开销
+│   ├── 25_dprime.py             # 第 23 步 D′：内部特征风险的配置（config）、阈值校准（calibrate）、运行后核对（check）
 │   └── setup_evta0_env.sh       # eVTA0 基线的单独 conda 环境（版本按官方固定）
 ├── data/
 │   ├── evta0_meta/              # README、标签 CSV、augmentation_report.json（共约 2 MB）
@@ -193,6 +195,7 @@ vla_failure_prediction/
 │   ├── demo_video/              # 第 21 步：挑选结果、数字核对表、检查帧和总览图（demo_video.mp4 不进 git）
 │   ├── exp3_internal/           # 第 22 步：23 的结果（summary.md、metrics.json、episodes.csv）、22 每次运行的元数据
 │   ├── exp3_shadow_check/       # 第 22 步：在线旁路冒烟的 24 核对结果和离线 22 的 --check
+│   ├── exp3_dprime/             # 第 23 步：D′ 的配置、25 check、09 / 16 对比表、模型索引和本地复核日志
 │   └── label_review/            # 17 的复核网页（img/ 不进 git）和 key.csv
 └── reports/                     # 环境报告、版本记录、运行日志
 ```
@@ -1075,13 +1078,159 @@ python scripts/24_internal_shadow_check.py --run outputs/smolvla_batch_intShadow
 
 ### 还没做
 
-- **D′ 闭环**还要三件事：
-  - 23 保存最终的预测器和阈值；
-  - 在线阈值校准（同第 15 步，原始帧比 mp4 偏多少）；
-  - 新的运行。
-
-  内部特征虽然不比 CNN 特征好，用户 11-29 仍决定做 D′。计划先写成文档，再开始跑。
+- **D′ 闭环**：内部特征虽然不比 CNN 特征好，用户 11-29 仍决定做 D′。已经做完，见第 23 步。
 - 其他聚合方式和 V-JEPA 2 特征（可选）没有跑。
+
+## 第 23 步：D′——用 SmolVLA 内部特征的风险做闭环（11-29）
+
+计划在 `docs/plan_2026-11-29_dprime.md`。它在开始跑之前写好；11:00 补了加种子的一段，那时还没有任何 C′ / D′ 结果。
+
+**要回答的问题：** 把 D 组的风险换成 SmolVLA 内部特征上的风险，闭环成功率和同一块卡上的 C′ 比，有没有差别？
+
+- C′：nas20，只记风险，不按风险提前查询。
+- 事先写下的预期：D 对 C 本身就不显著，内部特征离线也不比 CNN 好，所以 D′ 对 C′ 大概率不显著。
+
+### 方法
+
+- **规则**：和 D 组（第 15 步）完全一样。
+  - `n_action_steps` = 20。
+  - s 是上次查询以来执行的动作数。s ≥ 5 且风险 ≥ τ_high，或 s ≥ 10 且风险 ≥ τ_low，就清空动作队列、马上重新查询。
+- **风险**：
+  - 每一步先跑在线旁路（第 22 步，07 `INTERNAL_SHADOW=1`），拿到这一步的 `feat_meanH`。
+  - 对 10 个 Euler 步取平均，得到 720 维，再用训练折的均值、标准差做 z-score。
+  - 输入 23 的 int_mlp 小头。场景 k 用"测试折包含场景 k"那一折的 3 个种子的模型，风险取 3 个 sigmoid 的平均。所以给场景 k 打分的模型从没见过场景 k。
+- **模型**：
+  - 23 新增 `--save-models`，用 `--methods int_mlp` 重跑了一次。重跑的曲线和第 22 步的完整运行逐值相同（最大差 0.0，`rerun_vs_full.json`）。
+  - 15 个模型文件（5 折 × 3 个种子）留在 Rivanna `/scratch`，不进 git。
+  - 进 git 的是它们的 `models_index.json` 和 SHA-256（`models_sha256.txt`）。
+- **代码**：
+  - 07a 新增一种风险配置 `kind: "internal_mlp"`。
+  - 新脚本 `scripts/25_dprime.py`，有三个子命令：`config`、`calibrate`、`check`。
+  - 09 的组名按运行的 `risk_config.json` 标出"只记内部特征风险"（C′）和"D′ 组"。
+  - 07 没有改。
+- **阈值**：
+  - 规则和 D 相同：在 C′ 上取成功 episode 所有步风险的 50% / 90% 分位数。
+  - 结果：τ_low = 0.174，τ_high = 0.382。
+  - C′ 失败 episode 的步数里，87% 超过 τ_low，78% 超过 τ_high。
+- **运行**：
+  - 全部在 3090 作业 23618178 上（`udc-an28-18`，课程账户），seed 1000，episode 0–49。
+  - 顺序：两次冒烟 → C′ → 校准 → D′，一前一后跑。
+  - 然后补 seed 2000、3000，各跑一对 C′、D′，阈值用 seed 1000 校准的那组。A6000 作业（23618179）一直在排队，所以也在这块 3090 上跑。
+  - 两个种子是同时跑的，它们的秒数不能和 seed 1000 比。
+
+```bash
+# 1. 存模型并写配置；实际命令 reports/dprime_step1_udc-an28-18.sh
+python scripts/23_internal_predictors.py --internal /scratch/$USER/vla_internal --cnn <第 22 步的五个特征目录> \
+  --methods int_mlp --out outputs/exp3_dprime/int_mlp_rerun --scores /scratch/$USER/vla_exp3_scores_dprime \
+  --save-models /scratch/$USER/vla_exp3_models
+python scripts/25_dprime.py config --models /scratch/$USER/vla_exp3_models --out outputs/exp3_dprime/risk_config_shadow.json
+# 2. 冒烟、C′、校准、D′，每步后都有检查；实际命令 reports/dprime_step2_udc-an28-18.sh
+N_ACTION_STEPS=20 RISK_CONFIG=outputs/exp3_dprime/risk_config_shadow.json RISK_SHADOW=1 INTERNAL_SHADOW=1 \
+  bash scripts/07_run_smolvla_batch.sh                                        # C′
+python scripts/25_dprime.py calibrate --online-run outputs/smolvla_batch_nas20_riskShadow_intShadow_<时间> \
+  --out outputs/exp3_dprime/risk_config_dprime.json
+N_ACTION_STEPS=20 RISK_CONFIG=outputs/exp3_dprime/risk_config_dprime.json INTERNAL_SHADOW=1 \
+  bash scripts/07_run_smolvla_batch.sh                                        # D′
+python scripts/25_dprime.py check --run outputs/smolvla_batch_nas20_riskD_intShadow_<时间> --out outputs/exp3_dprime/check_dprime.json
+# 3. seed 2000、3000（加 SEED=...）；实际命令 reports/dprime_seeds_udc-an28-18.sh
+# 4. 本地：重算阈值、09 对比、16 合并三个种子；实际命令 reports/dprime_local_checks_yyq.sh，输出 outputs/exp3_dprime/local_checks.log
+```
+
+### 检查（都实际跑过）
+
+- **25 check，6 次运行全部通过：**
+  - 用保存的模型和旁路存下的特征离线重算每步风险，和在线记下的风险比，最大差 5.0e-06。
+  - 每一步"清空"与否、s 的记账，都和按日志重推的规则一致。
+  - 查询次数在 `risk.jsonl`、旁路 npz 和 `model_queries` 三处一致。
+- **冒烟 1**（只记风险，2 条）：
+  - 24 的记账检查通过。
+  - 和 11-26 同卡的 nas20 运行（`smolvla_batch_nas20_20261126_043138`）比：第 0 条成败、步数相同；第 1 条在第 40 步分开（这次失败，那次成功）。这是已知的 GPU 不确定性，按计划只报告。
+- **冒烟 2**（τ_low = τ_high = 0 的测试配置，只为走一遍清空队列的代码，不进分析）：2 条，规则逼出 39 次查询，规则和日志一致。
+- **本地复核**：
+  - 用下载的 `risk.jsonl.gz` 重新校准，阈值和整个配置都和 Rivanna 上的相同。
+  - 本地重跑 09，数字和 Rivanna 的相同（只有组名不同）。
+- **C′ 复现了 043138**：50 条的成败和步数逐条相同。只记风险和旁路都不改变执行的动作，这一点和第 22 步的冒烟一致。
+
+### 结果
+
+**主比较：seed 1000，同一块 3090**（`compare_vs_cprime/`）
+
+| 组 | 成功 | 和 C′ 配对 b / c, p | 每条 VLA 调用（全部 / 成功 / 失败） | 其中规则逼出的（全部 / 成功 / 失败） | 平均步数（全部 / 成功） |
+|---|---|---|---|---|---|
+| C′（只记内部特征风险） | 38/50 | 参考 | 7.26 / 5.13 / 14.0 | 0 | 140.0 / 95.7 |
+| D′（内部特征风险高时提前） | 38/50 | 0 / 0，p = 1 | 18.42 / 8.79 / 48.9 | 15.8 / 6.0 / 46.6 | 140.2 / 96.0 |
+
+- **不显著**，成功的 38 个场景完全相同，符合事先的预期。
+- **多出来的查询几乎都花在没救回来的失败上。**
+  - 12 条失败，78% 的步数风险 ≥ τ_high，每条被规则逼出 46.6 次查询，一条也没救回来。
+  - 成功的每条多查 6.0 次。
+
+**加种子**（`compare_vs_cprime_s2000/`、`compare_vs_cprime_s3000/`、`multiseed/`）
+
+| 种子 | C′ | D′ | b / c, p | 每条 VLA 调用 C′ / D′ |
+|---|---|---|---|---|
+| 1000 | 38/50 | 38/50 | 0 / 0，p = 1 | 7.26 / 18.42 |
+| 2000 | 36/50 | 39/50 | 2 / 5，p = 0.45 | 7.80 / 17.44 |
+| 3000 | 34/50 | 35/50 | 4 / 5，p = 1 | 7.90 / 21.18 |
+| 合计 | 108/150 | 112/150 | 6 / 10，p = 0.45 | 7.65 / 19.01 |
+
+- 合计用 16 算：D′ 比 C′ 高 2.7 个百分点，按场景 bootstrap 区间 −3.3 到 +8.7，**不显著**。
+- `multiseed/report.md` 是 16 写的，表里 C′ 写作"C"、D′ 写作"D"。
+- 场景 2、4、29、33、46、47 在三个种子、两组里都失败。
+
+**次要比较：跨卡，seed 1000**（`compare_vs_a40_d/`、`compare_all_vs_cprime/`）
+
+- **D′ 对 A40 上的 D**：38 对 42，b / c = 5 / 1，p = 0.22。
+  - 这一对同时换了特征（内部 vs CNN）、训练数据（SmolVLA 自己的 rollout vs eVTA0）和 GPU，分不开是哪个因素。
+- **C′ 对 A40 上的 C**：38 对 38，b / c = 3 / 3。换卡本身就会让成败不同。
+- **三个种子合计**：A40 上 D 111/150、C 111/150；3090 上 D′ 112/150、C′ 108/150。跨卡，只描述。
+
+**在线风险本身**（25 check，只作描述）
+
+| | 整条 AUROC | 第 20–80 步 AUROC |
+|---|---|---|
+| C′，三个种子 | 0.998 / 0.998 / 1.000 | 0.685 / 0.651 / 0.574 |
+| D′，三个种子 | 0.989 / 1.000 / 0.998 | 0.696 / 0.724 / 0.696 |
+| 23 离线 int_mlp（mp4 帧，1400 条） | 0.987 | 0.686 |
+
+- 第 20–80 步的 AUROC 取前 t 步风险的最大值，t = 20、40、60、80 平均，定义和 23 相同。
+- 每次运行只有 50 条，所以只描述，不做检验。
+
+**其他：**
+
+- **失败类型**（08 自动分类，没有看图复核）：
+  - seed 1000：C′ 没抓到碗 5、掉落 1、放错位置 6；D′ 6 / 0 / 6。
+  - 三个种子合计：C′ 17 / 1 / 24；D′ 17 / 0 / 21。
+- **开销**：
+  - 旁路每步中位 432–443 ms；风险小头本身每步中位 0.83 ms（seed 1000），两个种子同时跑时约 1.07 ms。
+  - seed 1000 每条平均 73.2 s（C′）、77.0 s（D′），不开旁路的 043138 是 17.9 s。
+  - 旁路里包括 8 次 flow-matching loss 采样；只取特征要多少时间没有单独测。
+
+### 结论
+
+- 把风险换成 SmolVLA 自己的内部特征，闭环成功率没有提高：
+  - seed 1000 上，D′ 和 C′ 成功的场景完全相同；
+  - 三个种子合计高 2.7 个百分点，不显著。
+- 和 D 组一样，提前的查询主要花在失败的 episode 上。风险能认出"这条正在失败"，但那时已经救不回来；第 20–80 步的区分能力只有 0.57–0.72。
+- **限制：**
+  - 每个种子只有 50 个场景。
+  - D′ 对 D 同时换了两个因素，而且跨卡。
+  - 补的两个种子是同时跑的，秒数不能比。
+  - 失败类型只有 08 的自动分类。
+
+### 产物
+
+- `outputs/exp3_dprime/`：
+  - 配置：`risk_config_shadow.json`、`risk_config_smoke_zero.json`（只供测试）、`risk_config_dprime.json`；
+  - 25 check 的结果：`check_*.json`；冒烟的 24 / 25 结果：`smoke_*`；
+  - 09 的对比表：`compare_*`；16 的合并结果：`multiseed/`；
+  - 模型重跑核对：`int_mlp_rerun/`、`rerun_vs_full.json`、`models_index.json`、`models_sha256.txt`；
+  - 本地复核日志：`local_checks.log`。
+- 8 次运行（不含 `recordings/`）：
+  - `outputs/smolvla_batch_nas20_riskShadow_intShadow_*`（C′，含冒烟 1）；
+  - `outputs/smolvla_batch_nas20_riskD_intShadow_*`（D′，含冒烟 2）。
+  - 每个运行文件夹顶层有 `episodes.jsonl` 和 `risk.jsonl.gz` 的副本，15 / 25 calibrate / 09 / 16 在 git checkout 上就能读。
+- 日志和实际跑的脚本：`reports/dprime_*`。
 
 ## 附：“饼干盒旁的黑碗”任务的标签核对与对比图
 

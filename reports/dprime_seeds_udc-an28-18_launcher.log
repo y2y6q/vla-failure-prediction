@@ -1,0 +1,48 @@
+waiting for the seed-1000 chain 2026-11-29T10:58:18-05:00
+start 2026-11-29T12:57:25-05:00 job=23618178 host=udc-an28-18 nproc=6 Cpus_allowed_list:	5-10 sha07a=4f5f0a6edf053ad2 sha07=c703310ead30edbc sha25=e8b884bd77813407 config_dprime=958df644fe8080d1
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 3090, 20 MiB, 24576 MiB
+cprime s2000 rc=0 2026-11-29T14:12:55-05:00
+cprime s3000 rc=0 2026-11-29T14:12:59-05:00
+cprime_s2000=outputs/smolvla_batch_nas20_riskShadow_intShadow_s2000_20261129_125725
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+25 cprime_s2000 rc=0
+GATE PASS outputs/exp3_dprime/check_cprime_s2000.json rows True rule True queries True risk diff 5.04e-06
+cprime_s3000=outputs/smolvla_batch_nas20_riskShadow_intShadow_s3000_20261129_125725
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+25 cprime_s3000 rc=0
+GATE PASS outputs/exp3_dprime/check_cprime_s3000.json rows True rule True queries True risk diff 5.04e-06
+job time left 16129s, C' pair took 4534s
+dprime s2000 rc=0 2026-11-29T15:23:54-05:00
+dprime s3000 rc=0 2026-11-29T15:31:19-05:00
+dprime_s2000=outputs/smolvla_batch_nas20_riskD_intShadow_s2000_20261129_141310
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+25 dprime_s2000 rc=0
+GATE PASS outputs/exp3_dprime/check_dprime_s2000.json rows True rule True queries True risk diff 5.03e-06
+dprime_s3000=outputs/smolvla_batch_nas20_riskD_intShadow_s3000_20261129_141310
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /sfs/gpfs/tardis/home/sdr3dd/miniforge3/envs/lerobot/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+25 dprime_s3000 rc=0
+GATE PASS outputs/exp3_dprime/check_dprime_s3000.json rows True rule True queries True risk diff 5.03e-06
+09 s2000 rc=0
+09 s3000 rc=0
+ALLDONE 2026-11-29T15:31:37-05:00
