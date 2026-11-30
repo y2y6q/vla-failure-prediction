@@ -9,6 +9,9 @@ Methods (each outputs a failure risk p_t in [0, 1] at every step t, using only s
            episode. A learned predictor is only useful if it warns earlier than this.
   - mlp:   CNN features of step t -> MLP (one frame at a time).
   - gru:   CNN features of steps 0..t -> GRU (uses the history).
+  - tf:    CNN features of steps 0..t -> causal Transformer (TFHead: 2 layers, 4 heads, width 128, learned
+           positions; added 11-29 with the same recipe, docs/plan_2026-11-29_exp1_tf.md). Not in the default
+           --methods, so the earlier commands still train MLP and GRU only.
 
 Training (eVTA0 LIBERO-Spatial, train split of data/evta0_meta/libero_trajectory_split.csv, 400 trajectories):
 every step of a trajectory gets the trajectory's label (1 = failure); the loss weights each trajectory equally and
@@ -38,7 +41,8 @@ Metrics on each SmolVLA run (episodes = trajectories; failure = positive class):
     outside the success region), Dropped Object -> the end of the first stable hold, Other/Unclear or a missing
     value -> T (the step limit). Also dt_end = T - t_warn (how long before the timeout);
   - per-step inference time on the same GPU, from two uint8 256x256 frames to p_t (preprocessing + ResNet-18 +
-    head), median over repeated runs.
+    head), median over repeated runs. The GRU head is timed as one recurrent step; the Transformer head as one
+    full forward over a 280-step history (the step limit, worst case, no KV cache), keeping the last output.
 
     python scripts/12_train_predictors.py --features /scratch/$USER/vla_features --out outputs/exp1_predictors \
         --ckpt /scratch/$USER/vla_predictors
@@ -142,7 +146,28 @@ class GRUHead(nn.Module):
         return self.out(o[:, 0]).squeeze(-1), h
 
 
-MODELS = {"mlp": MLP, "gru": GRUHead}
+class TFHead(nn.Module):
+    """Causal Transformer: p_t depends on steps 0..t (padding at the end does not change earlier outputs).
+    Defined for 23_internal_predictors.py (Exp 3) and moved here unchanged on 11-29 so that Exp 1 and Exp 3 share
+    one copy; 23 now uses this class."""
+
+    def __init__(self, d_in: int, hidden: int = 128, layers: int = 2, heads: int = 4, p_drop: float = 0.3,
+                 max_len: int = 512):
+        super().__init__()
+        self.proj = nn.Sequential(nn.Dropout(0.1), nn.Linear(d_in, hidden), nn.ReLU(), nn.Dropout(p_drop))
+        self.pos = nn.Embedding(max_len, hidden)
+        layer = nn.TransformerEncoderLayer(hidden, heads, 2 * hidden, dropout=0.1, batch_first=True)
+        self.enc = nn.TransformerEncoder(layer, layers, enable_nested_tensor=False)
+        self.out = nn.Linear(hidden, 1)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        T = x.shape[1]
+        h = self.proj(x) + self.pos(torch.arange(T, device=x.device))[None]
+        mask = torch.triu(torch.ones(T, T, dtype=torch.bool, device=x.device), diagonal=1)   # True = not attended
+        return self.out(self.enc(h, mask=mask)).squeeze(-1)
+
+
+MODELS = {"mlp": MLP, "gru": GRUHead, "tf": TFHead}
 
 
 # ----------------------------------------------------------------------------------------------- metrics
@@ -355,6 +380,8 @@ def time_per_step(heads: dict, normalizer: Normalizer, inputs: list[str], device
             t0 = time.perf_counter()
             if isinstance(h, GRUHead):
                 logit, hidden = h.step(x, hidden)
+            elif isinstance(h, TFHead):      # worst case: full forward over a MAX_STEPS-step history, no KV cache
+                logit = h(x[:, None].expand(1, MAX_STEPS, x.shape[1]))[:, -1]
             else:
                 logit = h(x[:, None])[:, 0]
             torch.sigmoid(logit).item()

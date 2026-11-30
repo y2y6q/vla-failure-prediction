@@ -1,0 +1,124 @@
+=== exp1_predictors_v2_tf  vs  exp1_predictors_v2
+  devices: new NVIDIA GeForce RTX 3090 / old NVIDIA GeForce RTX 3090; torch new 2.14.1+cu126 / old 2.14.1+cu126; select early / early; exclude '' / ''
+  mlp best epochs new [33, 36, 32, 31, 38] old [33, 36, 32, 31, 38] -> same
+  gru best epochs new [32, 24, 34, 31, 33] old [32, 24, 34, 31, 33] -> same
+  tf per seed (epoch, best_eval_early_auroc, tau, train_s): s0: 11, 0.942, 0.966, 6.3; s1: 33, 0.949, 0.994, 6.3; s2: 29, 0.947, 0.980, 6.3; s3: 38, 0.952, 0.996, 6.3; s4: 27, 0.947, 0.981, 6.3
+  step rows new 29218 old 29218; same keys: True; tf columns: ['tf_s0', 'tf_s1', 'tf_s2', 'tf_s3', 'tf_s4']
+    time: 0 of 29218 values differ, max diff 0.0000
+    gru_s0: 0 of 29218 values differ, max diff 0.0000
+    gru_s1: 0 of 29218 values differ, max diff 0.0000
+    gru_s2: 0 of 29218 values differ, max diff 0.0000
+    gru_s3: 0 of 29218 values differ, max diff 0.0000
+    gru_s4: 0 of 29218 values differ, max diff 0.0000
+    mlp_s0: 0 of 29218 values differ, max diff 0.0000
+    mlp_s1: 0 of 29218 values differ, max diff 0.0000
+    mlp_s2: 0 of 29218 values differ, max diff 0.0000
+    mlp_s3: 0 of 29218 values differ, max diff 0.0000
+    mlp_s4: 0 of 29218 values differ, max diff 0.0000
+  metrics_by_run rows compared 30 (time/mlp/gru); largest difference: auroc 0.0000, auroc_sd 0.0000, accuracy 0.0000, accuracy_sd 0.0000, precision 0.0000, precision_sd 0.0000
+  values whose 2-decimal rounding changes: 0
+  episodes: same order True; label fields differing 0; t_warn values differing 0 of 4400
+
+=== exp1_predictors_v2_tf_select_final  vs  exp1_predictors_v2_select_final
+  devices: new NVIDIA GeForce RTX 3090 / old NVIDIA GeForce RTX 3090; torch new 2.14.1+cu126 / old 2.14.1+cu126; select final / final; exclude '' / ''
+  mlp best epochs new [16, 15, 10, 8, 24] old [16, 15, 10, 8, 24] -> same
+  gru best epochs new [9, 6, 6, 5, 12] old [9, 6, 6, 5, 12] -> same
+  tf per seed (epoch, best_eval_final_auroc, tau, train_s): s0: 8, 1.000, 0.961, 6.3; s1: 21, 1.000, 0.922, 6.2; s2: 6, 1.000, 0.767, 6.3; s3: 11, 1.000, 0.927, 6.3; s4: 5, 1.000, 0.918, 6.2
+  step rows new 29218 old 29218; same keys: True; tf columns: ['tf_s0', 'tf_s1', 'tf_s2', 'tf_s3', 'tf_s4']
+    time: 0 of 29218 values differ, max diff 0.0000
+    gru_s0: 0 of 29218 values differ, max diff 0.0000
+    gru_s1: 0 of 29218 values differ, max diff 0.0000
+    gru_s2: 0 of 29218 values differ, max diff 0.0000
+    gru_s3: 0 of 29218 values differ, max diff 0.0000
+    gru_s4: 0 of 29218 values differ, max diff 0.0000
+    mlp_s0: 0 of 29218 values differ, max diff 0.0000
+    mlp_s1: 0 of 29218 values differ, max diff 0.0000
+    mlp_s2: 0 of 29218 values differ, max diff 0.0000
+    mlp_s3: 0 of 29218 values differ, max diff 0.0000
+    mlp_s4: 0 of 29218 values differ, max diff 0.0000
+  metrics_by_run rows compared 30 (time/mlp/gru); largest difference: auroc 0.0000, auroc_sd 0.0000, accuracy 0.0000, accuracy_sd 0.0000, precision 0.0000, precision_sd 0.0000
+  values whose 2-decimal rounding changes: 0
+  episodes: same order True; label fields differing 0; t_warn values differing 0 of 4400
+
+=== exp1_predictors_v2_tf_no_target_task  vs  exp1_predictors_v2_no_target_task
+  devices: new NVIDIA GeForce RTX 3090 / old NVIDIA GeForce RTX 3090; torch new 2.14.1+cu126 / old 2.14.1+cu126; select early / early; exclude 'next_to_the_plate' / 'next_to_the_plate'
+  mlp best epochs new [36, 28, 28, 36, 33] old [36, 28, 28, 36, 33] -> same
+  gru best epochs new [28, 25, 34, 13, 20] old [28, 25, 34, 13, 20] -> same
+  tf per seed (epoch, best_eval_early_auroc, tau, train_s): s0: 36, 0.955, 0.996, 5.9; s1: 20, 0.954, 0.990, 5.8; s2: 17, 0.951, 0.996, 5.8; s3: 21, 0.951, 0.984, 5.8; s4: 24, 0.962, 0.993, 5.8
+  step rows new 29218 old 29218; same keys: True; tf columns: ['tf_s0', 'tf_s1', 'tf_s2', 'tf_s3', 'tf_s4']
+    time: 0 of 29218 values differ, max diff 0.0000
+    gru_s0: 0 of 29218 values differ, max diff 0.0000
+    gru_s1: 0 of 29218 values differ, max diff 0.0000
+    gru_s2: 0 of 29218 values differ, max diff 0.0000
+    gru_s3: 0 of 29218 values differ, max diff 0.0000
+    gru_s4: 0 of 29218 values differ, max diff 0.0000
+    mlp_s0: 0 of 29218 values differ, max diff 0.0000
+    mlp_s1: 0 of 29218 values differ, max diff 0.0000
+    mlp_s2: 0 of 29218 values differ, max diff 0.0000
+    mlp_s3: 0 of 29218 values differ, max diff 0.0000
+    mlp_s4: 0 of 29218 values differ, max diff 0.0000
+  metrics_by_run rows compared 30 (time/mlp/gru); largest difference: auroc 0.0000, auroc_sd 0.0000, accuracy 0.0000, accuracy_sd 0.0000, precision 0.0000, precision_sd 0.0000
+  values whose 2-decimal rounding changes: 0
+  episodes: same order True; label fields differing 0; t_warn values differing 0 of 4400
+
+=== exp1_predictors_v2_tf_on_signal_runs  vs  exp1_predictors_v2_on_signal_runs
+  devices: new NVIDIA GeForce RTX 3090 / old NVIDIA A40; torch new 2.14.1+cu126 / old 2.14.1+cu126; select early / early; exclude '' / ''
+  mlp best epochs new [33, 36, 32, 31, 38] old [31, 26, 32, 31, 38] -> DIFFERENT
+  gru best epochs new [32, 24, 34, 31, 33] old [29, 29, 24, 18, 28] -> DIFFERENT
+  tf per seed (epoch, best_eval_early_auroc, tau, train_s): s0: 24, 0.944, 0.991, 6.4; s1: 29, 0.944, 0.995, 6.3; s2: 33, 0.950, 0.997, 6.2; s3: 34, 0.937, 0.977, 6.2; s4: 29, 0.946, 0.999, 6.2
+  step rows new 30016 old 30016; same keys: True; tf columns: ['tf_s0', 'tf_s1', 'tf_s2', 'tf_s3', 'tf_s4']
+    time: 0 of 30016 values differ, max diff 0.0000
+    gru_s0: 25550 of 30016 values differ, max diff 0.9717
+    gru_s1: 29222 of 30016 values differ, max diff 0.8281
+    gru_s2: 29958 of 30016 values differ, max diff 0.9907
+    gru_s3: 30006 of 30016 values differ, max diff 0.9701
+    gru_s4: 28069 of 30016 values differ, max diff 0.8968
+    mlp_s0: 24216 of 30016 values differ, max diff 0.6913
+    mlp_s1: 27789 of 30016 values differ, max diff 0.6824
+    mlp_s2: 23743 of 30016 values differ, max diff 0.6515
+    mlp_s3: 23220 of 30016 values differ, max diff 0.4511
+    mlp_s4: 22002 of 30016 values differ, max diff 0.5936
+  metrics_by_run rows compared 30 (time/mlp/gru); largest difference: lead_median 30.8000, t_warn_median_failures_sd 23.8154, lead_to_end_median_sd 23.8154, t_warn_median_failures 20.6000, lead_to_end_median 20.6000, lead_median_sd 14.9217
+  values whose 2-decimal rounding changes: 483
+    eVTA0/mlp/nas10_sig8_20261126_054913/auroc: 0.9839 -> 0.9863
+    eVTA0/mlp/nas10_sig8_20261126_054913/auroc_sd: 0.0096 -> 0.0040
+    eVTA0/mlp/nas10_sig8_20261126_054913/accuracy: 0.5280 -> 0.5480
+    eVTA0/mlp/nas10_sig8_20261126_054913/accuracy_sd: 0.2579 -> 0.2175
+    eVTA0/mlp/nas10_sig8_20261126_054913/precision: 0.3096 -> 0.2923
+    eVTA0/mlp/nas10_sig8_20261126_054913/precision_sd: 0.1811 -> 0.1103
+    eVTA0/mlp/nas10_sig8_20261126_054913/fpr: 0.5619 -> 0.5381
+    eVTA0/mlp/nas10_sig8_20261126_054913/fpr_sd: 0.3070 -> 0.2590
+    eVTA0/mlp/nas10_sig8_20261126_054913/lead_median: 51.5000 -> 55.0000
+    eVTA0/mlp/nas10_sig8_20261126_054913/lead_median_sd: 11.8954 -> 8.3066
+    eVTA0/mlp/nas10_sig8_20261126_054913/lead_frac_before_fail_sd: 0.1046 -> 0.0559
+    eVTA0/mlp/nas10_sig8_20261126_054913/t_warn_median_failures: 14.9000 -> 13.4000
+    eVTA0/mlp/nas10_sig8_20261126_054913/t_warn_median_failures_sd: 10.7494 -> 10.6853
+    eVTA0/mlp/nas10_sig8_20261126_054913/lead_to_end_median: 265.1000 -> 266.6000
+    eVTA0/mlp/nas10_sig8_20261126_054913/lead_to_end_median_sd: 10.7494 -> 10.6853
+    eVTA0/mlp/nas10_sig8_20261126_054913/auroc_early: 0.8163 -> 0.8284
+    eVTA0/mlp/nas10_sig8_20261126_054913/auroc_early_sd: 0.0037 -> 0.0258
+    eVTA0/mlp/nas10_sig8_20261126_054913/auroc@40: 0.7982 -> 0.8137
+    eVTA0/mlp/nas10_sig8_20261126_054913/auroc@60: 0.7750 -> 0.8000
+    eVTA0/mlp/nas10_sig8_20261126_054913/auroc@80: 0.8586 -> 0.8744
+    eVTA0/mlp/nas10_sig8_20261126_054913/auroc@100: 0.8589 -> 0.8744
+    eVTA0/mlp/nas10_sig8_20261126_054913/auroc@200: 0.9839 -> 0.9863
+    eVTA0/mlp/nas10_sig8_20261126_054913/auroc@280: 0.9839 -> 0.9863
+    eVTA0/mlp/nas10_sig8_20261126_054913/auroc_ci95_seed0: 0.884-1.000 -> 0.932-1.000
+    eVTA0/mlp/nas20_sig8_20261126_052120/auroc_sd: 0.0191 -> 0.0149
+    eVTA0/mlp/nas20_sig8_20261126_052120/accuracy: 0.6000 -> 0.6160
+    eVTA0/mlp/nas20_sig8_20261126_052120/accuracy_sd: 0.2526 -> 0.1802
+    eVTA0/mlp/nas20_sig8_20261126_052120/precision: 0.4574 -> 0.4290
+    eVTA0/mlp/nas20_sig8_20261126_052120/precision_sd: 0.2010 -> 0.1186
+    eVTA0/mlp/nas20_sig8_20261126_052120/recall: 0.9692 -> 0.9538
+    eVTA0/mlp/nas20_sig8_20261126_052120/fpr: 0.5297 -> 0.5027
+    eVTA0/mlp/nas20_sig8_20261126_052120/fpr_sd: 0.3548 -> 0.2554
+    eVTA0/mlp/nas20_sig8_20261126_052120/lead_median: 42.9000 -> 49.1000
+    eVTA0/mlp/nas20_sig8_20261126_052120/lead_median_sd: 30.1836 -> 15.2619
+    eVTA0/mlp/nas20_sig8_20261126_052120/lead_frac_before_fail: 0.7397 -> 0.7218
+    eVTA0/mlp/nas20_sig8_20261126_052120/lead_frac_before_fail_sd: 0.2108 -> 0.1304
+    eVTA0/mlp/nas20_sig8_20261126_052120/t_warn_median_failures: 38.5000 -> 22.2000
+    eVTA0/mlp/nas20_sig8_20261126_052120/t_warn_median_failures_sd: 35.2314 -> 11.4160
+    eVTA0/mlp/nas20_sig8_20261126_052120/lead_to_end_median: 241.5000 -> 257.8000
+    eVTA0/mlp/nas20_sig8_20261126_052120/lead_to_end_median_sd: 35.2314 -> 11.4160
+  episodes: same order True; label fields differing 0; t_warn values differing 1815 of 4400
+

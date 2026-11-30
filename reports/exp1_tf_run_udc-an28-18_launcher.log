@@ -1,0 +1,68 @@
+name, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 3090, 20 MiB, 24576 MiB, 0 %
+start 2026-11-29T17:16:48-05:00 job=23618178 host=udc-an28-18 nproc=5 sha12=d385567effd42e70 sha14=52828fa66c904899
+smoke rc=0 2026-11-29T17:17:09-05:00
+12 main rc=0 2026-11-29T17:18:58-05:00
+14 outputs/exp1_predictors_v2_tf rc=0 2026-11-29T17:18:58-05:00
+12 select_final rc=0 2026-11-29T17:20:37-05:00
+14 outputs/exp1_predictors_v2_tf_select_final rc=0 2026-11-29T17:20:38-05:00
+12 no_target_task rc=0 2026-11-29T17:22:12-05:00
+14 outputs/exp1_predictors_v2_tf_no_target_task rc=0 2026-11-29T17:22:12-05:00
+12 on_signal_runs rc=0 2026-11-29T17:23:52-05:00
+14 outputs/exp1_predictors_v2_tf_on_signal_runs rc=0 2026-11-29T17:23:52-05:00
+outputs/exp1_predictors_v2_tf/:
+total 1673
+drwx--S---  3 sdr3dd users   4096 Nov 29 17:18 .
+drwx--S--- 68 sdr3dd users  16384 Nov 29 17:22 ..
+-rw-------  1 sdr3dd users 139691 Nov 29 17:18 auroc_vs_step.png
+drwx--S---  2 sdr3dd users   4096 Nov 29 17:18 by_failure_type
+-rw-------  1 sdr3dd users  31989 Nov 29 17:18 episodes.csv
+-rw-------  1 sdr3dd users  45198 Nov 29 17:18 lead_time.png
+-rw-------  1 sdr3dd users   9860 Nov 29 17:18 metrics_by_run.csv
+-rw-------  1 sdr3dd users 280404 Nov 29 17:18 metrics.json
+-rw-------  1 sdr3dd users 269173 Nov 29 17:18 risk_curves.png
+-rw-------  1 sdr3dd users 868994 Nov 29 17:18 step_scores.csv.gz
+-rw-------  1 sdr3dd users  10094 Nov 29 17:18 summary.md
+
+outputs/exp1_predictors_v2_tf_no_target_task/:
+total 1673
+drwx--S---  3 sdr3dd users   4096 Nov 29 17:22 .
+drwx--S--- 68 sdr3dd users  16384 Nov 29 17:22 ..
+-rw-------  1 sdr3dd users 138362 Nov 29 17:22 auroc_vs_step.png
+drwx--S---  2 sdr3dd users   4096 Nov 29 17:22 by_failure_type
+-rw-------  1 sdr3dd users  33284 Nov 29 17:22 episodes.csv
+-rw-------  1 sdr3dd users  48875 Nov 29 17:22 lead_time.png
+-rw-------  1 sdr3dd users   9904 Nov 29 17:22 metrics_by_run.csv
+-rw-------  1 sdr3dd users 281297 Nov 29 17:22 metrics.json
+-rw-------  1 sdr3dd users 272340 Nov 29 17:22 risk_curves.png
+-rw-------  1 sdr3dd users 863045 Nov 29 17:22 step_scores.csv.gz
+-rw-------  1 sdr3dd users  10081 Nov 29 17:22 summary.md
+
+outputs/exp1_predictors_v2_tf_on_signal_runs/:
+total 33
+drwx--S---  3 sdr3dd users   4096 Nov 29 17:23 .
+drwx--S--- 68 sdr3dd users  16384 Nov 29 17:22 ..
+-rw-------  1 sdr3dd users 139553 Nov 29 17:23 auroc_vs_step.png
+drwx--S---  2 sdr3dd users   4096 Nov 29 17:23 by_failure_type
+-rw-------  1 sdr3dd users  33016 Nov 29 17:23 episodes.csv
+-rw-------  1 sdr3dd users  50578 Nov 29 17:23 lead_time.png
+-rw-------  1 sdr3dd users   9987 Nov 29 17:23 metrics_by_run.csv
+-rw-------  1 sdr3dd users 276803 Nov 29 17:23 metrics.json
+-rw-------  1 sdr3dd users 270623 Nov 29 17:23 risk_curves.png
+-rw-------  1 sdr3dd users 864858 Nov 29 17:23 step_scores.csv.gz
+-rw-------  1 sdr3dd users  10245 Nov 29 17:23 summary.md
+
+outputs/exp1_predictors_v2_tf_select_final/:
+total 1889
+drwx--S---  3 sdr3dd users    4096 Nov 29 17:20 .
+drwx--S--- 68 sdr3dd users   16384 Nov 29 17:22 ..
+-rw-------  1 sdr3dd users  145492 Nov 29 17:20 auroc_vs_step.png
+drwx--S---  2 sdr3dd users    4096 Nov 29 17:20 by_failure_type
+-rw-------  1 sdr3dd users   33295 Nov 29 17:20 episodes.csv
+-rw-------  1 sdr3dd users   45366 Nov 29 17:20 lead_time.png
+-rw-------  1 sdr3dd users    9824 Nov 29 17:20 metrics_by_run.csv
+-rw-------  1 sdr3dd users  277233 Nov 29 17:20 metrics.json
+-rw-------  1 sdr3dd users  272419 Nov 29 17:20 risk_curves.png
+-rw-------  1 sdr3dd users 1084681 Nov 29 17:20 step_scores.csv.gz
+-rw-------  1 sdr3dd users   10108 Nov 29 17:20 summary.md
+ALLDONE 2026-11-29T17:23:52-05:00

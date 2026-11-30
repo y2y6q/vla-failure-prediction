@@ -1,0 +1,24 @@
+start 2026-11-29T17:27:08-05:00 job=23618178 host=udc-an28-18 sha12=d385567effd42e70
+b15d1e7ad750fc06e0c1b344be71598005e6af82167919044b2cff41cbeba13f  /scratch/sdr3dd/vla_features/evta0_spatial.npz
+b15d1e7ad750fc06e0c1b344be71598005e6af82167919044b2cff41cbeba13f  /scratch/sdr3dd/vla_features_sig8/evta0_spatial.npz
+-rw------- 1 sdr3dd users 165657822 Nov 26 05:01 /scratch/sdr3dd/vla_features/evta0_spatial.npz
+lrwxrwxrwx 1 sdr3dd users        46 Nov 26 20:15 /scratch/sdr3dd/vla_features_sig8/evta0_spatial.npz -> /scratch/sdr3dd/vla_features/evta0_spatial.npz
+12 rerun rc=0 2026-11-29T17:27:57-05:00
+best epoch first [11, 33, 29, 38, 27] rerun [11, 29, 21, 31, 22]
+eVTA0 early first [0.9418, 0.9495, 0.9469, 0.9516, 0.9471] rerun [0.9427, 0.9498, 0.943, 0.9425, 0.9462]
+CV all_runs auroc_early 0.716 -> 0.717 | auroc 0.902 -> 0.905 | recall 0.740 -> 0.758 | fpr 0.139 -> 0.140 | accuracy 0.829 -> 0.833
+CV 20261126_034050 auroc_early 0.698 -> 0.697 | auroc 0.887 -> 0.896 | recall 0.720 -> 0.768 | fpr 0.168 -> 0.104 | accuracy 0.776 -> 0.832
+CV nas10_20261126_035939 auroc_early 0.818 -> 0.812 | auroc 0.926 -> 0.917 | recall 0.822 -> 0.778 | fpr 0.132 -> 0.141 | accuracy 0.860 -> 0.844
+CV nas20_20261126_043138 auroc_early 0.622 -> 0.632 | auroc 0.849 -> 0.850 | recall 0.650 -> 0.700 | fpr 0.126 -> 0.163 | accuracy 0.820 -> 0.804
+CV nas5_20261126_041436 auroc_early 0.825 -> 0.828 | auroc 0.931 -> 0.928 | recall 0.857 -> 0.800 | fpr 0.140 -> 0.140 | accuracy 0.860 -> 0.852
+eVTA0 all_runs auroc_early 0.716 -> 0.717 | auroc 0.902 -> 0.905 | recall 0.977 -> 0.955 | fpr 0.600 -> 0.536 | accuracy 0.553 -> 0.594
+eVTA0 20261126_034050 auroc_early 0.698 -> 0.697 | auroc 0.887 -> 0.896 | recall 0.984 -> 0.952 | fpr 0.640 -> 0.544 | accuracy 0.672 -> 0.704
+eVTA0 nas10_20261126_035939 auroc_early 0.818 -> 0.812 | auroc 0.926 -> 0.917 | recall 0.978 -> 1.000 | fpr 0.561 -> 0.512 | accuracy 0.536 -> 0.580
+eVTA0 nas20_20261126_043138 auroc_early 0.622 -> 0.632 | auroc 0.849 -> 0.850 | recall 0.983 -> 0.933 | fpr 0.653 -> 0.584 | accuracy 0.500 -> 0.540
+eVTA0 nas5_20261126_041436 auroc_early 0.825 -> 0.828 | auroc 0.931 -> 0.928 | recall 0.943 -> 0.943 | fpr 0.567 -> 0.512 | accuracy 0.504 -> 0.552
+tf_s0 values differing 22703 of 29218 max 0.1228 mean 0.0064
+tf_s1 values differing 28051 of 29218 max 0.9965 mean 0.1139
+tf_s2 values differing 29047 of 29218 max 0.9769 mean 0.091
+tf_s3 values differing 29160 of 29218 max 0.9519 mean 0.0401
+tf_s4 values differing 28370 of 29218 max 0.9691 mean 0.0665
+RERUNDONE 2026-11-29T17:27:58-05:00

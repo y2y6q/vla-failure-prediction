@@ -148,23 +148,7 @@ def load_run(run_dir: Path, cnn_dirs: list[Path], how: str) -> list[dict]:
 
 
 # ----------------------------------------------------------------------------------------------- models
-class TFHead(nn.Module):
-    """Causal Transformer: p_t depends on steps 0..t (padding at the end does not change earlier outputs)."""
-
-    def __init__(self, d_in: int, hidden: int = 128, layers: int = 2, heads: int = 4, p_drop: float = 0.3,
-                 max_len: int = 512):
-        super().__init__()
-        self.proj = nn.Sequential(nn.Dropout(0.1), nn.Linear(d_in, hidden), nn.ReLU(), nn.Dropout(p_drop))
-        self.pos = nn.Embedding(max_len, hidden)
-        layer = nn.TransformerEncoderLayer(hidden, heads, 2 * hidden, dropout=0.1, batch_first=True)
-        self.enc = nn.TransformerEncoder(layer, layers, enable_nested_tensor=False)
-        self.out = nn.Linear(hidden, 1)
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        T = x.shape[1]
-        h = self.proj(x) + self.pos(torch.arange(T, device=x.device))[None]
-        mask = torch.triu(torch.ones(T, T, dtype=torch.bool, device=x.device), diagonal=1)   # True = not attended
-        return self.out(self.enc(h, mask=mask)).squeeze(-1)
+TFHead = p12.TFHead   # causal Transformer; defined here for Exp 3, moved unchanged to 12 on 11-29 (Exp 1 uses it too)
 
 
 def build(head: str, d_in: int) -> nn.Module:

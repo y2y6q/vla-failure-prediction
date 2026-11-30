@@ -1,0 +1,17 @@
+method,threshold,seeds,category,n,alarm_share,t_warn_median,t_fail_median,lead_median,warned_before_fail_share
+time,evta0,1,Missed Grasp,28,1.0,134.0,64.0,-70.0,0.0
+time,evta0,1,Wrong Placement,25,1.0,134.0,100.0,-34.0,0.04
+time,evta0,1,(all failures),53,1.0,134.0,73.0,-61.0,0.019
+time,evta0,1,(successes),147,0.048,134.0,,,
+tf,evta0,5,Missed Grasp,28,1.0,14.3,64.0,48.5,0.964
+tf,evta0,5,Wrong Placement,25,0.904,53.3,100.0,48.7,0.597
+tf,evta0,5,(all failures),53,0.955,17.0,73.0,49.0,0.8
+tf,evta0,5,(successes),147,0.536,21.2,,,
+time,cv,1,Missed Grasp,28,1.0,101.0,64.0,-39.0,0.0
+time,cv,1,Wrong Placement,25,1.0,101.0,100.0,-2.0,0.24
+time,cv,1,(all failures),53,1.0,101.0,73.0,-34.0,0.113
+time,cv,1,(successes),147,0.075,101.0,,,
+tf,cv,5,Missed Grasp,28,0.993,35.9,64.0,26.6,0.907
+tf,cv,5,Wrong Placement,25,0.496,158.8,100.0,-56.3,0.206
+tf,cv,5,(all failures),53,0.758,49.0,73.0,19.1,0.7
+tf,cv,5,(successes),147,0.14,41.0,,,
