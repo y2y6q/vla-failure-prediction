@@ -1,16 +1,121 @@
-# LIBERO 轻量级 VLA 失败预测：环境与数据准备（第 0 阶段）
+# 冻结 SmolVLA 的轻量级失败预测（LIBERO-Spatial，盘子旁任务）
 
-UVA 机器人课程 Final Project。本阶段只做环境、基线运行和数据核查，**不训练任何模型**，也不修改 VLA 权重和 LIBERO 的成功条件。
+UVA 机器人课程（CS 6501）Final Project。给冻结的 SmolVLA 做轻量级失败预测：只训练小的失败预测器，**不训练、不修改 VLA 权重**，也不改 LIBERO 的成功条件。主要结果见下面的"结果总览"，每一步的细节和检查见"当前状态"和后面各节。
 
 - VLA：[`lerobot/smolvla_libero`](https://huggingface.co/lerobot/smolvla_libero)（冻结使用）
 - 数据：[`notmuch2/eVTA0_datasets`](https://huggingface.co/datasets/notmuch2/eVTA0_datasets)（只下载目标任务）
 - 环境：[`huggingface/lerobot`](https://github.com/huggingface/lerobot) 的 LIBERO 集成
 - 任务：LIBERO-Spatial `pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate`
 - 组内计划（分工、目标、实验、指标）：[`docs/team_plan.md`](docs/team_plan.md)
+- 实验编号（2026-11-29 起，和演示视频、论文的顺序一致）：
+  - 实验 1：失败预测器（CNN 特征 + 小头，在 eVTA0 上训练），对比 eVTA0-4B 和按步数；
+  - 实验 2：SmolVLA 内部特征 vs CNN 特征 vs 免训练信号（原来叫"实验 3"）；
+  - 实验 3：用风险调节重新查询的闭环实验，包括扰动条件和 D′（原来叫"实验 2"）。
+  - 本 README 和 `docs/team_plan*.md` 已按新编号改写。目录和文件名保留旧编号：`outputs/exp2_*` 属于现在的实验 3，`outputs/exp3_*`、`reports/exp3_*` 属于现在的实验 2。脚本注释、带日期的计划文档（`docs/plan_*.md`、`docs/demo_video_plan.md`）、日志和 git 提交说明也保留旧编号。
+
+## 结果总览（截至 2026-12-01）
+
+这一节只汇总，数字都来自后面对应的步骤和 `outputs/` 里的文件，检查和限制见各步。图都来自实际运行：仿真录像截图、结果文件画的图，或者课程演示视频的截帧（录像加字幕）。**演示视频第二版的截帧里写的 "Exp 2"，是现在编号下的实验 3。**
+
+### 任务和方法
+
+- 任务：LIBERO-Spatial 任务 id 8，"把盘子旁边的黑碗拿起来放到盘子上"。策略是冻结的 `lerobot/smolvla_libero`。
+- SmolVLA 每查询一次输出 50 步动作。检查点默认把 50 步全部执行完才再查询一次；一条 episode 最多 280 步，成功与否由 LIBERO 自己判定。
+- 失败预测器（实验 1）：每一步把主相机和腕部相机的图像各过一遍冻结的 ResNet-18（各 512 维），再加 8 维机器人状态，共 1032 维，输入一个小头（MLP / GRU / Transformer），输出这一条最后会失败的概率。没有用 action。只用公开的 eVTA0 数据（10 个任务，400 条）训练，SmolVLA 的运行不参与训练。
+- 闭环（实验 3 的 D 组）：风险高时提前重新查询 SmolVLA。
+
+<img src="outputs/demo_video/check_frames/2_setup_t010.7s.jpg" width="640" alt="任务、两路相机和 SmolVLA 的设置（演示视频截帧）">
+<img src="outputs/demo_video/check_frames/3_idea_t021.7s.jpg" width="640" alt="失败预测器和按风险重新查询的流程（演示视频截帧）">
+
+### 实验 1：在 eVTA0 上训练的预测器，能不能在 SmolVLA 上提前报警？（第 11–14、20 步）
+
+测试集是 SmolVLA 的 200 条运行（4 组 × 同样 50 个场景），53 条失败。阈值用 CV：在同一组的另一半 episode 上选，要求成功的 episode 误报不超过 10%。MLP / GRU / Transformer 是 5 个种子的平均。
+
+| 方法 | 第 20–80 步 AUROC | 整条 AUROC | 召回率 | 误报率 | 没抓到碗：中位报警步 / 比失败早几步 | 每步耗时 |
+|---|---|---|---|---|---|---|
+| 按已走步数报警（对照） | 0.50 | 1.00 | 1.00 | 0.07 | 101 / −39 | – |
+| CNN + MLP | 0.70 | 0.98 | 0.90 | 0.14 | 30 / +33 | 2.9 ms（3090） |
+| CNN + GRU | 0.70 | 0.90 | 0.75 | 0.18 | 40 / +25 | 3.0 ms（3090） |
+| CNN + Transformer | 0.72 | 0.90 | 0.74 | 0.14 | 41 / +23 | 3.8 ms（3090） |
+| eVTA0-4B（公开的 4B 模型，不训练） | 0.58 | 0.59 | 0.19 | 0.10 | 只报了 18%，都在开头 | 215 ms（A40） |
+
+- 整条 AUROC 高不说明问题：失败的都跑满 280 步，按步数报警整条就是 1.00。真正能比的是前 80 步，预测器 0.70 左右，按步数 0.50。
+- 免训练信号（每次查询多采 8 条动作，看分散程度）在它自己的 4 组运行上，前 80 步只有 0.48–0.57（每 5 步查询的那组 0.71），每次查询还多花 1.2–2.1 秒（第 13 步）。
+- 阈值不能直接从 eVTA0 搬过来：搬过来 MLP 误报 51%、GRU 90%。
+
+<img src="outputs/exp1_predictors_v2_tf/auroc_vs_step.png" width="900" alt="AUROC 随步数变化">
+
+上图：AUROC 随步数变化（第 t 步的分数取前 t 步风险的最大值）。前四个小图分别是参考组（`20261126_034050`，每 50 步查询）、B 组（`nas10`，每 10 步）、C 组（`nas20`，每 20 步）、A 组（`nas5`，每 5 步），最后一个是 4 组合计。time 是按步数报警，tf 是 Transformer。
+
+<img src="outputs/demo_video/check_frames/4_predict_t032.0s.jpg" width="640" alt="一条成功和一条失败的在线风险曲线（演示视频截帧）">
+
+### 失败类型（第 7–9、14、16 步）
+
+SmolVLA 的失败只有两类，判定用机器人状态的规则，再由 Claude 逐条看图核对（还没有第二个人复核）。
+
+| 失败类型 | 是什么样 | 3090 四组 53 条里 | MLP（CV 阈值）能不能提前报警 |
+|---|---|---|---|
+| 没抓到碗 | 第一次合拢在第 46–53 步，手指合到底时中间是空的，之后多在盘子上方徘徊到超时 | 28 | 28 条全报了，中位第 30 步，比手指合空早 33 步，79% 在合空之前 |
+| 放错位置 | 碗被搬到盘子上方后松开（多在第 93–119 步），搭在盘沿上或落在盘子旁边 | 25 | 79% 报了，但中位第 155 步，只有 8% 在松开之前 |
+
+- 规则和看图一致 48/53，不一致的 5 条用更密的帧重新判过；有 2 条是手指夹住了盘子边，只看状态会误判。
+- 更频繁地重新查询，救回的主要是"放错位置"（13 → 2–6 条），"没抓到碗"只从 12 降到 5–6 条。第 4、33、46、47 个场景在 15 次运行（5 组 × 3 个种子）里一次都没成功。
+- **还没做**：预测器只输出"会不会失败"，不判断"会是哪一种失败"。
+
+<img src="outputs/smolvla_batch_20261126_034050/failures/episode_004.jpg" width="640" alt="没抓到碗：第 4 个场景">
+
+上图：没抓到碗（检查点默认设置，第 4 个场景）。夹爪一直空着停在盘子上方，直到 280 步超时。
+
+<img src="outputs/smolvla_batch_20261126_034050/failures/episode_021.jpg" width="640" alt="放错位置：第 21 个场景">
+
+上图：放错位置（同一组，第 21 个场景）。碗被夹起来搬到盘子边上，第 99 步在盘子区域松开，碗搭在盘子右沿上。
+
+### 实验 2：SmolVLA 自己的内部特征，比相机图像的 CNN 特征更早看出失败吗？（第 22 步）
+
+在 SmolVLA 自己的 1150 条无扰动运行上训练和测试，按场景 5 折交叉验证（测试的场景没在训练里出现过）。
+
+| 方法 | 第 20–80 步 AUROC | 场景 bootstrap 95% |
+|---|---|---|
+| 按步数（对照） | 0.500 | 0.50–0.50 |
+| flow-matching loss（Diff-DAgger 式，免训练） | 0.537 | 0.48–0.59 |
+| 内部特征，马氏距离（不用失败标签） | 0.659 | 0.57–0.74 |
+| 内部特征 + MLP | 0.686 | 0.60–0.79 |
+| 内部特征 + GRU | 0.683 | 0.56–0.77 |
+| CNN 特征 + MLP | 0.760 | 0.69–0.83 |
+| CNN 特征 + GRU | 0.719 | 0.60–0.77 |
+
+- **假设不成立**：内部特征比 CNN 特征低 0.04–0.08，差的区间都包含 0。
+- 内部特征显著好于 flow-matching loss（+0.13 到 +0.15）；flow-matching loss 本身接近随机。
+
+### 实验 3：按风险决定什么时候重新查询（第 15–19、23 步）
+
+| 组 | 无扰动 seed 1000 | 无扰动 3 个种子合计 | 每条 VLA 调用（3 个种子） | 碗挪 3 cm（seed 1000） |
+|---|---|---|---|---|
+| 默认（每 50 步查询） | 24/50 | 67/150 | 4.3 | 20/50 |
+| A：每 5 步 | 40/50 | 115/150 | 28.3 | 34/50 |
+| B：每 10 步 | 42/50 | 116/150 | 14.1 | 32/50 |
+| C：每 20 步 | 38/50 | 111/150 | 7.6 | 31/50 |
+| D：每 20 步，风险高时提前到 10 / 5 步 | 42/50 | 111/150 | 17.0 | 34/50 |
+
+- 比默认查询得勤，成功率显著提高 29–33 个百分点（Holm 校正，按场景 bootstrap 区间远离 0）。
+- A、B、C、D 之间分不出高下。D 没有比固定每 10 步更好，也没有更省：多出的查询大多花在没救回来的失败上。
+- 碗挪 3 cm 后五组合计 186 → 151 条成功（−14 个百分点）。
+- D′（把风险换成内部特征的风险，3090 上 3 个种子）：112/150，对照 C′ 108/150，不显著；每条调用 19.0 对 7.7。
+
+<img src="outputs/demo_video/check_frames/5_push_t045.4s.jpg" width="640" alt="碗挪 3 cm：默认组失败，D 组成功（演示视频截帧）">
+
+上图：同一个场景挪碗，默认组失败、D 组成功。这个场景是按事先定好的规则挑的；50 个场景里默认失败而 D 成功的有 17 个，反过来的有 3 个。
+
+### 还没做 / 已知限制
+
+- 失败类型分类器（预测会是哪一种失败）没做；失败标注的第二人复核（第 17 步）还在等人标。
+- 4 组运行用的是同一组 50 个初始场景，200 条不是相互独立的样本。
+- SmolVLA 上的分数都在录像 mp4 解码出的帧上算；压缩会让分数整体偏高约 0.1，但区分成败的能力基本不变（第 15 步）。
+- 演示视频 mp4、录像、HDF5 和模型权重不在 git 里。
 
 ## 部署（队友和 AI agent 照这一节做）
 
-分两部分。**A 数据部分**在任何系统上都能做，已实际验证。**B 仿真部分**（LeRobot + LIBERO + SmolVLA）只能在 Linux 上装，2026-11-26 已在 Rivanna（RTX 3090）上把安装、列任务、跑 SmolVLA 一次这三步都跑通，还跑了 50 条批量和实验 2 的固定间隔组（见"第 8–10 步"和"当前状态"）。项目规则见 [`AGENTS.md`](AGENTS.md)，例如不训练、不修改 VLA，也不改 LIBERO 的成功条件。
+分两部分。**A 数据部分**在任何系统上都能做，已实际验证。**B 仿真部分**（LeRobot + LIBERO + SmolVLA）只能在 Linux 上装，2026-11-26 已在 Rivanna（RTX 3090）上把安装、列任务、跑 SmolVLA 一次这三步都跑通，还跑了 50 条批量和实验 3 的固定间隔组（见"第 8–10 步"和"当前状态"）。项目规则见 [`AGENTS.md`](AGENTS.md)，例如不训练、不修改 VLA，也不改 LIBERO 的成功条件。
 
 已有的结果（统计 CSV、失败分类表、每条轨迹的关键帧图）都在 `outputs/` 里，不重跑也能直接看。
 
@@ -119,19 +224,19 @@ bash scripts/02_run_smolvla_once.sh
 | 7b 饼干盒任务 19 条失败：四类 + Timeout | ✅ 规则判定 + 逐条看图复核，并生成论文表格 | `scripts/06_failure_categories.py`, `outputs/failure_categories_cookie_box/*`, `data/labels/cookie_box_failure_review.csv` |
 | 8 SmolVLA 批量 50 条（检查点默认：每 50 步查询一次模型） | ✅ 25/50 成功（50%，95% CI 36.6–63.4%），失败全部是 280 步超时；07b 的 11 项检查全部通过 | `scripts/07_run_smolvla_batch.sh`, `scripts/07a_eval_one_recording_per_episode.py`, `scripts/07b_summarize_batch.py`, `outputs/smolvla_batch_20261126_034050/`, `reports/batch50_udc-an28-18.log` |
 | 9 SmolVLA 运行的失败分类 | ✅ 状态规则 + 看图（Claude 初看，**待第二人复核**）：3090 四组共 53 条失败 = 没抓到碗 28 / 放错位置 25；没有掉落；规则与看图一致 48/53，5 条不一致已用加密帧裁定。A40 五组的 64 条见第 16 行 | `scripts/08_smolvla_failure_types.py`, `data/labels/smolvla_batch_*_review.csv`, `outputs/smolvla_batch_*/failure_types*` |
-| 10 实验 2 无扰动：A 每 5 步 / B 每 10 步 / C 每 20 步 | ✅ 3090 上（A、B、C 三组同时跑）：A 43/50、B 41/50、C 38/50，三组都比检查点默认（25/50）好，配对 McNemar p ≤ 0.0023。主表已换成同一块 A40 上的五组（第 16 行），这一行作为补充；扰动条件未开始 | `scripts/09_compare_batches.py`, `outputs/exp2_no_disturbance/`, `outputs/smolvla_batch_nas{5,10,20}_*/`, `reports/batch_nas_10_5_20_udc-an28-18.log` |
+| 10 实验 3 无扰动：A 每 5 步 / B 每 10 步 / C 每 20 步 | ✅ 3090 上（A、B、C 三组同时跑）：A 43/50、B 41/50、C 38/50，三组都比检查点默认（25/50）好，配对 McNemar p ≤ 0.0023。主表已换成同一块 A40 上的五组（第 16 行），这一行作为补充；扰动条件未开始 | `scripts/09_compare_batches.py`, `outputs/exp2_no_disturbance/`, `outputs/smolvla_batch_nas{5,10,20}_*/`, `reports/batch_nas_10_5_20_udc-an28-18.log` |
 | 11 图像方向核对（实验 1 之前） | ✅ SmolVLA 录像按 RGB、不翻转，与 eVTA0 第一帧最接近（中位差 4.2 / 5.5，次优方案 14.6 / 18.5，满分 255） | `scripts/10_check_image_domain.py`, `outputs/image_domain_check/` |
 | 12 下载 LIBERO-Spatial 全部 10 个任务（实验 1 训练数据） | ✅ Rivanna `/scratch`，23.7 GB，10 个文件 SHA256 全部一致 | `scripts/download_evta0.sh spatial`, `reports/evta0_spatial_download_udc-an28-18.log` |
 | 13 免训练信号（每次查询多采样 8 条动作，看分散程度） | ✅ 4 组各 50 条（参考组 / C / B 在 3090，A 组在 A40 重跑）。逐条复现不成立（相同的只有 50 / 20 / 28 / 13 条），所以用各组自己的成败和失败类型。前 80 步 AUROC 参考组、C、B 组 0.48–0.57，A 组 0.71；整条 AUROC 高但大多是事后报警；每次查询多花 1.2–2.1 s | `scripts/07a_eval_one_recording_per_episode.py`, `scripts/13_eval_signal.py`, `outputs/exp1_signal/`, `outputs/smolvla_batch_*sig8_*/`, `reports/signal_*` |
 | 14 实验 1：CNN 特征 + MLP / GRU / Transformer 预测器 | ✅ 3090 上训练 5 个种子 × 3 个版本。前 80 步 AUROC：MLP / GRU 0.70（按步数 0.50）；阈值从 eVTA0 直接搬来误报 51% / 90%，在 SmolVLA 一半成功 episode 上校准后 MLP 误报 14%、召回 90%；"没抓到碗"中位提前 33 步报警，"放错位置"基本是事后才报。同一配方在 A40 上重训一遍、在信号运行上评估：前 80 步 0.71，召回 0.86、误报 0.13。11-29 补因果 Transformer（同一配方、同一块 3090、4 个版本都跑了）：前 80 步 0.72，CV 下召回 0.74、误报 0.14，和 MLP / GRU 差不多，没有更好；重训的 MLP / GRU 和已提交的逐位相同；Transformer 在 GPU 上训练不逐位可复现，重跑一次合计指标变化不超过 0.02 | `scripts/11_extract_features.py`, `scripts/12_train_predictors.py`, `scripts/14_exp1_by_failure_type.py`, `outputs/exp1_predictors*/`, `reports/exp1_train_*`, `reports/exp1_tf_*`, `docs/plan_2026-11-29_exp1_tf.md` |
-| 15 实验 2 D 组：风险高时提前重新查询（无扰动） | ✅ A40 上 50 条：42/50（84%），每条 VLA 调用 14.2 次（成功的 8.4 次），和 A 组（43/50，24.8 次）、B 组（41/50，13.3 次）成功率相当（配对 p = 1）；同卡对照 C 组 38/50。在线风险（原始帧）比录像 mp4 上算的低约 0.1，阈值改用"只记风险"的运行重新校准 | `scripts/15_risk_adaptive.py`, `scripts/07a_eval_one_recording_per_episode.py`, `outputs/exp2_risk_adaptive/`, `outputs/smolvla_batch_nas20_risk*/`, `reports/risk*_udc-ba06-35.log` |
-| 16 实验 2 无扰动：五组在同一块 A40 上（seed 1000，11-27 计划第 1、2 项） | ✅ 默认 24、A 40、B 42、C 38、D 42（/50），五组都开风险计算（只有 D 用它）。A、B、C、D 都显著好于默认（+28 到 +36 个百分点；按场景 bootstrap 区间不含 0，且 Holm p < 0.05）；A–D 之间事先定好的比较都不显著（D 对 B 是 42 对 42，每条调用 14.2 对 12.9 次）。同一组在 A40 和 3090 上成功数差 0–3，逐场景一致 44–47/50。失败 64 条 = 没抓到碗 32 / 放错位置 29 / 其他 3（超时仍抓着）；默认、A、B 三组先盲看图再跑 08，规则与看图一致 40/44；C、D 两组看图时已见过 08 的结果（一致 19/20） | `outputs/exp2_a40/`, `scripts/16_compare_groups.py`, `outputs/smolvla_batch_*riskShadow_20261127_*/`, `data/labels/smolvla_batch_*riskShadow*_review.csv`, `reports/plan1127_chain_udc-ba06-35.sh` |
+| 15 实验 3 D 组：风险高时提前重新查询（无扰动） | ✅ A40 上 50 条：42/50（84%），每条 VLA 调用 14.2 次（成功的 8.4 次），和 A 组（43/50，24.8 次）、B 组（41/50，13.3 次）成功率相当（配对 p = 1）；同卡对照 C 组 38/50。在线风险（原始帧）比录像 mp4 上算的低约 0.1，阈值改用"只记风险"的运行重新校准 | `scripts/15_risk_adaptive.py`, `scripts/07a_eval_one_recording_per_episode.py`, `outputs/exp2_risk_adaptive/`, `outputs/smolvla_batch_nas20_risk*/`, `reports/risk*_udc-ba06-35.log` |
+| 16 实验 3 无扰动：五组在同一块 A40 上（seed 1000，11-27 计划第 1、2 项） | ✅ 默认 24、A 40、B 42、C 38、D 42（/50），五组都开风险计算（只有 D 用它）。A、B、C、D 都显著好于默认（+28 到 +36 个百分点；按场景 bootstrap 区间不含 0，且 Holm p < 0.05）；A–D 之间事先定好的比较都不显著（D 对 B 是 42 对 42，每条调用 14.2 对 12.9 次）。同一组在 A40 和 3090 上成功数差 0–3，逐场景一致 44–47/50。失败 64 条 = 没抓到碗 32 / 放错位置 29 / 其他 3（超时仍抓着）；默认、A、B 三组先盲看图再跑 08，规则与看图一致 40/44；C、D 两组看图时已见过 08 的结果（一致 19/20） | `outputs/exp2_a40/`, `scripts/16_compare_groups.py`, `outputs/smolvla_batch_*riskShadow_20261127_*/`, `data/labels/smolvla_batch_*riskShadow*_review.csv`, `reports/plan1127_chain_udc-ba06-35.sh` |
 | 17 失败类型第二人复核 | ⏳ 网页已生成：3090 四组 53 条 + A40 五组 64 条，打乱顺序，只显示 6 帧图和四类定义。等第二人标注，再用 `17 agree` 算一致率和 kappa | `scripts/17_label_review.py`, `outputs/label_review/` |
-| 18 实验 2 加种子：seed 2000、3000 各五组 | ✅ A40 上十组，07b 检查全部通过。三个种子合计（/150）：默认 67、A 115、B 116、C 111、D 111。A–D 都显著好于默认（+29 到 +33 个百分点），A–D 之间不显著；D 每条调用 17.0 次，B 14.1 次。第 4、33、46、47 个场景 15 次全失败。新种子的失败类型只用 08 自动分类。15 check：实验 1 的预测器在这些运行上整条 AUROC 0.85–0.99，前 80 步平均 0.53–0.87（中位 0.66） | `scripts/16_compare_groups.py`, `outputs/exp2_multiseed/`, `outputs/smolvla_batch_*_s{2000,3000}_*/`, `reports/plan1127_s{2000,3000}_*_udc-ba06-35.log` |
-| 19 实验 2 扰动条件：碗移动 3 cm（11-27 计划第 4 项） | ✅ A40 上五组各 50 条（seed 1000）。成功：默认 20、A 34、B 32、C 31、D 34（无扰动时 24 / 40 / 42 / 38 / 42）。五组合计 186 → 151，b / c = 49 / 14（−14 个百分点，按场景 bootstrap −22 到 −7）；单组只有 B 的下降在 Holm 后显著（10 / 0）。有扰动时 A、D 显著好于默认，A–D 之间不显著。D 挪碗后每条提前查询 11.9 次，但没换来更多成功；风险没有专门对挪碗起反应。18 的检查：每组 47–48 条触发、都是 3.0 cm，不合格的条目在第 2、4、33、43、46、47 个场景，已列出未删。另发现：配对的两条除最前几条外从第 1 步就不同，因为策略噪声整个运行共用一串随机数 | `scripts/07a_eval_one_recording_per_episode.py`, `scripts/18_disturb_check.py`, `scripts/20_disturb_compare.py`, `outputs/exp2_disturb/`, `outputs/smolvla_batch_*disturb*/`, `reports/plan1127_step4_chain_udc-ba06-35.*`, `reports/plan1127_d3_*` |
+| 18 实验 3 加种子：seed 2000、3000 各五组 | ✅ A40 上十组，07b 检查全部通过。三个种子合计（/150）：默认 67、A 115、B 116、C 111、D 111。A–D 都显著好于默认（+29 到 +33 个百分点），A–D 之间不显著；D 每条调用 17.0 次，B 14.1 次。第 4、33、46、47 个场景 15 次全失败。新种子的失败类型只用 08 自动分类。15 check：实验 1 的预测器在这些运行上整条 AUROC 0.85–0.99，前 80 步平均 0.53–0.87（中位 0.66） | `scripts/16_compare_groups.py`, `outputs/exp2_multiseed/`, `outputs/smolvla_batch_*_s{2000,3000}_*/`, `reports/plan1127_s{2000,3000}_*_udc-ba06-35.log` |
+| 19 实验 3 扰动条件：碗移动 3 cm（11-27 计划第 4 项） | ✅ A40 上五组各 50 条（seed 1000）。成功：默认 20、A 34、B 32、C 31、D 34（无扰动时 24 / 40 / 42 / 38 / 42）。五组合计 186 → 151，b / c = 49 / 14（−14 个百分点，按场景 bootstrap −22 到 −7）；单组只有 B 的下降在 Holm 后显著（10 / 0）。有扰动时 A、D 显著好于默认，A–D 之间不显著。D 挪碗后每条提前查询 11.9 次，但没换来更多成功；风险没有专门对挪碗起反应。18 的检查：每组 47–48 条触发、都是 3.0 cm，不合格的条目在第 2、4、33、43、46、47 个场景，已列出未删。另发现：配对的两条除最前几条外从第 1 步就不同，因为策略噪声整个运行共用一串随机数 | `scripts/07a_eval_one_recording_per_episode.py`, `scripts/18_disturb_check.py`, `scripts/20_disturb_compare.py`, `outputs/exp2_disturb/`, `outputs/smolvla_batch_*disturb*/`, `reports/plan1127_step4_chain_udc-ba06-35.*`, `reports/plan1127_d3_*` |
 | 20 实验 1 的 eVTA0-4B 基线（11-27 计划第 5 项） | ✅ 公开的 eVTA0 奖励模型（Qwen3-VL-4B + LoRA，不训练）在实验 1 同样 200 条上打分（每 4 步一次）。按事先定的指标基本随机：整条 AUROC 0.59（0.49–0.68），召回 0.19、误报 0.10，报警几乎都在开头（MLP 0.98 / 召回 0.90）。原因：它的成功概率开头对所有 episode 都是 0.17，之后随进展上升；只看第 t 步时第 40 步后才有区分度，且每一步都不比 MLP 好。每步 215 ms，MLP 约 3 ms | `scripts/setup_evta0_env.sh`, `scripts/19_evta0_baseline.py`, `outputs/exp1_evta0/`, `reports/setup_evta0_*`, `reports/evta0_*_udc-ba06-35.log`, `reports/pip_freeze_evta0_*.txt` |
 | 21 课程演示视频 | ✅ 第二版（11-29）：`21_demo_video.py` 在 Rivanna CPU 节点上生成（课程账户，作业 23613417，25 秒）：66.7 秒，1280×720，H.264，30 fps，2001 帧，无声，只用字幕。画面全是运行时的录像，风险曲线和查询时刻来自同一次运行的 `risk.jsonl.gz`，episode 按 `docs/demo_video_plan.md` 里事先写好的规则挑（和第一版相同）。第二版改了第一版的 7 处不准：流程图、提前查询的说法、7.55 显示成 7.5、挪碗那段像是预测器察觉了挪碗、挑选规则没写明、挪碗那一行没有对照、结尾说得太宽。画面上的数字逐条和本 README 核对过（`numbers_check.md`）。用户看过第二版，同意。已下载到本地，SHA-256 一致，本地也解出全部 2001 帧。mp4 不进 git，由用户在 Canvas 提交 | `scripts/21_demo_video.py`, `docs/demo_video_plan.md`, `outputs/demo_video/`（mp4 不进 git）, `reports/demo_video_*` |
-| 22 实验 3：SmolVLA 内部特征 vs CNN 特征 vs 免训练信号（新方向，11-29） | ✅ 离线提取 28 次运行 1400 条（3090，22），按场景 5 折交叉验证（23）。第 20–80 步 AUROC：内部特征 0.67–0.69，CNN 特征 0.72–0.76，配对差 −0.04 到 −0.08，区间都含 0，**假设不成立**；内部特征显著好于 flow-matching loss（+0.13 到 +0.15），flow-matching loss 本身 0.54，接近随机。在线旁路（07 `INTERNAL_SHADOW=1`）冒烟 2 条：执行的动作和 034050 逐步完全一样；在线和离线特征余弦相似度中位 0.999；每步多 0.44 s。D′ 闭环见第 23 行 | `scripts/22_vla_internal_signals.py`, `scripts/23_internal_predictors.py`, `scripts/24_internal_shadow_check.py`, `outputs/exp3_internal/`, `outputs/exp3_shadow_check/`, `outputs/smolvla_batch_intShadow_20261129_095447/`, `reports/exp3_*`, `reports/vla_internal_*`, `reports/internal_shadow_*` |
+| 22 实验 2：SmolVLA 内部特征 vs CNN 特征 vs 免训练信号（新方向，11-29） | ✅ 离线提取 28 次运行 1400 条（3090，22），按场景 5 折交叉验证（23）。第 20–80 步 AUROC：内部特征 0.67–0.69，CNN 特征 0.72–0.76，配对差 −0.04 到 −0.08，区间都含 0，**假设不成立**；内部特征显著好于 flow-matching loss（+0.13 到 +0.15），flow-matching loss 本身 0.54，接近随机。在线旁路（07 `INTERNAL_SHADOW=1`）冒烟 2 条：执行的动作和 034050 逐步完全一样；在线和离线特征余弦相似度中位 0.999；每步多 0.44 s。D′ 闭环见第 23 行 | `scripts/22_vla_internal_signals.py`, `scripts/23_internal_predictors.py`, `scripts/24_internal_shadow_check.py`, `outputs/exp3_internal/`, `outputs/exp3_shadow_check/`, `outputs/smolvla_batch_intShadow_20261129_095447/`, `reports/exp3_*`, `reports/vla_internal_*`, `reports/internal_shadow_*` |
 | 23 D′：用内部特征的风险做闭环（11-29） | ✅ 3090 上，规则和 D 相同，风险换成 23 的 int_mlp（场景 k 用没见过 k 的折模型），阈值在 C′（只记风险）上校准：τ_low 0.174、τ_high 0.382。seed 1000：D′ 38/50，C′ 38/50，成功的场景完全相同（b / c 0 / 0）；每条 VLA 调用 18.4 对 7.3，多出的大多花在失败上。三个种子合计 D′ 112、C′ 108（/150），b / c 6 / 10，按场景 bootstrap −3.3 到 +8.7 个百分点，**不显著**，和事先预期一致。D′ 对 A40 的 D：38 对 42，p = 0.22（跨卡，两个因素同时变）。在线风险整条 AUROC 0.99–1.00，第 20–80 步 0.57–0.72。25 check 6 次运行全部通过（在线对离线最大差 5.0e-06） | `docs/plan_2026-11-29_dprime.md`, `scripts/25_dprime.py`, `scripts/07a_eval_one_recording_per_episode.py`, `scripts/23_internal_predictors.py`, `outputs/exp3_dprime/`, `outputs/smolvla_batch_nas20_risk*_intShadow_*/`, `reports/dprime_*` |
 
 ## 目录
@@ -157,22 +262,22 @@ vla_failure_prediction/
 │   ├── 07a_eval_one_recording_per_episode.py  # lerobot-eval 包装：每条录进自己的文件夹，数模型调用次数
 │   ├── 07b_summarize_batch.py   # 批量结果汇总、11 项检查、首末帧总览图、每条失败的 6 帧图
 │   ├── 08_smolvla_failure_types.py  # SmolVLA 录像的失败四分类（复用 04 的规则）+ 与看图标注对比 + 加密帧图
-│   ├── 09_compare_batches.py    # 几组批量结果配对比较（实验 2 表格）
+│   ├── 09_compare_batches.py    # 几组批量结果配对比较（实验 3 表格）
 │   ├── 10_check_image_domain.py # SmolVLA 录像和 eVTA0 图像的方向、通道顺序核对
 │   ├── 11_extract_features.py   # 实验 1：冻结 ResNet-18 逐步提取特征（eVTA0 + SmolVLA 录像）
 │   ├── 12_train_predictors.py   # 实验 1：训练 MLP / GRU / Transformer 失败预测器并在 SmolVLA 上评估（两种阈值协议）
 │   ├── 13_eval_signal.py        # 实验 1：免训练信号（SmolVLA 多采样的分散程度）打分，先核对逐条复现
 │   ├── 14_exp1_by_failure_type.py  # 实验 1：按失败类型统计报警比例和提前量
-│   ├── 15_risk_adaptive.py      # 实验 2 D 组：校准风险阈值（calibrate），核对在线风险与离线风险（check）
-│   ├── 16_compare_groups.py     # 实验 2：几组、几个种子的事先定好的比较（McNemar + Holm + 按场景 bootstrap）、难场景表
+│   ├── 15_risk_adaptive.py      # 实验 3 D 组：校准风险阈值（calibrate），核对在线风险与离线风险（check）
+│   ├── 16_compare_groups.py     # 实验 3：几组、几个种子的事先定好的比较（McNemar + Holm + 按场景 bootstrap）、难场景表
 │   ├── 17_label_review.py       # 失败类型第二人复核：生成打乱顺序的网页（page），算一致率和 kappa（agree）
-│   ├── 18_disturb_check.py      # 实验 2 扰动条件：核对每条的碗移动是否按设计发生
+│   ├── 18_disturb_check.py      # 实验 3 扰动条件：核对每条的碗移动是否按设计发生
 │   ├── 19_evta0_baseline.py     # 实验 1：eVTA0-4B 奖励模型基线，打分（score，GPU）和评估（eval）
-│   ├── 20_disturb_compare.py    # 实验 2 扰动条件：每组有扰动对同组无扰动的比较
+│   ├── 20_disturb_compare.py    # 实验 3 扰动条件：每组有扰动对同组无扰动的比较
 │   ├── 21_demo_video.py         # 课程演示视频：按事先写好的规则挑 episode，用录像和在线风险记录拼成 mp4，核对画面上的数字
-│   ├── 22_vla_internal_signals.py  # 实验 3：离线重跑冻结的 SmolVLA，逐步取 action expert 隐状态和 flow-matching loss
-│   ├── 23_internal_predictors.py   # 实验 3：内部特征 / CNN 特征上的小头和免训练信号，按场景 5 折交叉验证
-│   ├── 24_internal_shadow_check.py # 实验 3：核对在线旁路（07 INTERNAL_SHADOW=1）：回放、记账、在线对离线、开销
+│   ├── 22_vla_internal_signals.py  # 实验 2：离线重跑冻结的 SmolVLA，逐步取 action expert 隐状态和 flow-matching loss
+│   ├── 23_internal_predictors.py   # 实验 2：内部特征 / CNN 特征上的小头和免训练信号，按场景 5 折交叉验证
+│   ├── 24_internal_shadow_check.py # 实验 2：核对在线旁路（07 INTERNAL_SHADOW=1）：回放、记账、在线对离线、开销
 │   ├── 25_dprime.py             # 第 23 步 D′：内部特征风险的配置（config）、阈值校准（calibrate）、运行后核对（check）
 │   └── setup_evta0_env.sh       # eVTA0 基线的单独 conda 环境（版本按官方固定）
 ├── data/
@@ -183,7 +288,7 @@ vla_failure_prediction/
 │   ├── evta0/                   # 统计 CSV、inspection.json、成功/失败示例 PNG + GIF
 │   ├── smolvla_run_<时间>/       # 02 的单次运行
 │   ├── smolvla_batch_[nasN_][sig8_|riskD_|riskShadow_][disturb3cm_][intShadow_][sSEED_]<时间>/  # 07 的批量运行：汇总、检查、图、08 的失败分类（录像 recordings/ 不进 git）
-│   ├── exp2_no_disturbance/     # 09 生成的实验 2 对比表
+│   ├── exp2_no_disturbance/     # 09 生成的实验 3 对比表
 │   ├── image_domain_check/      # 10 的结果（check.json、compare.jpg）
 │   ├── exp1_predictors*/        # 12 的结果（v1、v2 主结果、v2 选 epoch 按整条、v2 去掉目标任务、v2 在信号运行上；*_tf* 是 11-29 加 Transformer 的同样 4 个版本和一次重跑）和 14 的 by_failure_type/
 │   ├── exp1_signal/             # 13 的免训练信号结果和 14 的 by_failure_type/
@@ -262,6 +367,12 @@ vla_failure_prediction/
 
 图像都按存储原样显示：主相机画面是正的；腕部相机画面里饼干盒上的文字看起来是镜像的。数据集没有写明图像方向约定。
 
+<img src="outputs/evta0/success_traj_0_frames.png" width="900" alt="eVTA0 成功轨迹 traj_0">
+
+<img src="outputs/evta0/failure_traj_2_frames.png" width="900" alt="eVTA0 失败轨迹 traj_2">
+
+上面两张：eVTA0 盘子旁任务的成功轨迹 traj_0（92 步）和失败轨迹 traj_2（250 步截断）。每张上排主相机、下排腕部相机。
+
 ## 第 7 步：失败类型分类（不训练任何模型）
 
 ### 方法
@@ -300,6 +411,10 @@ vla_failure_prediction/
 - **与人工核对的一致性**：类型 17/17，子类型 17/17。但人工标注（`data/labels/failure_types_manual.csv`）由 Claude 看 10 帧关键帧和放大图完成，而且规则是在看过这些图之后迭代修正的（共 3 轮：加入平台期条件、目标区高度条件、合拢起点与上升量条件）。所以这个一致率**只说明规则复现了人工判断，不是在新数据上的准确率**。建议你抽查 `outputs/failure_types/sheets/*.png`。
 - **反向检查**：33 条成功轨迹中，33 条被识别出稳定持握、33 条被识别出“持物到达目标区”，0 条越出工作区。
 
+<img src="outputs/failure_types/sheets/traj_2.png" width="900" alt="eVTA0 traj_2 的规则分类图">
+
+上图：04 给每条失败出的核对图（这里是 traj_2，判为 grasp_failure / empty_close）。上两排是主相机和腕部相机，下面的曲线是指宽（×10）、手的高度减成功抓取高度、到目标区（盘子）中心的水平距离，灰色是夹爪合拢指令。第 80–90 步之间合拢，指宽降到接近 0，说明手指之间是空的。
+
 ### 对后续训练的影响（已核实的差异）
 
 | 项 | eVTA0（本任务） | SmolVLA + LeRobot（源码 `main@d490e47`） |
@@ -313,7 +428,7 @@ vla_failure_prediction/
 
 本任务只有 50 条轨迹（33 成功 / 17 失败），而且失败类型最多的一类也只有 8 条。直接拿它训练 CNN+MLP 或 CNN+GRU 的多类失败分类，样本量太小。
 
-## 第 8–10 步：SmolVLA 50 条批量运行、失败分类、实验 2（无扰动）
+## 第 8–10 步：SmolVLA 50 条批量运行、失败分类、实验 3（无扰动）
 
 全部在 Rivanna（`udc-an28-18`，RTX 3090，课程账户 `cs6501-cbx8wm-bas`）上跑。模型是冻结的 `lerobot/smolvla_libero`（revision `a24f1f38`），任务是盘子旁（libero_spatial 任务 8），成功与否全部由 LIBERO 自己的 `check_success` 判定，没有改过。
 
@@ -322,7 +437,7 @@ vla_failure_prediction/
 ```bash
 # 在 GPU 作业里跑。Rivanna 上从登录节点放到节点上：setsid nohup srun --jobid=<作业号> --overlap bash ... > <日志> 2>&1 < /dev/null &
 bash scripts/07_run_smolvla_batch.sh                     # 50 条，seed 1000；检查点默认设置（每 50 步查询一次模型）
-N_ACTION_STEPS=10 bash scripts/07_run_smolvla_batch.sh   # 实验 2 的 B 组：每执行 10 步就重新查询一次
+N_ACTION_STEPS=10 bash scripts/07_run_smolvla_batch.sh   # 实验 3 的 B 组：每执行 10 步就重新查询一次
 python scripts/08_smolvla_failure_types.py --run-dir outputs/smolvla_batch_<…> --review data/labels/<…>_review.csv
 python scripts/09_compare_batches.py --ref outputs/smolvla_batch_20261126_034050 --runs outputs/smolvla_batch_nas*_… --out outputs/exp2_no_disturbance
 ```
@@ -339,7 +454,11 @@ python scripts/09_compare_batches.py --ref outputs/smolvla_batch_20261126_034050
 
 - **成功 25/50（50%，95% CI 36.6–63.4%）**。成功的平均 107 步（中位 96），25 条失败**全部跑满 280 步超时**。07b 的 11 项检查全部通过。这一组跑的时候 07a 还没有调用计数，平均 4.18 次调用是按步数算出来的。
 - **这个成功率比 SmolVLA 论文低，原因已经查清，不是装错了。** 这个检查点的 `config.json` 里 `chunk_size = 50`、`n_action_steps = 50`：模型一次预测 50 步动作，然后不看画面、闭着眼把 50 步全部执行完，才再看一次。一条 280 步的 episode 最多只查询 6 次模型。论文（arXiv 2506.01844）的仿真评测是每执行一步就重新预测，LIBERO-Spatial 报的是 90%（每个任务 10 次）。论文表 13 的消融（从头训练的模型，LIBERO 四个套件平均）也显示：每次执行 1 / 10 / 30 / 50 步，平均成功率是 80.3 / 82.8 / 70.8 / 51.8%。检查点的版本、图像方向和相机对应关系（rename_map）都核对过，和 LeRobot 文档一致。
-- `n_action_steps` 只决定"执行几步再看一次"，不改模型权重，也不改成功判定。这正是实验 2 要比的量，所以基线顺便成了实验 2 的参考组。
+- `n_action_steps` 只决定"执行几步再看一次"，不改模型权重，也不改成功判定。这正是实验 3 要比的量，所以基线顺便成了实验 3 的参考组。
+
+<img src="outputs/smolvla_batch_20261126_034050/sheet_last_frames.jpg" width="900" alt="检查点默认设置 50 条的最后一帧">
+
+上图：这 50 条每条的最后一帧（07b 生成）。绿框成功、红框失败，标签是"编号 成败 步数"，失败的都是 280 步。
 
 ### 失败分类（08：状态规则 + 看图复核）
 
@@ -366,12 +485,16 @@ python scripts/09_compare_batches.py --ref outputs/smolvla_batch_20261126_034050
   - A 组第 29 条、C 组第 29 条：看图初判 Other/Unclear（6 帧里看不出夹爪开没开）。加密帧显示，碗被捏着边放到盘子右沿上，夹爪分别在第 144 步、第 103 步张开（指宽张到 7.7 cm / 7.9 cm），碗一直搭在盘沿上直到超时。最终都是 Wrong Placement，与规则一致。
   - C 组第 33 条：规则判"掉落"。加密帧显示，第 160–194 步手指捏住的是**盘子边**，把盘子抬起、倾斜，第 194 步张开后盘子落回原处；碗从没在两指之间。和基线第 39 条同一种情况，最终是 Missed Grasp。
 - 另外抽查了两条一致的（基线第 4、11 条）。这两条的 `final_holding` 为真，原因分别是最后手指捏住了盘沿、最后夹爪正在合拢，不影响分类。
+
+<img src="outputs/smolvla_batch_20261126_034050/failure_types_frames/episode_039.jpg" width="900" alt="基线第 39 条的加密帧">
+
+上图：基线第 39 条的加密帧（`08 --frames`，每帧标出指宽 w、夹爪指令 C/O、手相对成功抓取的高度 dz）。手指夹住的是盘子边，规则只看状态判成"掉落"，看图改判为"没抓到碗"。两类失败各一条的 6 个时刻图见上面"结果总览"。
 - **放错位置**的 25 条（四组合计），碗都是被搬到盘子上方后松开：24 条在第 93–119 步松开，A 组第 29 条在第 144 步。结果碗搭在盘沿上或落在盘子旁边。**没抓到碗**的 28 条，第一次合拢都在第 46–53 步，手指在第 60–75 步合到底时中间是空的，之后大多在盘子上方徘徊到超时；其中好几条（如 C 组第 2、33、43、46 条）中途捏起过盘子边。
 - **有 6 个场景四组全都失败**，而且每组的失败类型都一样：第 2、4、33、46、47 个场景都是没抓到碗，第 29 个场景都是放错位置。重新查询得再勤也救不回这几个场景。四组合计有 28 个场景至少失败过一次。
 
-### 实验 2（无扰动）：每隔几步重新查询一次模型
+### 实验 3（无扰动）：每隔几步重新查询一次模型
 
-> 11-27 起，实验 2 的主表是"第 16–17 步"里同一块 A40 上的五组。这一节的 3090 结果作为补充：A、B、C 三组是在 3090 上同时跑的。
+> 11-27 起，实验 3 的主表是"第 16–17 步"里同一块 A40 上的五组。这一节的 3090 结果作为补充：A、B、C 三组是在 3090 上同时跑的。
 
 team_plan 的设计是 A 每 5 步、B 每 10 步、C 每 20 步、D 由风险决定，每组 30 次。这里每组跑了 **50 次**，这样每组都用同样的 50 个初始场景（第 0–49 个），可以逐个场景配对比较。D 组用到实验 1 的预测器，放在后面的"第 15 步"；"碗移动 3 cm"的扰动条件还没做。
 
@@ -394,7 +517,7 @@ b = 参考成功、这一组失败的场景数；c = 参考失败、这一组成
 
 ## 第 11–14 步：实验 1（失败预测）
 
-2026-11-26 起，失败预测器（只训练预测器，SmolVLA 本身仍然冻结）由用户和 Claude 承担全部分工。主结果在 Rivanna 上已有的 RTX 3090 作业里训练和评估。同时用课程账户排队了一个 A40 作业（`sbatch -A cs6501-cbx8wm-bas -p gpu --gres=gpu:a40:1`），当晚 19:11 排到（`udc-ba06-35`），之后的信号 A 组重跑、在信号运行上的评估和实验 2 D 组都在 A40 上做。
+2026-11-26 起，失败预测器（只训练预测器，SmolVLA 本身仍然冻结）由用户和 Claude 承担全部分工。主结果在 Rivanna 上已有的 RTX 3090 作业里训练和评估。同时用课程账户排队了一个 A40 作业（`sbatch -A cs6501-cbx8wm-bas -p gpu --gres=gpu:a40:1`），当晚 19:11 排到（`udc-ba06-35`），之后的信号 A 组重跑、在信号运行上的评估和实验 3 D 组都在 A40 上做。
 
 ### 图像方向核对（`10_check_image_domain.py`，已完成）
 
@@ -405,7 +528,11 @@ b = 参考成功、这一组失败的场景数；c = 参考失败、这一组成
 | 主相机 | 原样 RGB | 4.2 | 6.3 | 原样 BGR | 14.6 | (126.6, 118.1, 109.0) / (128.3, 119.9, 111.0) |
 | 腕部相机 | 原样 RGB | 5.5 | 7.9 | 原样 BGR | 18.5 | (137.5, 126.8, 116.6) / (139.5, 129.0, 118.4) |
 
-结论：OpenCV 解出的 SmolVLA 帧转成 RGB 后，不用旋转或翻转，就和 eVTA0 一致。旋转和翻转的方案差 40–80。图见 `outputs/image_domain_check/compare.jpg`。
+结论：OpenCV 解出的 SmolVLA 帧转成 RGB 后，不用旋转或翻转，就和 eVTA0 一致。旋转和翻转的方案差 40–80。图见 `outputs/image_domain_check/compare.jpg`：
+
+<img src="outputs/image_domain_check/compare.jpg" width="720" alt="SmolVLA 与 eVTA0 第一帧对比">
+
+上图：上排主相机、下排腕部相机。从左到右是 SmolVLA 第 0 条录下的原样、按选中的方式（原样 RGB）处理后、最接近的 eVTA0 帧（traj_42 第 0 步）、两者之差放大 3 倍。
 
 ### 训练数据（已下载）
 
@@ -416,7 +543,7 @@ b = 参考成功、这一组失败的场景数；c = 参考失败、这一组成
 - **特征**（`11_extract_features.py`）：每一步的主相机和腕部相机图像，各过一遍冻结的 ImageNet ResNet-18（去掉分类层），得到 512 维向量，再加上 8 维机器人状态，共 1032 维。eVTA0 和 SmolVLA 录像用完全相同的预处理。全量提取：eVTA0 500 条 79,542 步（2 个进程 449 秒）；SmolVLA 4 组 200 条 29,218 步（参考组 9,679、A 组 6,106、B 组 6,435、C 组 6,998），每组都核对了帧数、状态行数和步数一致。特征存在 `/scratch`，不进 git。
 - **预测器**（`12_train_predictors.py`）：MLP（只看当前一帧）和 GRU（看到当前为止的整段），在 eVTA0 训练集（10 个任务，400 条）上训练，每种 5 个随机种子，每个种子 40 个 epoch。每一步的标签就是这条轨迹最后是否失败；按类别和轨迹长度加权，失败和成功、长轨迹和短轨迹的权重相同。SmolVLA 的录像**不参与训练和选 epoch**。
   - 11-29 补了第三种：因果 Transformer（`--methods tf`；计划开始前写在 `docs/plan_2026-11-29_exp1_tf.md`）。它和 GRU 一样看到当前为止的整段：每步输入先投影到 128 维，加上可学习的位置编码，过 2 层、4 个头的 TransformerEncoder，用因果掩码保证第 t 步只看第 0..t 步。
-  - 结构就是实验 3（第 22 步）里的 cnn_tf，事先定好，没有调参；代码只留一份（`TFHead` 移到 12，23 改用这一份，本地核对过同一种子下参数和输出都相同）。训练配方、选 epoch 和阈值都和 MLP / GRU 完全相同。
+  - 结构就是实验 2（第 22 步）里的 cnn_tf，事先定好，没有调参；代码只留一份（`TFHead` 移到 12，23 改用这一份，本地核对过同一种子下参数和输出都相同）。训练配方、选 epoch 和阈值都和 MLP / GRU 完全相同。
 - **选 epoch**：第一版（v1）按 eVTA0 验证集上整条的 AUROC 选。结果发现 eVTA0 验证集上整条 AUROC 每个 epoch 都在 0.98 以上（最好的 epoch 到 0.999–1.000），按步数报警也是 1.0（失败都跑满 250 步，成功的早早结束）。这个指标已经饱和，epoch 之间只差千分之几，反映不出谁更能提前预测。所以第二版（v2，主结果）改成按验证集上第 20、40、60、80 步 AUROC 的平均选。v1 的结果照样保留，没有按测试结果挑版本。
 - **报警阈值，两种协议**：都要求"选阈值用的成功轨迹里报警的不超过 10%"，区别是用哪些成功轨迹：
   - **eVTA0**：在 eVTA0 验证集上选，不用 SmolVLA 的任何数据；
@@ -427,7 +554,7 @@ b = 参考成功、这一组失败的场景数；c = 参考失败、这一组成
 
 ### 结果：学出来的预测器（`outputs/exp1_predictors_v2/`，日志 `reports/exp1_train_v2b_udc-an28-18.log`；Transformer 在 `outputs/exp1_predictors_v2_tf/`，日志 `reports/exp1_tf_main_udc-an28-18.log`）
 
-测试集是实验 2 的 4 组 SmolVLA 运行，共 200 条、53 条失败（没抓到碗 28、放错位置 25）。下面都是 4 组合计；± 是 5 个种子之间的标准差。各组分别的数字见 `summary.md`。
+测试集是实验 3 的 4 组 SmolVLA 运行，共 200 条、53 条失败（没抓到碗 28、放错位置 25）。下面都是 4 组合计；± 是 5 个种子之间的标准差。各组分别的数字见 `summary.md`。
 
 Transformer 是 11-29 在同一块 3090（作业 23618178，`udc-an28-18`，课程账户）上补训的。同一个进程里 MLP / GRU 也按原设置重训了一遍，用来核对复现：主结果和两个对照版本里，MLP / GRU / 按步数的每步分数和已提交的完全相同（每个版本 29,218 步，0 个值不同；`outputs/exp1_predictors_v2_tf/reproduction_check.txt`）。所以下面 MLP / GRU 的数字不变，只加 Transformer 一行。
 
@@ -487,6 +614,18 @@ Transformer 是 11-29 在同一块 3090（作业 23618178，`udc-an28-18`，课�
 | 去掉"盘子旁"任务（`exp1_predictors_v2_tf_no_target_task/`） | 0.64 | 0.88 / 0.83 / 0.11 | 56 / +8 / 0.65 | 0.65 / −67 |
 | 主结果设置再跑一次（`exp1_predictors_v2_tf_rerun/`） | 0.72 | 0.83 / 0.76 / 0.14 | 36 / +27 / 0.91 | 0.50 / −56 |
 
+**图**（`outputs/exp1_predictors_v2_tf/`，和上面的表是同一批结果；四种方法都在图里，time 是按步数报警，tf 是 Transformer）：
+
+<img src="outputs/exp1_predictors_v2_tf/auroc_vs_step.png" width="900" alt="AUROC 随步数变化">
+
+<img src="outputs/exp1_predictors_v2_tf/risk_curves.png" width="900" alt="成功和失败 episode 的平均风险曲线">
+
+<img src="outputs/exp1_predictors_v2_tf/lead_time.png" width="760" alt="报警提前量">
+
+- 第一张：每组和合计的 AUROC 随步数变化。小图依次是参考组（每 50 步查询）、B 组（`nas10`）、C 组（`nas20`）、A 组（`nas5`）、4 组合计。
+- 第二张：种子 0 的平均风险随步数变化，虚线是成功的 episode，实线是失败的。成功的 episode 在靠近碗的时候（约第 30–50 步）风险也会升高。
+- 第三张：种子 0 的提前量（失败时刻减第一次报警时刻，正数是提前），只算报了警的失败。左边是 eVTA0 上选的阈值，右边是 CV 阈值。
+
 对照（同样三个版本，CV，来自已提交的 `exp1_predictors_v2*/by_failure_type/`）：放错位置的报警比例 / Δt，MLP 是 0.79 / −54、0.79 / −56、0.84 / −52，GRU 是 0.48 / −82、0.74 / −70、0.41 / −59；MLP / GRU 的其他数字见上一张表。
 
 每步推理时间（3090，中位数）：两路 ResNet-18 共 2.6–2.9 ms，MLP 头 0.2 ms，GRU 头 0.3–0.4 ms，合计约 3 ms。这块 GPU 当时同时在跑 SmolVLA 的信号实验，只能看数量级。11-29 补 Transformer 时，这块 3090 上没有别的任务（开始时显存占用 20 MiB、利用率 0%），三种小头在同一个进程里测，5 次运行（重跑只有 Transformer，所以 MLP / GRU 是 4 次）的中位数分别是：两路 ResNet-18 2.68–2.71 ms，MLP 头 0.20 ms，GRU 头 0.27 ms，Transformer 头 1.07–1.10 ms，Transformer 合计 3.76–3.79 ms。Transformer 头的计时是对 280 步（步数上限）的整段历史做一次完整前向，不用 KV 缓存，取最后一步的输出，是最坏情况；GRU 头只算一步递推。
@@ -508,7 +647,7 @@ python scripts/14_exp1_by_failure_type.py --pred outputs/exp1_predictors_v2_tf -
 - **目标任务的 eVTA0 数据帮助很大。** 只用另外 9 个任务训练时，前 80 步 AUROC MLP 从 0.70 降到 0.68，GRU 从 0.70 降到 0.62，没抓到碗的报警从第 30 步推迟到第 54 步，提前量从 33 步缩到 9 步。要注意：10 的图像核对里，SmolVLA 50 个初始画面各自最接近的 eVTA0 画面有 49 个互不相同，中位差只有 4.2/255，所以 eVTA0 这个任务的 50 条**很可能用的就是同一组 50 个初始场景**（顺序不同）。eVTA0 没有记录初始状态编号，无法逐条确认。因此主结果里预测器"见过"测试场景（但没见过 SmolVLA 在这些场景上的表现），去掉目标任务的那一版才是更干净的泛化测试。
 - **选 epoch 的两种方法结果差不多**（MLP 0.70 对 0.71），说明 v1 的问题没有影响结论。MLP 和 GRU 前 80 步一样好，后期 MLP 更好、误报更少。
 - **Transformer（11-29 补）和 MLP / GRU 差不多，没有更好。**
-  - 前 80 步 0.72，MLP / GRU 都是 0.70。这 0.02 和种子之间的差（±0.01）、两次运行之间的差（见下）同一量级，也没做统计检验（MLP 和 GRU 之间同样没做），不能说 Transformer 更好。事先的预期是"差不多或略差"：实验 3（第 22 步）里 cnn_tf 0.728、cnn_mlp 0.760。
+  - 前 80 步 0.72，MLP / GRU 都是 0.70。这 0.02 和种子之间的差（±0.01）、两次运行之间的差（见下）同一量级，也没做统计检验（MLP 和 GRU 之间同样没做），不能说 Transformer 更好。事先的预期是"差不多或略差"：实验 2（第 22 步）里 cnn_tf 0.728、cnn_mlp 0.760。
   - 设阈值以后不如 MLP：CV 下误报同样是 14%，召回只有 0.74（MLP 0.90）。"没抓到碗"中位第 41 步报警、提前 23 步，和 GRU（第 40 步、+25）接近，比 MLP（第 30 步、+33）晚。
   - "放错位置"仍然多半是事后才报。第一次运行报了 47%、Δt 中位 −12，看着比 MLP / GRU 早；但同样设置重跑一次就变成 50%、−56，这一类在运行之间不稳定，不能当成 Transformer 的优点。
   - 其余规律和 MLP / GRU 一样：eVTA0 阈值直接搬过来误报 60%（MLP 51%、GRU 90%），需要先在目标策略上校准；去掉目标任务后前 80 步降到 0.64（MLP 0.68、GRU 0.62）；选 epoch 按整条 AUROC 时也是 0.72。
@@ -518,9 +657,9 @@ python scripts/14_exp1_by_failure_type.py --pred outputs/exp1_predictors_v2_tf -
 
 ### 免训练信号（`outputs/exp1_signal/`，13 生成；学出来的预测器在同样几组上的结果在 `outputs/exp1_predictors_v2_on_signal_runs/`，11-29 加 Transformer 的在 `outputs/exp1_predictors_v2_tf_on_signal_runs/`）
 
-4 组带信号的运行（每次查询多采 8 条动作，`SIGNAL_SAMPLES=8`），设置和实验 2 的 4 组相同。参考组、C 组（每 20 步）、B 组（每 10 步）在 3090（`udc-an28-18`）上跑，日志 `reports/signal_runs_udc-an28-18.log`。A 组（每 5 步）出过两次问题：第一次和参考组挤在同一个 CPU 核上，卡了 9 分钟没动（`reports/signal_run_nas5_stalled_cpu0_udc-an28-18.log`）；第二次和另外两组共用 31 GB 内存，fork 时内存不足崩溃（`reports/signal_run_nas5_oom_*`）。最后单独在 A40（`udc-ba06-35`）上重跑完成（`reports/signal_run_nas5_udc-ba06-35.log`）。
+4 组带信号的运行（每次查询多采 8 条动作，`SIGNAL_SAMPLES=8`），设置和实验 3 的 4 组相同。参考组、C 组（每 20 步）、B 组（每 10 步）在 3090（`udc-an28-18`）上跑，日志 `reports/signal_runs_udc-an28-18.log`。A 组（每 5 步）出过两次问题：第一次和参考组挤在同一个 CPU 核上，卡了 9 分钟没动（`reports/signal_run_nas5_stalled_cpu0_udc-an28-18.log`）；第二次和另外两组共用 31 GB 内存，fork 时内存不足崩溃（`reports/signal_run_nas5_oom_*`）。最后单独在 A40（`udc-ba06-35`）上重跑完成（`reports/signal_run_nas5_udc-ba06-35.log`）。
 
-**逐条复现没有成立。** 参考组 50/50 条的成败和步数都和实验 2 相同，但 C 组只有 20/50 条相同，B 组 28/50，A 组 13/50（A 组还换了 GPU 型号）。成功数是 25 / 37 / 42 / 40，实验 2 是 25 / 38 / 41 / 43，单组差 1–3 条。最可能的原因是 lerobot_eval 打开了 `torch.backends.cudnn.benchmark`（`lerobot_eval.py:829`）：同样的输入不保证得到逐位相同的结果，查询越频繁，小差异越容易把轨迹带偏。这一点没有单独做实验验证。（11-27 补充：第 19 步查到更直接的原因。策略的采样噪声来自整个运行共用的一串随机数，cudnn 的微小差异只要改变某一条的调用次数，后面各条的噪声就全部错开，见"第 19 步"。）所以信号运行的成败和失败类型都用它**自己**的（07 + 08 的自动分类，共 200 条、56 条失败：没抓到碗 28、放错位置 26、掉落 1、其他 1），学出来的预测器也在这 4 组上重新评估。为此，12 用 v2 的同样设置在 A40 上又训练了一遍，仍然只用 eVTA0，日志是 `reports/exp1_train_on_signal_runs_udc-ba06-35.log`。换了 GPU，选出的 epoch 和 3090 上不完全相同，比如 MLP 种子 0 在 A40 上是第 31 轮、eVTA0 验证 0.961，在 3090 上是第 33 轮、0.962。所以这是同一配方的另一组检查点，不是同一组。
+**逐条复现没有成立。** 参考组 50/50 条的成败和步数都和实验 3 相同，但 C 组只有 20/50 条相同，B 组 28/50，A 组 13/50（A 组还换了 GPU 型号）。成功数是 25 / 37 / 42 / 40，实验 3 是 25 / 38 / 41 / 43，单组差 1–3 条。最可能的原因是 lerobot_eval 打开了 `torch.backends.cudnn.benchmark`（`lerobot_eval.py:829`）：同样的输入不保证得到逐位相同的结果，查询越频繁，小差异越容易把轨迹带偏。这一点没有单独做实验验证。（11-27 补充：第 19 步查到更直接的原因。策略的采样噪声来自整个运行共用的一串随机数，cudnn 的微小差异只要改变某一条的调用次数，后面各条的噪声就全部错开，见"第 19 步"。）所以信号运行的成败和失败类型都用它**自己**的（07 + 08 的自动分类，共 200 条、56 条失败：没抓到碗 28、放错位置 26、掉落 1、其他 1），学出来的预测器也在这 4 组上重新评估。为此，12 用 v2 的同样设置在 A40 上又训练了一遍，仍然只用 eVTA0，日志是 `reports/exp1_train_on_signal_runs_udc-ba06-35.log`。换了 GPU，选出的 epoch 和 3090 上不完全相同，比如 MLP 种子 0 在 A40 上是第 31 轮、eVTA0 验证 0.961，在 3090 上是第 33 轮、0.962。所以这是同一配方的另一组检查点，不是同一组。
 
 11-29 补 Transformer 时，在 3090 上按同样设置又训练了一遍（MLP / GRU / Transformer 一起，日志 `reports/exp1_tf_on_signal_runs_udc-an28-18.log`）。训练只用 eVTA0，而这一版的 eVTA0 特征文件就是主结果那一份（符号链接，SHA-256 相同），所以这次 MLP / GRU 选中的 epoch 和 eVTA0 验证分数都和主结果的 3090 检查点相同。下面两张表里 A40 的行照旧保留，3090 的三行单独标出。
 
@@ -559,10 +698,10 @@ python scripts/14_exp1_by_failure_type.py --pred outputs/exp1_predictors_v2_tf -
 **怎么读：**
 
 - **免训练信号在前 80 步基本没有信息。** 参考组、C 组、B 组都在 0.48–0.57，只有 A 组（每 5 步查询一次）到 0.71。整条 AUROC 看着高（spread_grip 到 0.98–0.99），但报警大多在失败之后：spread_grip 对没抓到碗的 Δt 中位数是 −32 步，只有 30% 在手指合空之前报警。原因是没抓到碗之后机器人在盘子上方徘徊，夹爪该开该合变得不确定，分散程度这时才变大；失败的 episode 又更长、查询次数更多，"到当时为止的最大值"自然更大。
-- **学出来的预测器在新的 4 组上结论不变。** 前 80 步 0.71（各组 0.65–0.82），CV 下召回 0.86、误报 0.13；没抓到碗中位第 37 步报警，比手指合空早 30 步；放错位置仍然基本是事后才报。和实验 2 那 4 组（0.70，召回 0.90，误报 0.14，第 30 步 / +33）相当。11-29 在 3090 上补的 Transformer 也一样：前 80 步 0.72（各组 0.67–0.85），没抓到碗中位第 36 步报警、提前 27 步；误报 0.14 时召回只有 0.66，比同一块卡上重训的 MLP（召回 0.88、误报 0.13）低。
+- **学出来的预测器在新的 4 组上结论不变。** 前 80 步 0.71（各组 0.65–0.82），CV 下召回 0.86、误报 0.13；没抓到碗中位第 37 步报警，比手指合空早 30 步；放错位置仍然基本是事后才报。和实验 3 那 4 组（0.70，召回 0.90，误报 0.14，第 30 步 / +33）相当。11-29 在 3090 上补的 Transformer 也一样：前 80 步 0.72（各组 0.67–0.85），没抓到碗中位第 36 步报警、提前 27 步；误报 0.14 时召回只有 0.66，比同一块卡上重训的 MLP（召回 0.88、误报 0.13）低。
 - **结论**：在这个任务上，SmolVLA 自己的采样分散程度不能提前预警，而且每次查询要多花 1–2 秒；用 eVTA0 训练的轻量预测器更早、更便宜。
 
-## 第 15 步：实验 2 D 组——风险高时提前重新查询（`15_risk_adaptive.py`）
+## 第 15 步：实验 3 D 组——风险高时提前重新查询（`15_risk_adaptive.py`）
 
 全部在 A40（`udc-ba06-35`，课程账户 `cs6501-cbx8wm-bas`）上跑。SmolVLA 仍然冻结，成功判定不变。D 组和同一块 A40 上其他四组的比较，见"第 16–17 步"。
 
@@ -616,7 +755,7 @@ python scripts/15_risk_adaptive.py summarize --runs <只记风险的运行> <D �
 
 "D 输"是那一组成功、D 失败的场景数，"D 赢"是那一组失败、D 成功的场景数；p 是精确 McNemar 检验。* 是按步数算的，不是数出来的（见第 8–10 步）。
 
-**失败的场景和类型**：D 的 8 条失败是第 1、4、28、29、33、41、46、47 个场景，08 自动分类为没抓到碗 5 条、放错位置 3 条（没有看图复核）。实验 2 里四组都失败的 6 个场景（第 2、4、29、33、46、47 个）中，D 也失败了 5 个，只救回了第 2 个。第 2 个场景在实验 2 四组里都是没抓到碗；A40 上的 C 组也失败了，08 自动判为放错位置（没有看图复核）。
+**失败的场景和类型**：D 的 8 条失败是第 1、4、28、29、33、41、46、47 个场景，08 自动分类为没抓到碗 5 条、放错位置 3 条（没有看图复核）。实验 3 里四组都失败的 6 个场景（第 2、4、29、33、46、47 个）中，D 也失败了 5 个，只救回了第 2 个。第 2 个场景在实验 3 四组里都是没抓到碗；A40 上的 C 组也失败了，08 自动判为放错位置（没有看图复核）。
 
 **风险分布**（用同一套在线阈值）：只记风险的 C 组里，成功 episode 有 10% 的步在高风险档，失败 episode 有 60%；D 组分别是 8% 和 64%。
 
@@ -627,12 +766,12 @@ python scripts/15_risk_adaptive.py summarize --runs <只记风险的运行> <D �
 - **多出来的调用大多花在救不回来的 episode 上。** 风险规则平均每条提前触发 11.7 次：失败的 episode 平均 43 次，成功的 5.7 次。风险确实把要失败的 episode 认出来了，但 D 失败的 8 个场景里有 5 个是所有组都失败的场景，再怎么勤地重新查询也救不回来。
 - **回答 team_plan 的问题 2**（无扰动条件）：用风险调节重规划频率，成功率和固定每 5 步、每 10 步相当。VLA 调用比每 5 步少 42%，和每 10 步差不多；在成功的 episode 上比两者都省。但在成功率不降的前提下，它没有比每 10 步明显少调用，原因就是上一条。一个可以讨论的方向是：高风险持续很久时停下来或求助，而不是一直重新规划。这一点没有做实验。
 - **注意**：
-  - D 和只记风险的 C 组在 A40 上跑；A、B、C 在 3090 上跑，而且是三组同时跑的。换卡本身就会让单条结果变：C 组在两块卡上都是 38/50，但有 6 个场景成败不同；信号运行和实验 2 同设置重跑，成功数也差 0–3 条。所以 D 和 A、B 之间 1–2 条的差别不能当成效果。
+  - D 和只记风险的 C 组在 A40 上跑；A、B、C 在 3090 上跑，而且是三组同时跑的。换卡本身就会让单条结果变：C 组在两块卡上都是 38/50，但有 6 个场景成败不同；信号运行和实验 3 同设置重跑，成功数也差 0–3 条。所以 D 和 A、B 之间 1–2 条的差别不能当成效果。
   - 每组只有 50 个场景（同一组 50 个），配对检验对 ±5 条以内的差别都不显著。
   - 每条平均秒数：D 11.5 s，同一块卡上的 C 组 10.8 s。每步风险计算中位 4.2 ms，每条约 0.5 s。3090 上几组同时跑，秒数不能和 A40 比。
   - 预测器在 D 组自己的 50 条上（8 条失败，`15 check`）：前 80 步 AUROC 0.68，CV 阈值下召回 0.875、误报 0.07。D 组的风险也影响了轨迹本身，所以这只作参考。
 
-## 第 16–17 步：实验 2 五组在同一块 A40 上，失败类型复核（11-27 计划第 1、2 项）
+## 第 16–17 步：实验 3 五组在同一块 A40 上，失败类型复核（11-27 计划第 1、2 项）
 
 计划写在 `docs/plan_2026-11-27.md`，开始前定下，分析方法也事先定好。为什么要补：之前 A、B、C 三组在 3090 上同时跑，C、D 两组在 A40 上，而换卡、重跑本身就会让成功数差 0–3 条。
 
@@ -727,7 +866,7 @@ python scripts/17_label_review.py agree --key $O/label_review/key.csv --second <
 - `img/` 不进 git。用上面的 `page` 命令（`--runs` 顺序不变）重新生成，图和编号都和 `key.csv` 一致。复核的人不要打开 `key.csv`。
 - `agree` 把第二人的结果和 Claude 的看图初判、08 的最终类别逐条比，给出一致率、Cohen's kappa、混淆表和不一致的条目，最后由你裁定。
 
-## 第 18 步：实验 2 加种子（11-27 计划第 3 项）
+## 第 18 步：实验 3 加种子（11-27 计划第 3 项）
 
 seed 2000、3000 各跑五组，加上第 16 步的 seed 1000，每组 150 条。设置和第 16 步一样：五组都算风险，只有 D 用它；D 的阈值是 seed 1000 上定的，对新种子是事先定好的。初始场景还是那 50 个（这个任务只有 50 个），换 seed 只换随机噪声，所以分析按场景成簇处理。
 
@@ -798,7 +937,7 @@ python scripts/16_compare_groups.py --runs <seed 1000 的五组> <seed 2000、30
 - 整条 AUROC 0.85–0.99，前 80 步平均 AUROC 0.53–0.87（中位 0.66），和实验 1 主表（0.70）在同一水平，但每次运行只有 8–32 条失败，单次的数波动大。
 - D 组的风险会改变机器人的行为，所以 D 那一行是"闭环"下的数，和只记风险的四组不完全可比。
 
-## 第 19 步：实验 2 扰动条件——机械臂靠近时把碗挪 3 cm（11-27 计划第 4 项）
+## 第 19 步：实验 3 扰动条件——机械臂靠近时把碗挪 3 cm（11-27 计划第 4 项）
 
 设计、冒烟测试和事先定好的分析写在 `docs/plan_2026-11-27.md` 的"第 4 项设计"，都在正式运行之前定下。
 
@@ -828,6 +967,10 @@ python scripts/20_disturb_compare.py --pair <有扰动>=<同组无扰动> ... --
 - 触发时已经合拢过夹爪：第 46 个（五组），默认、C 还有第 47 个。这几条里碗挪完后还碰到 `robot0_base`（机械臂底座的碰撞体）。
 - 挪完 10 步内碗还在动（漂移 > 0.5 cm）：第 2、43、46、47 个里的几条。
 - 这些基本就是怎么查询都失败的场景（第 4、33、46、47 个在第 18 步的 15 次运行里从没成功过）。
+
+<img src="outputs/smolvla_batch_nas10_riskShadow_disturb3cm_20261127_051009/disturb_frames/episode_000.jpg" width="900" alt="挪碗前后的帧（B 组第 0 个场景）">
+
+上图：B 组（每 10 步查询）有扰动运行的第 0 个场景，18 `--frames 0` 生成。第 32 步还没挪（before），第 33 步碗已经挪开 3 cm（after）；上排主相机，下排腕部相机。这一条最后成功（92 步）。
 
 **五组之间（16，和第 16、18 步同样的 8 个比较、同样的显著标准）：**
 
@@ -880,7 +1023,7 @@ b = 无扰动成功、有扰动失败；c 反之。
 - **输入**：任务描述，加上主相机和腕部相机各 5 帧（第 t−8、t−6、t−4、t−2、t 步），第 0 步之前用黑图补。
   - 帧的读法和实验 1 的预测器完全一样：录像 mp4 → RGB → INTER_AREA 缩到 256。
   - 输出成功概率 p_t，风险取 1 − p_t。
-- **测试集**：和实验 1 主表相同的 200 条（3090 上实验 2 的 4 组，53 条失败）。标签和 t_fail 逐条核对过，和 `outputs/exp1_predictors_v2/episodes.csv` 一致。
+- **测试集**：和实验 1 主表相同的 200 条（3090 上实验 3 的 4 组，53 条失败）。标签和 t_fail 逐条核对过，和 `outputs/exp1_predictors_v2/episodes.csv` 一致。
 - **阈值**：只用 CV（和免训练信号一样）。eVTA0 的训练数据可能包括 eVTA0 验证集，所以不在那上面选阈值。
 - **打分间隔**：每 4 步打一次分，中间沿用上一次的分数，报警最多晚 3 步。这是按事先定的速度规则选的：每 2 步要 60–70 分钟，超过规则定的 40 分钟。
 - **实际运行**：A40 作业 23494678，04:49–05:21，和第 3、4 项的 SmolVLA 共用这块 GPU（`nice` 降了优先级）。7,522 个状态，每秒约 4 个。日志 `reports/evta0_score_udc-ba06-35.log`，冒烟测试 `reports/evta0_smoke*_udc-ba06-35.log`。
@@ -940,6 +1083,10 @@ srun -A cs6501-cbx8wm-bas -p interactive -n 1 -c 4 --mem=16G -t 01:00:00 bash re
 python scripts/21_demo_video.py --select-only
 ```
 
+视频的截帧在 `outputs/demo_video/check_frames/`（每段 2–3 帧），总览图是 `outputs/demo_video/storyboard.jpg`。"结果总览"里已经用了其中 4 帧，这里是结果那一段（视频里的 "Exp 2" 是现在的实验 3）：
+
+<img src="outputs/demo_video/check_frames/6_results_t053.2s.jpg" width="640" alt="演示视频的结果页">
+
 - **素材只用真实记录。**
   - 机器人画面：LeRobot 运行时录的 mp4，只做缩放、拼接和加字幕。
   - 风险曲线、每次 VLA 查询和风险规则提前的查询：同一次运行的 `risk.jsonl.gz`（07a 在线算出、记下的）。
@@ -981,7 +1128,7 @@ python scripts/21_demo_video.py --select-only
   - 3 cm 的移动在 300 像素宽的画面里不明显，靠挪碗后定格 1 秒和标签提示。
   - mp4 不进 git（`.gitignore` 的 `*.mp4`），本地在 `outputs/demo_video/demo_video.mp4`。Canvas 由用户提交，截止 11-29 23:59（美东）。
 
-## 第 22 步：实验 3——SmolVLA 自己的内部特征 vs CNN 特征 vs 免训练信号（新方向，11-29）
+## 第 22 步：实验 2——SmolVLA 自己的内部特征 vs CNN 特征 vs 免训练信号（新方向，11-29）
 
 起因：老师 10-19、11-22 的意见。一是"在成败标签上训练的 MLP 只是基线，不是方法"；二是需要一个假设；三是要和免训练的 Diff-DAgger 比。11-29 用户定下这个方向：
 
