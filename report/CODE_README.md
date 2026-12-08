@@ -1,4 +1,4 @@
-# Code for "Knowing Is Not Rescuing: Early Failure Prediction and Risk-Adaptive Replanning for a Frozen VLA"
+# Code for "Understanding Failure Prediction for VLA Policies"
 
 CS 6501-004 final project. Yi Ping, Yiqun Yin, Junyan Huang.
 
