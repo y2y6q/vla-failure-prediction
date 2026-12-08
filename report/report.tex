@@ -1,0 +1,427 @@
+\documentclass{article}
+\usepackage[preprint]{corl_2024} % CoRL style without the "published at CoRL" footnote (this is a course report)
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,wrapfig,caption,array,tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\captionsetup{font=small,skip=4pt}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\tauhi}{\tau_{\mathrm{high}}}
+\newcommand{\taulo}{\tau_{\mathrm{low}}}
+
+\title{Understanding Failure Prediction for VLA Policies}
+
+\author{
+  Yi Ping (efk4ps) \quad Yiqun Yin (sdr3dd) \quad Junyan Huang (xtc9nt)\\
+  University of Virginia
+}
+
+\begin{document}
+\raggedbottom
+\maketitle
+
+\begin{abstract}
+Vision-language-action (VLA) policies often execute long chunks of actions without looking again, so a small error can turn into a failed task.
+We ask how early and how cheaply a failure of a frozen SmolVLA policy can be predicted, and whether the predicted risk is a good signal for deciding when to replan.
+On a LIBERO pick-and-place task we compare small heads on CNN features, heads on SmolVLA's own hidden states, a Diff-DAgger-style training-free loss, and the 4B-parameter eVTA0 reward model, and we score them in an early window (steps 20--80) where elapsed time carries no information.
+CNN heads trained only on public eVTA0 data reach an early AUROC of about 0.70 at 2.9\,ms per step, 6\% of a control period. They separate missed grasps from successes with AUROC 0.92 by step 30 and warn a median of 33 steps (1.65\,s) before the gripper closes on nothing, but wrong placements stay at chance level until after they have happened. SmolVLA's internal features are not better than CNN features, and the flow-matching loss is near chance.
+In closed loop, replanning every 5--20 steps instead of every 50 raises success from 45\% to 74--77\%, but using risk to time the replanning gives no further gain over a fixed schedule, because most extra queries go to episodes that replanning does not save.
+\end{abstract}
+
+\keywords{Failure Prediction, Vision-Language-Action Models, Action Chunking}
+
+%======================================================================
+\section{Introduction}
+
+Vision-language-action models such as SmolVLA~\citep{shukor2025smolvla} map camera images and a language instruction to robot actions. Many of them predict a \emph{chunk} of future actions and execute it open loop. Chunking keeps motion smooth and reduces how often a large model has to run, but the robot is blind while a chunk is being executed. If the gripper closes a centimeter away from a bowl, the policy can keep moving toward the plate with nothing in its hand.
+
+For a robot that works near people, two abilities would help. The first is to \emph{know} that the current attempt is going wrong, early enough and cheaply enough to act. The second is to \emph{use} that knowledge, for example by looking again sooner, stopping, or asking for help. Much of the work on failure detection studies the first ability. We study both on the same policy and the same task, and we treat \emph{how early} and \emph{how fast} a failure is predicted as results in their own right: a detector that looks accurate offline is useful only if its warning arrives while the failure can still be avoided, and only if it fits in the control loop.
+
+We keep SmolVLA frozen and add a small risk model beside it (Figure~\ref{fig:method}). Our task comes from LIBERO-Spatial~\citep{liu2023libero}: \emph{pick up the black bowl next to the plate and place it on the plate}. We ask three questions:
+\begin{itemize}
+  \item[\textbf{Q1}] Can a lightweight predictor trained on public rollouts that do not come from SmolVLA warn early on SmolVLA? How many steps before the failure does the warning come, what does it cost per control step, and how does it compare with a 4B-parameter success-probability model?
+  \item[\textbf{Q2}] Are SmolVLA's own internal features a better early signal than generic image features, and do training-free signals work as well?
+  \item[\textbf{Q3}] Does replanning when the risk is high give more successes, or the same successes with fewer VLA calls, than replanning on a fixed schedule?
+\end{itemize}
+
+\textbf{Results in brief.} (1)~CNN features with a small head give a real but moderate early signal (AUROC $\approx$0.70 where elapsed time gives 0.50) for 2.9\,ms per step. The signal is almost entirely about one failure type. Missed grasps are separable from successes with AUROC 0.92 by step 30 and are flagged a median of 33 steps (1.65\,s) before the failure; wrong placements are at chance level through step 80 and are mostly noticed afterwards. (2)~Our hypothesis that SmolVLA's internal features would be better was not supported: they score 0.04--0.08 lower than CNN features, with confidence intervals that include zero. Heads on either kind of feature beat a flow-matching loss, which is near chance in the early window. (3)~Replanning more often than the checkpoint default adds about 30 percentage points of success. Timing the replanning with the risk score adds nothing measurable on top, and we analyze why.
+
+\textbf{Contributions.} We do not present the small classifier itself as a new method; an MLP trained on success labels is a baseline. Our contributions are (i)~an evaluation that removes the elapsed-time shortcut and measures how early a warning comes against the actual failure moment, per failure type, together with its compute cost; (ii)~a comparison of image-feature, internal-feature, training-free and large-model risk signals on one frozen VLA; and (iii)~a closed-loop test, with 1{,}300 episodes including a disturbance condition, of whether such a signal is worth acting on.
+
+%======================================================================
+\section{Related Work}
+
+\textbf{Failure detection with outcome labels.} SAFE~\citep{gu2025safe} trains a small head on the last-layer hidden states of a VLA and shows that these features separate success from failure across tasks for OpenVLA, $\pi_0$ and $\pi_0$-FAST. It is trained from final outcomes only, as we are, and it reports how quickly the detector fires, as a detection time traded off against accuracy. SAFE studies detection; we also close the loop, and we measure each warning against an annotated failure moment, which tells whether it is still actionable. We test SAFE's central idea on SmolVLA directly (Q2).
+
+\textbf{Detection without failure labels.} Diff-DAgger~\citep{lee2025diffdagger} uses the training loss of a diffusion policy on its own generated action as an out-of-distribution score, with a quantile threshold and a patience of $K$ consecutive violations, and then asks an expert for help. We adapt this score to SmolVLA's flow-matching objective. We also test two other signals that need no failure labels: the spread of sampled actions and a Mahalanobis distance on internal features.
+
+\textbf{Large models as critics.} eVTA0~\citep{wu2026evta0} trains a 4B-parameter vision-language model (Qwen3-VL-4B) with temporal-difference-style bootstrapping to output the success probability at every step, and uses it as a dense \emph{reward} for reinforcement learning of a policy. The output looks similar to ours, but the purpose is different. eVTA0 scores rollouts to improve a policy during training; we monitor a policy that never changes, at every control step, and act on the score during execution. This asks for low latency and for a signal \emph{before} the outcome is visible. We use eVTA0 twice: its public rollouts are our training data, and its released model is a zero-shot baseline.
+
+\textbf{When to replan.} An ablation in the SmolVLA paper shows that executing 50 actions per query instead of 1 or 10 sharply lowers LIBERO success~\citep{shukor2025smolvla}, so how often the policy looks again matters. Diff-DAgger uses its score to decide when to ask a human expert. We use predicted risk in a similar gating role, but the ``help'' is another query to the same policy. Table~\ref{tab:related} summarizes the differences.
+
+\begin{table}[t]
+\centering\small
+\caption{How this project differs from the closest prior work.}
+\label{tab:related}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lllcl@{}}
+\toprule
+Method & Signal & Model added at run time & Failure labels & Score is used to \\
+\midrule
+eVTA0~\citep{wu2026evta0} & images + text & 4B VLM (training only) & yes & reward policy training \\
+SAFE~\citep{gu2025safe} & VLA hidden states & small head & yes & detect failures \\
+Diff-DAgger~\citep{lee2025diffdagger} & policy's own loss & none & no & query an expert, retrain \\
+\textbf{Ours} & images + state & ResNet-18 + small head & yes & time the next VLA query \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Method}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=2mm]}, node distance=5mm and 7mm,
+  b/.style={draw=black!55, rounded corners=2pt, align=center, minimum height=7.6mm, inner xsep=5pt, fill=white},
+  f/.style={b, fill=black!7}, l/.style={b, fill=blue!9, draw=blue!50}, r/.style={b, fill=orange!13, draw=orange!70}]
+  \node[b] (obs) {Observation $o_t$\\ 2 cameras + 8-d state};
+  \node[f, right=of obs, yshift=7.4mm] (vla) {SmolVLA (frozen)\\ predicts 50 actions};
+  \node[f, right=of obs, yshift=-7.4mm] (cnn) {ResNet-18 (frozen)\\ 1032-d input $x_t$};
+  \node[l, right=7mm of cnn] (head) {Small head\\ (trained)};
+  \node[r, right=7mm of head] (rule) {Risk high?\\ clear queue};
+  \node[b] (queue) at (rule |- vla) {Action queue\\ up to 20 steps};
+  \node[b, right=7mm of queue] (env) {LIBERO\\ robot};
+  \draw[->] (obs.east) -- ++(3mm,0) |- (vla.west);
+  \draw[->] (obs.east) -- ++(3mm,0) |- (cnn.west);
+  \draw[->] (vla) -- (queue);
+  \draw[->] (queue) -- node[above]{$a_t$} (env);
+  \draw[->] (cnn) -- (head);
+  \draw[->] (head) -- node[above]{$r_t$} (rule);
+  \draw[->, orange!80!black, thick] (rule) -- node[right, font=\scriptsize, black]{query again now} (queue);
+\end{tikzpicture}
+\caption{Method. SmolVLA is never trained or modified. At every control step, whether or not the policy is queried, a small head turns image features and the robot state into a failure risk $r_t$. In the closed-loop experiment a high risk clears the remaining actions, so SmolVLA looks at the scene again right away. Only the blue block is trained.}
+\label{fig:method}
+\end{figure}
+
+\subsection{Problem definition}
+An episode is a sequence of observations $o_{1:T}$, each with a main-camera image, a wrist-camera image and an 8-d robot state. It ends when LIBERO's own success check passes, or at step 280. The environment runs at 20\,Hz, so one step is 50\,ms. Let $y=1$ if the episode fails. A predictor outputs a risk $r_t=f(o_{1:t})\in[0,1]$ using only what is available at step $t$. It raises a warning at the first step $t_{\text{warn}}$ with $r_t\ge\tau$. For each failure we also mark the step $t_{\text{fail}}$ at which it happens (Section~\ref{sec:setup}). \emph{How early} a failure is predicted is the lead time
+\begin{equation}
+\Delta t = t_{\text{fail}} - t_{\text{warn}},
+\end{equation}
+which is positive when the warning comes first. \emph{How fast} is the compute time of one risk evaluation, which we compare with the 50\,ms control period.
+
+\subsection{Lightweight predictor on image features}
+Both camera images pass through a frozen ImageNet ResNet-18 (512-d each). We concatenate the robot state to get $x_t\in\mathbb{R}^{1032}$ and train one of three heads: an \textbf{MLP} that sees only $x_t$, a \textbf{GRU} over $x_{1:t}$, or a 2-layer, 4-head causal \textbf{Transformer} over $x_{1:t}$. The label of every step is the final outcome, and the loss is binary cross-entropy weighted so that failures and successes, and long and short episodes, count equally. The heads differ only in how much history they see; features, training data, recipe, epoch rule and threshold protocol are shared, so their risks can be compared directly. Their sizes were not matched (MLP 256--64 hidden units, GRU and Transformer width 128).
+
+\emph{Why this design.} (i)~Frozen features keep the trainable part small, which matters with only 400 training episodes. (ii)~We leave actions out of the input, so the head does not depend on one policy's action statistics and can be trained on public eVTA0 rollouts and then applied to SmolVLA. It also needs no VLA output, so it can run at every control step, between VLA queries. (iii)~Outcome labels are noisy early in an episode, since the first steps of a failure can look normal, but this data has no step-level failure labels. Our original plan also contained a world-model predictor; we did not build it and instead studied where the features should come from.
+
+\emph{Choosing the epoch.} Our first version picked the epoch with the best whole-episode AUROC on eVTA0 validation data. This metric was above 0.98 at every epoch, so it could not rank models, and we switched to the mean AUROC at steps 20, 40, 60 and 80. For Q1, SmolVLA episodes are never used for training or epoch selection.
+
+\subsection{Signals from the policy itself}
+\textbf{Internal features.} Following SAFE, we read the last hidden layer of SmolVLA's action expert (the input of its output projection) at each of the 10 flow-integration steps, average over the 50 action positions and the 10 steps, and train the same kinds of heads on the 720-d result. We also compute a score that needs no failure labels: the \textbf{Mahalanobis} distance to features of successful training episodes. These features come for free when the policy is queried, but monitoring \emph{between} queries needs one more forward pass of the policy per step.
+
+\textbf{Flow-matching loss.} This is our adaptation of Diff-DAgger~\citep{lee2025diffdagger}. SmolVLA is trained with flow matching. For the action chunk $A$ it generates at step $t$, we draw $N=8$ pairs of noise $\epsilon_i\sim\mathcal{N}(0,I)$ and time $s_i$ and evaluate the policy's own training loss,
+\begin{equation}
+r^{\text{FM}}_t=\frac{1}{N}\sum_{i=1}^{N}\big\| v_\theta\big(s_i\epsilon_i+(1-s_i)A,\,s_i,\,o_t\big)-(\epsilon_i-A)\big\|^2 ,
+\end{equation}
+averaged over action dimensions. It should rise when the observation is out of distribution. A variant requires $K=5$ consecutive violations. This is an adaptation, not a reproduction: Diff-DAgger averages 512 samples and thresholds at a quantile of the loss on the policy's training data, which we do not have; we use 8 samples and our common threshold protocol. \textbf{Action spread} instead samples 8 extra chunks at each query and measures how much they disagree.
+
+\subsection{Risk-adaptive replanning}
+Let $k$ be the number of actions executed since the last query. By default we execute 20 of the 50 predicted actions. The queue is cleared and SmolVLA is queried again at once if
+\begin{equation}
+(r_t\ge\tauhi \;\wedge\; k\ge 5)\quad\text{or}\quad(r_t\ge\taulo \;\wedge\; k\ge 10).
+\end{equation}
+The robot therefore runs 5 to 20 actions per query, depending on the risk. The intervals 5, 10 and 20 are those of the fixed schedules we compare with, so the rule chooses among the same options. $\taulo$ and $\tauhi$ are the 50th and 90th percentiles of the risk over all steps of \emph{successful} episodes in a run where risk was only logged, so no failure label and no result of the adaptive controller is used to set them. In that run 87\% of the steps of failed episodes lie above $\taulo$ and 60\% above $\tauhi$, and replaying the rule on its logged risks predicted about 10 queries for a success and 44 for a failure. The percentiles were fixed before the adaptive controller was run and never tuned. The risk is the mean of the five MLP seeds, which avoids picking a seed on test data. We chose the MLP because it matches the GRU in the early window, has fewer false alarms, and keeps no hidden state.
+
+\emph{A deployment detail that mattered.} Offline we scored recorded videos; online the predictor sees raw frames. Video compression changes pixels by less than 2 out of 255 on average, yet it shifted the risk by about 0.13 and made our first thresholds wrong. We therefore calibrated them on risks logged online ($\taulo=0.119$, $\tauhi=0.892$).
+
+\subsection{What was planned and what changed}
+We fixed the metrics, the compared methods and the rule for calling a difference significant in dated plan files before the corresponding runs. Analyses added after seeing results are marked \emph{post hoc}, and Table~\ref{tab:prespec} in the appendix lists both kinds. Three changes shaped the study. (i)~Our milestone report used another LIBERO-Spatial task, whose failures in the eVTA0 data are almost all wrong placements (18 of 19); the plate task has both failure types. (ii)~After the instructor's feedback that a classifier trained on outcome labels is only a baseline and that a training-free method should be compared, we added Q2 with a stated hypothesis and the Diff-DAgger-style loss. (iii)~After the class presentation, where the question of how early and how fast a failure can be predicted was raised, we extended the lead-time and compute analysis (Section~\ref{sec:early}).
+
+%======================================================================
+\section{Experiments}
+\subsection{Setup}
+\label{sec:setup}
+
+\textbf{Policy and task.} We use the public \texttt{lerobot/smolvla\_libero} checkpoint on LIBERO-Spatial task 8. The task has 50 fixed initial scenes, and every run uses all of them, so runs can be compared scene by scene. By default the checkpoint executes all 50 predicted actions before looking again. Rollouts are not exactly repeatable across GPUs or runs, so every comparison uses runs made on the same GPU model.
+
+\textbf{Data.} For Q1, the heads are trained on eVTA0 rollouts of all 10 LIBERO-Spatial tasks (400 training episodes, 143 failures; 100 for validation) with 5 seeds, and tested on 200 SmolVLA episodes (4 replanning settings $\times$ 50 scenes, 53 failures). For Q2, heads are trained and tested on SmolVLA's own rollouts: 1{,}150 episodes (339 failures) with 5-fold cross-validation \emph{by scene}, so a test scene is never seen in training, plus 250 disturbed episodes used only for testing.
+
+\textbf{Metrics.} Failures always last 280 steps, while successes end after about 100, so elapsed time alone has a whole-episode AUROC of 1.00. SAFE notes the same problem and compares all rollouts of a task at a common length~\citep{gu2025safe}. Our main metric is the \textbf{early AUROC}, the mean AUROC at $t=20,40,60,80$, where the score of an episode is its maximum risk so far. Elapsed time scores 0.50 there. Thresholds are chosen so that at most 10\% of the successful calibration episodes raise an alarm.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.80\linewidth]{figures/failure_ep004.png}\\[1pt]
+\includegraphics[width=0.80\linewidth]{figures/failure_ep021.png}
+\caption{The two failure types in the Q1 test set (default setting; steps 0, 56, 112, 167, 223, 279). \textbf{Top, missed grasp:} the gripper never gets hold of the bowl and stays over the plate until the time limit. \textbf{Bottom, wrong placement:} the bowl is carried to the plate but released on its rim.}
+\label{fig:failures}
+\end{figure}
+
+\textbf{Failure types.} A rule on gripper width, height and position assigns each failure a type and $t_{\text{fail}}$: the first empty closing for a missed grasp (median step 64), the first release for a wrong placement (median step 100). An AI assistant (Claude) also labeled image sheets of the same failures. The two agreed on 48 of 53, and the other five were settled by Claude with denser frames. No person has independently checked these labels yet. The test set has 28 missed grasps and 25 wrong placements (Figure~\ref{fig:failures}).
+
+\subsection{Q1: Can a small predictor warn early?}
+
+Table~\ref{tab:q1} shows the results, and Figure~\ref{fig:auroc} in the appendix shows the AUROC of every method over time. All three heads carry early information (0.70--0.72 against 0.50; 0.62--0.84 across heads and replanning settings), and the choice of head hardly matters there: history does not help. On eVTA0 validation data the same models reach about 0.95, so much of the signal is lost when moving to a new policy. Over whole episodes the MLP is the most reliable. A post-hoc look at the seeds explains most of the gap: the Transformer's whole-episode AUROC is 0.99, 0.95, 0.94, 0.82 and 0.81 for its five seeds, against 0.98--0.99 for every MLP seed. With 400 training episodes and one shared recipe, the larger heads are less stable, not better.
+
+\begin{table}[t]
+\centering\small
+\caption{Q1 on 200 SmolVLA episodes (53 failures). Heads are trained only on eVTA0 data; mean of 5 seeds. Recall, false alarms (FA) and lead time use a threshold calibrated on the other half of the episodes of the same run. Lead time is the median over warned failures; negative means the warning came after the failure.}
+\label{tab:q1}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lccccrrc@{}}
+\toprule
+ & \multicolumn{2}{c}{AUROC} & & & \multicolumn{2}{c}{Lead time (steps)} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){6-7}
+Method & Early & Whole & Recall & FA & Missed grasp & Wrong place & ms / step \\
+\midrule
+Elapsed time & 0.50 & 1.00 & 1.00 & 0.07 & $-39$ & $-2$ & -- \\
+eVTA0-4B, zero-shot & 0.58 & 0.59 & 0.19 & 0.10 & \multicolumn{2}{c}{(all warnings at steps 0--8)} & 215$^\dagger$ \\
+CNN + MLP & 0.70 & 0.98 & 0.90 & 0.14 & $+33$ & $-54$ & 2.9 \\
+CNN + GRU & 0.70 & 0.90 & 0.75 & 0.18 & $+25$ & $-82$ & 3.0 \\
+CNN + Transformer & \textbf{0.72} & 0.90 & 0.74 & 0.14 & $+23$ & $-12$ & 3.8 \\
+\bottomrule
+\multicolumn{8}{@{}l}{\footnotesize $^\dagger$A40 GPU, batch size 1; the other times are on an RTX 3090.}
+\end{tabular}
+\end{table}
+
+\textbf{eVTA0 recognizes outcomes rather than predicting them.} Its success probability starts near 0.17 in every episode and grows with task progress, so its running-maximum risk is mostly decided in the first few steps. Since this alarm rule is unfavorable to eVTA0, we also looked, post hoc, at the score at step $t$ alone: AUROC is 0.48 at step 20, 0.73 at 60 and 0.80 at 80, against 0.70, 0.82 and 0.84 for the MLP, and 0.97 at the last scored step. The model recognizes success, as it was built to, but it is not an early warning.
+
+\textbf{Thresholds do not transfer, and other ablations.} With a threshold chosen on eVTA0 data, false alarms on SmolVLA jump to 51\% (MLP), 60\% (Transformer) and 90\% (GRU), so some episodes of the target policy are needed for calibration. Without the target task in the training data (9 tasks instead of 10), early AUROC drops from 0.70 to 0.68 (MLP), 0.70 to 0.62 (GRU) and 0.72 to 0.64 (Transformer). Selecting epochs by whole-episode AUROC changes early AUROC by about 0.01 or less.
+
+\subsection{How early and how fast?}
+\label{sec:early}
+
+This post-hoc analysis was added after the class presentation. It uses only the stored per-step risks and alarm steps of the Q1 test; nothing was retrained or rerun.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/earliness.pdf}
+\caption{How early and how fast (CNN+MLP, 5 seeds, 200 test episodes). (a)~AUROC of the running-maximum risk against all successes, by failure type (bands: 95\% scene bootstrap). (b)~Share of failures already warned by step $t$ (solid) and share whose failure moment has passed (dashed): the warning leads for missed grasps and lags for wrong placements. (c)~Extra compute of one risk evaluation, log scale. Internal features need an extra SmolVLA pass when no query is due; action spread is per query.}
+\label{fig:early}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Lead time of the CNN+MLP warning by failure type, for the threshold calibrated on SmolVLA episodes and for the one carried over from eVTA0. Shares are over \emph{all} failures of the type; mean of 5 seeds. At 20\,Hz, 20 steps are one second.}
+\label{tab:early}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Threshold & & & \multicolumn{3}{c}{Warned before failure by} & \multicolumn{2}{c}{Median} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+(false alarms) & Failure type & Flagged & $>0$ steps & $\ge 10$ & $\ge 20$ & alarm step & lead (quartiles) \\
+\midrule
+From SmolVLA (0.14) & Missed grasp & 1.00 & 0.79 & 0.74 & 0.69 & 30 & $+33$ ($+11$, $+39$) \\
+ & Wrong placement & 0.79 & 0.06 & 0.04 & 0.04 & 155 & $-54$ ($-79$, $-21$) \\
+From eVTA0 (0.51) & Missed grasp & 1.00 & 0.96 & 0.96 & 0.95 & 15 & $+48$ ($+43$, $+56$) \\
+ & Wrong placement & 0.98 & 0.52 & 0.47 & 0.47 & 86 & $+16$ ($-24$, $+68$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{How early can a failure be told apart?} Figure~\ref{fig:early}(a) splits the early AUROC by failure type. Missed grasps separate from successes almost from the start: AUROC 0.72 at the first step, 0.84 at step 20, 0.92 at step 30 (interval 0.81--0.97) and 0.96 at step 50, while the gripper closes on nothing at step 64 in the median. Wrong placements stay between 0.42 and 0.53 through step 80, with intervals that include 0.5. The pooled early AUROC of 0.70 is therefore the mix of one failure type that is predicted early and well and one that is not predicted at all. A likely reason is that a bad approach is visible in the images well before the gripper closes, while a bowl that is about to be released slightly off center looks like a normal placement until it lands.
+
+\textbf{How early does the warning come?} At the operating point with 14\% false alarms, every missed grasp is flagged, at a median of step 30, which is 1.5\,s into the episode and 33 steps (1.65\,s) before the empty closing (Table~\ref{tab:early}, Figure~\ref{fig:early}(b)). For 69\% of all missed grasps the warning is at least 20 steps (one second) ahead, enough for one more query on a 20-step schedule. Wrong placements are the opposite case: 79\% are flagged, but only 6\% before the release and typically 54 steps (2.7\,s) after it. A lower threshold buys time: with the one carried over from eVTA0, missed grasps are flagged at step 15 and almost half of the wrong placements a second ahead, but half of all successes then raise an alarm too.
+
+\textbf{Part of the early signal is the scene.} The AUROC of 0.72 at the first step means that the predictor recognizes some initial scenes as hard before anything goes wrong: the eVTA0 training data very likely contain another policy's rollouts from 40 of the same 50 scenes (Appendix~\ref{app:details}). Without that task in training, the median warning for missed grasps moves from step 30 to 54 and the lead shrinks from 33 to 9 steps, so on a new task the lead would be closer to half a second than to 1.6\,s.
+
+\textbf{How fast?} One evaluation of the CNN+MLP predictor takes 2.9\,ms on an RTX 3090, which is 6\% of the 50\,ms control period, and 4.1\,ms in the median inside the closed loop on an A40. It runs at every step, independently of when the VLA is queried (Figure~\ref{fig:early}(c)). The eVTA0-4B model needs 215\,ms, more than four control periods, so we scored it only every fourth step. Internal features are free at query steps, but a risk at every step needs an extra SmolVLA forward pass, 437\,ms per step in our runs. Action spread adds 1.2--2.1\,s to each query. The predictor that warns earliest in this study is also the only one that fits the control loop with room to spare.
+
+\subsection{Q2: Where should the features come from?}
+
+We expected SmolVLA's hidden states to be the better signal, since they encode what the policy is about to do. \textbf{The data do not support this} (Table~\ref{tab:q2}). With the same head, internal features are 0.04--0.08 below CNN features. The paired intervals include zero (for the MLP, $-0.074$ with interval $[-0.185,+0.018]$), so we cannot claim that they are worse, only that we found no advantage. One possible reason is that a policy that is about to miss the bowl does not ``know'' it: its hidden state may describe a normal grasp, while the images show the offset. SAFE reports strong results on other VLAs and multi-task data, and we tried only one way of pooling the features, so our single-task result does not contradict it.
+
+\begin{table}[t]
+\centering\small
+\caption{Q2 on SmolVLA's own rollouts, 5-fold cross-validation by scene. Early AUROC (mean of 3 seeds for learned heads) with a 95\% scene-bootstrap interval (seed 0). ``Moved bowl'' is the 250-episode disturbance set, never used in training.}
+\label{tab:q2}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Signal & Method & Failure labels & Early AUROC & 95\% interval & Moved bowl \\
+\midrule
+-- & Elapsed time & no & 0.50 & 0.50--0.50 & 0.50 \\
+Policy loss & Flow-matching loss & no & 0.54 & 0.48--0.59 & 0.58 \\
+Policy loss & \quad + patience $K{=}5$ & no & 0.60 & 0.55--0.65 & 0.58 \\
+Internal (720-d) & Mahalanobis distance & no & 0.66 & 0.57--0.74 & 0.64 \\
+Internal (720-d) & MLP & yes & 0.69 & 0.60--0.79 & 0.64 \\
+Internal (720-d) & SAFE-style MLP & yes & 0.67 & 0.57--0.77 & 0.64 \\
+Internal (720-d) & GRU & yes & 0.68 & 0.56--0.77 & 0.66 \\
+Internal (720-d) & Transformer & yes & 0.67 & 0.56--0.75 & 0.67 \\
+CNN (1032-d) & MLP & yes & \textbf{0.76} & 0.69--0.83 & \textbf{0.72} \\
+CNN (1032-d) & SAFE-style MLP & yes & 0.75 & 0.67--0.84 & \textbf{0.72} \\
+CNN (1032-d) & GRU & yes & 0.72 & 0.60--0.77 & 0.70 \\
+CNN (1032-d) & Transformer & yes & 0.73 & 0.61--0.80 & 0.67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Training-free signals are weak early.} The flow-matching loss is not significantly better than elapsed time (difference $+0.037$, interval $[-0.016,+0.085]$). Its whole-episode AUROC is 0.93, but its median warning comes 25 steps \emph{after} the failure, against 9 steps before it for the CNN MLP in the same test. Our failures are often small spatial errors inside a familiar scene, which may not look out of distribution until the robot is already hovering in unusual states. Internal features contain more than the loss does: even the Mahalanobis score beats it by 0.12 (interval $[0.06,0.18]$). Action spread, measured on four separate runs, is also near chance early (0.51--0.52 in three settings, 0.71 when replanning every 5 steps).
+
+\subsection{Q3: Does acting on the risk help?}
+
+We compare the checkpoint default (a query every 50 steps), fixed replanning every 5, 10 or 20 steps (A, B, C), and the risk-adaptive rule (D). All five run on the same A40 GPU with 3 policy seeds (150 episodes each), and all compute the risk, but only D uses it. The eight pairwise comparisons were fixed beforehand (Appendix~\ref{app:details}). We call a difference significant only if the Holm-corrected McNemar test gives $p<0.05$ \emph{and} the scene-level bootstrap interval excludes zero.
+
+\begin{table}[t]
+\centering\small
+\caption{Q3: closed-loop results. Calls are SmolVLA queries per episode without disturbance. ``Moved bowl'': the bowl is shifted by 3\,cm as the gripper approaches (seed 1000; the same seed without the shift in parentheses).}
+\label{tab:q3}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Success, 3 seeds} & \multicolumn{3}{c}{VLA calls per episode} & Moved bowl \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Replanning rule & count & rate & all & successes & failures & success / 50 \\
+\midrule
+Default: every 50 steps & 67/150 & 44.7\% & 4.3 & 2.3 & 6.0 & 20 (24) \\
+A: every 5 & 115/150 & 76.7\% & 28.3 & 19.9 & 56.0 & 34 (40) \\
+B: every 10 & 116/150 & 77.3\% & 14.1 & 10.0 & 28.0 & 32 (42) \\
+C: every 20 & 111/150 & 74.0\% & 7.6 & 5.3 & 14.0 & 31 (38) \\
+D: 20, or 10 / 5 at high risk & 111/150 & 74.0\% & 17.0 & 8.2 & 42.1 & 34 (42) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/closed_loop.pdf}
+\caption{Why risk-adaptive replanning does not pay off (3 seeds). (a)~Every schedule of 20 steps or less reaches a similar success rate (bars: 95\% Wilson intervals). (b)~D saves calls on successes compared with A and B, but spends 42 calls on each failure. (c)~Successes per initial scene over 5 rules $\times$ 3 seeds: four scenes are never solved and eight always are.}
+\label{fig:closed}
+\end{figure}
+
+\textbf{Looking more often helps a lot; looking adaptively does not help more.} A, B, C and D all beat the default by 29--33 points, and all four differences are significant (Table~\ref{tab:q3}). Among A--D, none of the planned comparisons is significant. D and C are exactly tied, with 14 scene-seed pairs won by each. The cheapest good option is simply C: a fixed query every 20 steps, with 7.6 calls per episode against 17.0 for D. Multiple seeds were essential here. With seed 1000 alone, D beat C by 42 to 38, which looked promising; with seed 2000 it lost 31 to 39.
+
+\textbf{Why the risk signal does not turn into success.} Figure~\ref{fig:closed} points to two reasons. First, the risk is often right but not actionable. D spends 42 calls on each failed episode because the risk stays high, as the calibration run predicted, yet asking the same frozen policy again rarely changes the outcome. Second, failure depends strongly on the scene: four of the 50 scenes fail in all 15 runs, whatever the schedule. Compared with the default, A--D reduce wrong placements from 49 to 17--24 and missed grasps, the type we predict a second or more ahead, from 31 to 13--15. D is no better than the fixed rules on either type. An early warning is necessary for a rescue but, with this response, not sufficient. On successes D behaves as intended (8.2 calls against 10.0 for B), but $\taulo$ is the median risk of successful steps, so half of all normal steps already qualify for an early query.
+
+\textbf{Disturbance.} We shift the bowl by 3\,cm when the gripper first comes within 10\,cm of it. All five rules get worse, in total from 186 to 151 successes out of 250 ($-14$ points, interval $[-22.0,-6.8]$; a post-hoc pooled test). D again does not differ significantly from A--C. The risk does not react to the push itself: its median rise around the push is 0.08--0.12, against 0.12--0.17 at the same steps without one. The predictor never saw moving bowls, and the MLP sees single frames.
+
+\textbf{Another risk source.} Repeating D with the internal-feature MLP as the risk (D$'$), against a matching log-only control on the same GPU, gave 112 against 108 successes of 150 ($+2.7$ points, interval $[-3.3,+8.7]$) with 19.0 against 7.7 calls. The conclusion does not depend on the features behind the risk.
+
+\textbf{Limitations.} We study one task, one policy and one simulator. All runs share the same 50 scenes, so episodes are not independent, which is why we bootstrap over scenes; the policy's sampling noise is not matched between paired runs. Failure types and $t_{\text{fail}}$ follow our own rule and an AI assistant (the rule alone for seeds 2000 and 3000 and the disturbed runs), not a human annotator. The disturbance has one seed and did not trigger in two or three of the 50 scenes. The replanning thresholds were not swept, the flow-matching loss uses 8 samples instead of Diff-DAgger's 512, the heads were neither tuned nor matched in size, offline scores use compressed video, and the lead-time analysis is post hoc.
+
+%======================================================================
+\section{Conclusion}
+A 3\,ms predictor trained on public rollouts can tell that SmolVLA is about to miss a grasp: by step 30 it separates these episodes from successes with AUROC 0.92, and its warning comes a median of 33 steps (1.65\,s) before the gripper closes on nothing. It cannot foresee a wrong placement. CNN features gave an earlier and cheaper signal than SmolVLA's own loss and a 4B reward model, and at least as good a signal as SmolVLA's hidden states. But knowing is not rescuing: when the only response is to ask the same policy again, a fixed schedule does just as well with fewer calls. Our lessons are to check any failure detector against elapsed time, to report how early the warning comes for each failure type and what it costs per control step, and to test the detector together with the response it triggers.
+
+Future work should change the response and not only the detector: a persistent high risk could make the robot back off and approach again, switch to another policy, or ask a person for help, as in Diff-DAgger. Catching wrong placements may need geometric or contact cues that a global image feature does not provide. Both should be tested on more tasks and on a real robot.
+
+\section*{Team Contributions}
+\textbf{Yiqun Yin:} set up LeRobot, LIBERO and SmolVLA on the Rivanna cluster; ran the rollouts, predictor training, baselines and closed-loop experiments, reviewing results(Appendix~\ref{app:ai}); produced the demo video and report.\\
+\textbf{Yi Ping:} re-ran experiments to cross-check the results; analyzed the experimental data; maintained the repository;\\
+\textbf{Junyan Huang:} designed the experiments and advised on the project direction and structure; wrote and edited the project reports; prepared the presentation slides.
+
+\clearpage
+% the bibliography style (corlabbrvnat) is set by corl_2024.sty
+\bibliography{references}
+
+\clearpage
+\appendix
+\section{Use of Generative AI}
+\label{app:ai}
+Generative AI was used heavily in this project.
+
+\textbf{Tools.} Claude Code (Anthropic; Claude Opus 5.5, and Claude Fable 5.2 for the last revision of this report) was the main tool, used by Yiqun Yin in long interactive sessions. ChatGPT (OpenAI) was used for the milestone report to discuss the setup, code and equations.
+
+\textbf{How it was prompted.} Yiqun gave goals and constraints in conversation (in Chinese) and the assistant wrote the code; typical prompts, translated, were ``do the offline analysis first and queue the GPU for the new runs'' and ``we have the data for how early a failure is predicted, we just never tabulated it; do that and make it prominent in the report''. Standing rules in a file that the assistant reads at the start of every session (\texttt{AGENTS.md} in our repository) forbid modifying the VLA, changing LIBERO's success condition, inventing results, and describing a step as verified unless it was run.
+
+\textbf{What the AI produced.} The assistant wrote every script in the submitted ZIP, ran and monitored the jobs on the Rivanna cluster after Yiqun logged in, drafted the experiment plans and chose the statistical tests, and assigned the visual failure-type labels of Section~\ref{sec:setup}. It also summarized related papers, wrote the lab notebook (\texttt{README\_zh.md}), rendered the demo video from our recordings, drafted three presentation slides, and wrote the first draft and the revision of this report from the result files.
+
+\textbf{Iterations and where it fell short.} The output needed correction many times: the first demo video had seven inaccurate captions or labels, the first predictors were selected with a metric that saturated, the first replanning thresholds were wrong online, and two planned baselines were dropped without a decision (we restored the Transformer head). Jobs were at times started in four copies or ran out of memory, the lead-time numbers computed in November were not brought forward until we asked, and the hypothesis the assistant proposed for Q2 was not supported.
+
+\textbf{How we used and checked the output.} We decided the task, the research questions and which experiments to run; Yiqun read the plans before long runs, watched the recordings and the video, and had the assistant check the numbers in the video, the slides and this report against the result files. We did not review the code line by line, and no person has verified the AI's failure-type labels.
+
+
+\section{Additional Details}
+\label{app:details}
+\textbf{Code.} The submitted ZIP contains our scripts, experiment plans, labels, result tables and an English README. It does not contain model weights, datasets, rollout recordings or third-party libraries. Directory names use an older numbering: \texttt{outputs/exp1\_*} belongs to Q1, \texttt{outputs/exp3\_internal} to Q2, and \texttt{outputs/exp2\_*} and \texttt{outputs/exp3\_dprime} to Q3. Section~\ref{sec:early} is produced by \texttt{scripts/26\_earliness.py}. The code is also at \url{https://github.com/y2y6q/vla-failure-prediction}.
+
+\textbf{Training.} Q1 heads: AdamW, learning rate $10^{-3}$, weight decay 0.01, 40 epochs, 5 seeds. eVTA0 split: 400 training episodes (257 successes, 143 failures) and 100 validation episodes (65 successes, 35 failures), that is, 40 and 10 per task. eVTA0 records no scene numbers, but the first frames of its 50 plate-task episodes match those of our 50 scenes closely (49 distinct nearest matches, median pixel difference 4 of 255), so we assume that they are the same scenes.
+
+\textbf{eVTA0 baseline.} Released LIBERO reward-model adapter on Qwen3-VL-4B-Instruct. The input is the task text and 5 frames from each camera (steps $t-8$ to $t$, every second step). It is scored every 4 steps, and the score is held in between.
+
+\textbf{Compute times.} Predictor: median of repeated runs on an RTX 3090 from two $256\times256$ frames to the risk (2.7\,ms for the two ResNet-18 passes, 0.2\,ms for the MLP head); the Transformer head is timed in the worst case, one full pass over a 280-step history. Internal features: median per step of a logging run that makes one extra SmolVLA forward pass at every step, on an RTX 3090 that was also training heads at the time. Action spread: extra time per query for 8 more sampled chunks, 1.2\,s on an A40 and 2.0--2.1\,s on an RTX 3090.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\linewidth]{figures/auroc.pdf}
+\caption{AUROC of the running-maximum risk over time for every Q1 method (200 SmolVLA episodes). After step 80, successes start to end and elapsed time alone becomes an excellent ``predictor'', which is why we score methods in the early window.}
+\label{fig:auroc}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\caption{Which analyses were fixed before their results were seen.}
+\label{tab:prespec}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.47\linewidth}p{0.49\linewidth}@{}}
+\toprule
+Analysis & Status \\
+\midrule
+Q1: methods (MLP, GRU, eVTA0-4B, action spread), AUROC, recall and false alarms at a 10\% budget, lead time by failure type & Fixed in the team plan before the SmolVLA test runs. \\
+Q1: early AUROC as the main metric and for epoch selection & Changed after the first version, whose whole-episode AUROC saturated; the first version is kept in the code ZIP. \\
+Q1: Transformer head & Added Nov 29; plan and expectation (``similar or slightly worse'') written before training. \\
+Q1: eVTA0 score at single steps; Transformer per-seed check; Section~\ref{sec:early} & Post hoc. \\
+Q2: hypothesis, methods, 5-fold split by scene, paired scene bootstrap & Fixed before the features were extracted. \\
+Q3: rules A--D, the disturbance, 50 episodes per rule & Team plan; 30 episodes changed to 50 before running. \\
+Q3: three seeds, the eight comparisons, the rule for significance & Plan of Nov 27, written after the first seed-1000 runs and before all runs reported here. \\
+Q3: pooled disturbance test, risk rise around the push & Post hoc. \\
+Q3: D$'$ against C$'$ & Plan written before the runs, with the expectation of no significant difference. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Lead time by failure type for all heads (as Table~\ref{tab:early}; threshold calibrated on SmolVLA). MG: missed grasp, 28 episodes. WP: wrong placement, 25 episodes.}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llccccrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Warned before the failure by} & \multicolumn{2}{c}{Median} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+Method (false alarms) & Type & Flagged & $>0$ steps & $\ge 10$ & $\ge 20$ & alarm step & lead (quartiles) \\
+\midrule
+Elapsed time (0.07) & MG & 1.00 & 0.00 & 0.00 & 0.00 & 101 & $-39$ ($-43$, $-34$) \\
+ & WP & 1.00 & 0.24 & 0.12 & 0.04 & 101 & $-2$ ($-9$, $0$) \\
+CNN + MLP (0.14) & MG & 1.00 & 0.79 & 0.74 & 0.69 & 30 & $+33$ ($+11$, $+39$) \\
+ & WP & 0.79 & 0.06 & 0.04 & 0.04 & 155 & $-54$ ($-79$, $-21$) \\
+CNN + GRU (0.18) & MG & 1.00 & 0.91 & 0.86 & 0.59 & 40 & $+25$ ($+15$, $+34$) \\
+ & WP & 0.48 & 0.04 & 0.04 & 0.04 & 181 & $-82$ ($-114$, $-40$) \\
+CNN + Transformer (0.14) & MG & 0.98 & 0.83 & 0.72 & 0.56 & 41 & $+23$ ($+10$, $+33$) \\
+ & WP & 0.47 & 0.10 & 0.09 & 0.09 & 120 & $-12$ ($-65$, $+13$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Pre-specified closed-loop comparisons (3 seeds, 150 pairs each). ``Lost'' and ``won'' count pairs where only the second or only the first rule succeeded.}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Comparison & Lost / won & Holm $p$ & Difference (points) & Scene bootstrap 95\% & Significant \\
+\midrule
+A vs.\ default & 5 / 53 & $2.4\times10^{-10}$ & $+32.0$ & $[+22.0,+42.0]$ & yes \\
+B vs.\ default & 4 / 53 & $4.7\times10^{-11}$ & $+32.7$ & $[+23.3,+42.7]$ & yes \\
+C vs.\ default & 7 / 51 & $1.2\times10^{-8}$ & $+29.3$ & $[+20.0,+38.7]$ & yes \\
+D vs.\ default & 6 / 50 & $6.1\times10^{-9}$ & $+29.3$ & $[+19.3,+39.3]$ & yes \\
+D vs.\ A & 13 / 9 & 1 & $-2.7$ & $[-8.7,+2.7]$ & no \\
+D vs.\ B & 17 / 12 & 1 & $-3.3$ & $[-10.7,+4.0]$ & no \\
+D vs.\ C & 14 / 14 & 1 & $0.0$ & $[-7.3,+7.3]$ & no \\
+A vs.\ C & 10 / 14 & 1 & $+2.7$ & $[-4.0,+10.0]$ & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Failure types over 3 seeds (150 episodes per rule). Seed 1000 was also labeled visually by Claude; seeds 2000 and 3000 use the automatic rule only.}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Rule & Failures & Missed grasp & Dropped & Wrong placement & Other \\
+\midrule
+Default & 83 & 31 & 3 & 49 & 0 \\
+A & 35 & 15 & 1 & 19 & 0 \\
+B & 34 & 13 & 0 & 17 & 4 \\
+C & 39 & 15 & 0 & 24 & 0 \\
+D & 39 & 15 & 1 & 23 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}

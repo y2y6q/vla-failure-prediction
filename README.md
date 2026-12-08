@@ -238,6 +238,7 @@ bash scripts/02_run_smolvla_once.sh
 | 21 课程演示视频 | ✅ 第二版（11-29）：`21_demo_video.py` 在 Rivanna CPU 节点上生成（课程账户，作业 23613417，25 秒）：66.7 秒，1280×720，H.264，30 fps，2001 帧，无声，只用字幕。画面全是运行时的录像，风险曲线和查询时刻来自同一次运行的 `risk.jsonl.gz`，episode 按 `docs/demo_video_plan.md` 里事先写好的规则挑（和第一版相同）。第二版改了第一版的 7 处不准：流程图、提前查询的说法、7.55 显示成 7.5、挪碗那段像是预测器察觉了挪碗、挑选规则没写明、挪碗那一行没有对照、结尾说得太宽。画面上的数字逐条和本 README 核对过（`numbers_check.md`）。用户看过第二版，同意。已下载到本地，SHA-256 一致，本地也解出全部 2001 帧。mp4 不进 git，由用户在 Canvas 提交 | `scripts/21_demo_video.py`, `docs/demo_video_plan.md`, `outputs/demo_video/`（mp4 不进 git）, `reports/demo_video_*` |
 | 22 实验 2：SmolVLA 内部特征 vs CNN 特征 vs 免训练信号（新方向，11-29） | ✅ 离线提取 28 次运行 1400 条（3090，22），按场景 5 折交叉验证（23）。第 20–80 步 AUROC：内部特征 0.67–0.69，CNN 特征 0.72–0.76，配对差 −0.04 到 −0.08，区间都含 0，**假设不成立**；内部特征显著好于 flow-matching loss（+0.13 到 +0.15），flow-matching loss 本身 0.54，接近随机。在线旁路（07 `INTERNAL_SHADOW=1`）冒烟 2 条：执行的动作和 034050 逐步完全一样；在线和离线特征余弦相似度中位 0.999；每步多 0.44 s。D′ 闭环见第 23 行 | `scripts/22_vla_internal_signals.py`, `scripts/23_internal_predictors.py`, `scripts/24_internal_shadow_check.py`, `outputs/exp3_internal/`, `outputs/exp3_shadow_check/`, `outputs/smolvla_batch_intShadow_20261129_095447/`, `reports/exp3_*`, `reports/vla_internal_*`, `reports/internal_shadow_*` |
 | 23 D′：用内部特征的风险做闭环（11-29） | ✅ 3090 上，规则和 D 相同，风险换成 23 的 int_mlp（场景 k 用没见过 k 的折模型），阈值在 C′（只记风险）上校准：τ_low 0.174、τ_high 0.382。seed 1000：D′ 38/50，C′ 38/50，成功的场景完全相同（b / c 0 / 0）；每条 VLA 调用 18.4 对 7.3，多出的大多花在失败上。三个种子合计 D′ 112、C′ 108（/150），b / c 6 / 10，按场景 bootstrap −3.3 到 +8.7 个百分点，**不显著**，和事先预期一致。D′ 对 A40 的 D：38 对 42，p = 0.22（跨卡，两个因素同时变）。在线风险整条 AUROC 0.99–1.00，第 20–80 步 0.57–0.72。25 check 6 次运行全部通过（在线对离线最大差 5.0e-06） | `docs/plan_2026-11-29_dprime.md`, `scripts/25_dprime.py`, `scripts/07a_eval_one_recording_per_episode.py`, `scripts/23_internal_predictors.py`, `outputs/exp3_dprime/`, `outputs/smolvla_batch_nas20_risk*_intShadow_*/`, `reports/dprime_*` |
+| 24 实验 1 补充：能多早、多快预测失败（12-07，事后统计） | ✅ `26_earliness.py` 只读 12 已存的每步风险和报警步，不训练、不新跑。MLP、CV 阈值（误报 14%）：没抓到碗全部报警，中位第 30 步（1.5 s），比手指合空早 33 步（1.65 s），69% 至少早 20 步；放错位置只有 6% 在松手前报警。只和成功的比：没抓到碗第 30 步 AUROC 0.92，放错位置到第 80 步仍是 0.42–0.53。每步 2.9 ms，是 50 ms 控制周期的 6% | `scripts/26_earliness.py`, `outputs/exp1_earliness/`, `report/` |
 
 ## 目录
 
@@ -279,6 +280,7 @@ vla_failure_prediction/
 │   ├── 23_internal_predictors.py   # 实验 2：内部特征 / CNN 特征上的小头和免训练信号，按场景 5 折交叉验证
 │   ├── 24_internal_shadow_check.py # 实验 2：核对在线旁路（07 INTERNAL_SHADOW=1）：回放、记账、在线对离线、开销
 │   ├── 25_dprime.py             # 第 23 步 D′：内部特征风险的配置（config）、阈值校准（calibrate）、运行后核对（check）
+│   ├── 26_earliness.py          # 实验 1 补充：能多早、多快预测失败（事后统计，只读 12 的结果）
 │   └── setup_evta0_env.sh       # eVTA0 基线的单独 conda 环境（版本按官方固定）
 ├── data/
 │   ├── evta0_meta/              # README、标签 CSV、augmentation_report.json（共约 2 MB）
@@ -1422,6 +1424,44 @@ python scripts/25_dprime.py check --run outputs/smolvla_batch_nas20_riskD_intSha
   - `outputs/smolvla_batch_nas20_riskD_intShadow_*`（D′，含冒烟 2）。
   - 每个运行文件夹顶层有 `episodes.jsonl` 和 `risk.jsonl.gz` 的副本，15 / 25 calibrate / 09 / 16 在 git checkout 上就能读。
 - 日志和实际跑的脚本：`reports/dprime_*`。
+
+## 第 24 步：实验 1 补充——能多早、多快预测失败（12-07，事后统计）
+
+12-02 课堂展示后补的：老师提到"能多早、多快预测失败"也是失败预测的重要部分。数据 11-26 就有，这里只是统计出来。**这是看过结果之后加的描述，不在事先的计划里；没有训练、没有新跑任何实验。**
+
+```bash
+python scripts/26_earliness.py --pred outputs/exp1_predictors_v2_tf --out outputs/exp1_earliness
+```
+
+- 输入：`outputs/exp1_predictors_v2_tf/` 的 `episodes.csv`（12 存下的报警步、失败类型、失败时刻）和 `step_scores.csv.gz`（每步风险）。
+- 输出：`outputs/exp1_earliness/summary.md`、`earliness.json`、`curves.csv`。报告里的图 3 由 `report/make_figures.py` 从这些文件画出。
+- 报警步直接用 12 存下的，不从 `step_scores.csv.gz` 重新推：这个文件只保留 4 位小数，饱和的风险会和阈值打平，重新推的话 MLP / GRU / Transformer 各有 43 / 213 / 173 对（共 1000 对 episode × 种子）报警步不同。
+- 环境每秒 20 步（LeRobot 的 LIBERO 环境），所以 20 步 = 1 秒。
+
+**多早（MLP，5 个种子平均，200 条里 53 条失败）：**
+
+| 阈值（误报率） | 类别 | 报了警 | 失败前报警 | 早 ≥10 步 | 早 ≥20 步 | 报警步中位 | 提前量中位（四分位） |
+|---|---|---|---|---|---|---|---|
+| 在 SmolVLA 上选（0.14） | 没抓到碗（28） | 1.00 | 0.79 | 0.74 | 0.69 | 30 | +33（+11，+39） |
+| 在 SmolVLA 上选（0.14） | 放错位置（25） | 0.79 | 0.06 | 0.04 | 0.04 | 155 | −54（−79，−21） |
+| 从 eVTA0 搬来（0.51） | 没抓到碗 | 1.00 | 0.96 | 0.96 | 0.95 | 15 | +48（+43，+56） |
+| 从 eVTA0 搬来（0.51） | 放错位置 | 0.98 | 0.52 | 0.47 | 0.47 | 86 | +16（−24，+68） |
+
+比例的分母是这一类的全部失败（14 的"在失败前报警的比例"分母是报了警的失败，所以放错位置那格是 0.08，这里是 0.06）。
+
+**多早能分开（到第 t 步为止的最大风险，只和成功的比；括号里是按场景 bootstrap 的 95% 区间）：**
+
+| 第 t 步 | 1 | 10 | 20 | 30 | 50 | 80 |
+|---|---|---|---|---|---|---|
+| 没抓到碗 | 0.72（0.55–0.86） | 0.75 | 0.84（0.68–0.94） | 0.92（0.81–0.97） | 0.96 | 0.97 |
+| 放错位置 | 0.50 | 0.50 | 0.49 | 0.47 | 0.44 | 0.45（0.29–0.62） |
+| 全部失败 | 0.62（0.48–0.74） | 0.63 | 0.68（0.51–0.80） | 0.71 | 0.71 | 0.73 |
+
+- 前 80 步合计的 0.70 是两类混出来的：没抓到碗很早就能分开，放错位置到第 80 步都和随机差不多。
+- 第 1 步就有 0.72，说明预测器一部分是认出了难的初始场景：eVTA0 训练数据里很可能有同样 50 个初始场景中的 40 个（别的策略跑的；初始画面几乎相同，但 eVTA0 没有记录场景编号，见第 14 步的说明）。去掉目标任务再训练（第 14 步的对照），没抓到碗的报警中位从第 30 步推到第 54 步，提前量从 33 步缩到 9 步。
+
+**多快：** MLP 每步 2.9 ms（3090；两路 ResNet-18 2.7 ms + 头 0.2 ms），是 50 ms 控制周期的 6%；闭环里在线算中位 4.1 ms（A40）。eVTA0-4B 每次 215 ms（A40），超过 4 个控制周期。内部特征在查询那一步不花额外时间，但想每步都有风险就得每步多跑一次 SmolVLA，旁路运行里每步 437 ms（3090，当时同卡在训练）。动作分散度每次查询多 1.2–2.1 s。
+
 
 ## 附：“饼干盒旁的黑碗”任务的标签核对与对比图
 
